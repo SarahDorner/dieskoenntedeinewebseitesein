@@ -5,6 +5,7 @@
 /presse/;/ratgeber/;Weiterleitung;Presse;
 /anfrage/;/#anfrage;Weiterleitung;Anfrage;
 /autoschrottplatz-kontakt/;/#anfrage;Weiterleitung;Kontakt;
+/kontakt/;/#anfrage;Weiterleitung;Kontakt (alte Kurzadresse, oft aufgerufen);
 /autoschrottplaetze-orte/;/#orte;Weiterleitung;Übersicht Orte;
 /cookie-richtlinie-eu/;/datenschutz/;Weiterleitung;Cookie-Richtlinie (EU);
 /albstadt/;/#orte;Weiterleitung auf Startseite (keine Großstadt-Seite im Umkreis von 50 km);Albstadt;64
