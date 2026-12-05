@@ -1,3 +1,18 @@
+// Klick-Zähler für Anruf und WhatsApp. Zählt nur, dass geklickt wurde und auf welcher Seite.
+// Keine Cookies, keine Nummern, keine Namen. Ausgewertet wird im Netlify-Protokoll der Funktion "klick".
+(function () {
+  document.addEventListener("click", function (ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest('a[href^="tel:"],a[href^="https://wa.me"]') : null;
+    if (!a) return;
+    var art = a.getAttribute("href").indexOf("tel:") === 0 ? "tel" : "whatsapp";
+    var url = "/.netlify/functions/klick?a=" + art + "&s=" + encodeURIComponent(location.pathname);
+    try {
+      if (navigator.sendBeacon) navigator.sendBeacon(url);
+      else fetch(url, { method: "POST", keepalive: true });
+    } catch (e) {}
+  }, true);
+})();
+
 // Anfrageformular von Auto-Schrottplatz.de.
 // Zwei Wege: 1) Anfrage mit Fotos an Netlify Forms senden, 2) dieselben Angaben per WhatsApp schicken.
 // Fotos werden im Browser verkleinert, weil Netlify pro Anfrage höchstens 8 MB annimmt.

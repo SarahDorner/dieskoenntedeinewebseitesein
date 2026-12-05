@@ -1531,7 +1531,7 @@ def seite(s):
         <li>Oft schon innerhalb von 6 Stunden oder zum Wunschtermin</li>
         <li>Du bekommst immer den Restwert, Abmeldung kostenlos</li>
       </ul>
-      <p class="callline">Am schnellsten geht es am Telefon: <a href="{TEL_LINK}">{TEL}</a></p>
+      <p class="anruf"><a class="btn" href="{TEL_LINK}">Jetzt anrufen: {TEL}</a><small>Am schnellsten geht es am Telefon. Wir sind jeden Tag erreichbar, auch am Wochenende.</small></p>
       <p class="sterne"><span aria-hidden="true">★</span> 4,6 von 5 Sternen bei <a href="https://www.google.com/maps/place/?q=place_id:ChIJBVyOATIfuUcR5EKjoBRwzWU" target="_blank" rel="noopener">196 Google-Bewertungen</a> <small>Stand: November 2026</small></p>
     </div>
 
