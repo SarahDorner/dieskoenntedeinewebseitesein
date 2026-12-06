@@ -11,9 +11,9 @@ Offen und vor dem Livegang mit Adam zu klären: Telefonnummer, Impressum, ob wir
 import pathlib
 
 ZIEL = pathlib.Path(__file__).resolve().parents[2] / "autoverwertung"
-TEL = "0152 593 447 72"          # steht so auf der alten Startseite, mit Adam bestätigen
-TEL_LINK = "tel:+4915259344772"
-WA_NR = "4915259344772"
+TEL = "0152 313 444 44"          # von Adam bestätigt (Sarah, 06.12.2026)
+TEL_LINK = "tel:+4915231344444"
+WA_NR = "4915231344444"
 
 # Fahrzeug-Piktogramme, Seitenansicht, viewBox 0 0 120 60, Farbe über currentColor, Radnaben über --nabe
 RAD = '<circle cx="{x}" cy="46" r="9"/><circle cx="{x}" cy="46" r="3.4" fill="var(--nabe)"/>'
