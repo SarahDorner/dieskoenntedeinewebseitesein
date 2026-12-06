@@ -6,7 +6,7 @@ Schreibt nach autoverwertung/a/index.html, autoverwertung/b/index.html und autov
 
 Beide Varianten teilen sich Texte, Formular und Skript, nur Aufbau und Aussehen sind verschieden.
 Anrede Du (Wunsch Adam für seine Kunden). Keine Stadtseiten, keine Sterne, keine erfundenen Zahlen.
-Von Adam bestätigt (06.12.2026): Variante A (gelb), Telefonnummer, Anrede Du, Impressum wie auf auto-schrottplatz.de,
+Von Adam bestätigt (06.12.2026): erst Variante A (gelb), dann endgültig Variante B (grün), Telefonnummer, Anrede Du, Impressum wie auf auto-schrottplatz.de,
 Ankauf von allem, was auf Rädern steht. Offen: ob wirklich keine Ersatzteile, E-Mail-Adresse, Fotos.
 """
 import pathlib
@@ -363,6 +363,8 @@ def seite_a():
 CSS_B = GEMEINSAM + '''
 @font-face{font-family:"Bricolage";src:url("../fonts/bricolage.woff2") format("woff2");font-weight:200 800;font-display:swap}
 @font-face{font-family:"Instrument";src:url("../fonts/instrument.woff2") format("woff2");font-weight:400 700;font-display:swap}
+.mehr{margin-top:28px;font-weight:600}.mehr a{color:inherit}
+.rand.recht>*{max-width:720px}.recht h1{margin-bottom:8px}.teil > .rand.recht > h2{font-size:1.25rem;margin:32px 0 8px}.recht p{line-height:1.6}.recht a{color:inherit}.recht .stand{font-size:.9rem;opacity:.75}
 :root{--gruen:#15402f;--gruen-hell:#dfeadf;--nebel:#f2f6f2;--tinte:#12211a;--text:#3b4a42;--bernstein:#f2a900;--bernstein-tief:#d69200;--linie:#c9d6cb;--weiss:#fff;--nabe:var(--nebel);--breite:1120px}
 body{background:var(--nebel);color:var(--text);font:17.5px/1.62 "Instrument",system-ui,sans-serif}
 a{color:var(--gruen);text-underline-offset:3px}
@@ -515,9 +517,10 @@ def seite_b():
 
 <section class="teil weiss" id="ankauf">
   <div class="rand">
-    <h2>Vom Kleinwagen bis zum Bagger</h2>
+    <h2>Wir nehmen alles, was auf Rädern steht</h2>
     <p class="vor">Die meisten Ankäufer nehmen nur Autos. Wir kommen auch für das, was größer ist oder schon lange auf dem Hof steht.</p>
     <ul class="arten">{arten}</ul>
+    <p class="mehr">Dein Fahrzeug ist nicht dabei, zum Beispiel ein Motorrad? Ruf an: <a href="{TEL_LINK}">{TEL}</a>. Wir nehmen auch das.</p>
   </div>
 </section>
 
@@ -565,7 +568,7 @@ def seite_b():
 <footer class="fuss">
   <div class="rand">
     <span>Autoverwertung.de.com, Ankauf und Verwertung von Fahrzeugen</span>
-    <span><a href="#">Impressum</a> &nbsp; <a href="#">Datenschutz</a></span>
+    <span><a href="impressum/">Impressum</a> &nbsp; <a href="#">Datenschutz</a></span>
   </div>
 </footer>
 <div class="leiste"><a href="{TEL_LINK}">Anrufen</a><a href="https://wa.me/{WA_NR}">WhatsApp</a></div>
@@ -601,18 +604,7 @@ p{position:fixed;top:0;left:0;right:0;margin:0;background:#fff3b0;color:#3a3000;
 '''
 
 
-def impressum_a():
-    css = CSS_A.replace('"../fonts/', '"../../fonts/')
-    return kopf("Impressum | Autoverwertung.de.com", css, "#ffc400").replace('<a href="../">Zur anderen Variante</a>', '') + f'''
-<header class="oben">
-  <div class="rand">
-    <a class="marke" href="../">Autoverwertung<span>.de.com</span></a>
-    <nav aria-label="Hauptmenü"><a href="../#ankauf">Was wir kaufen</a><a href="../#ablauf">Ablauf</a><a href="../#papiere">Papiere</a><a href="../#fragen">Fragen</a></nav>
-    <a class="ruf" href="{TEL_LINK}">{TEL}</a>
-  </div>
-</header>
-
-<main>
+IMPRESSUM_TEXT = f'''<main>
 <section class="teil">
   <div class="rand recht">
     <h1>Impressum</h1>
@@ -635,18 +627,37 @@ def impressum_a():
     <p>Texte, Bilder und Gestaltung dieser Website sind urheberrechtlich geschützt. Wer sie über den privaten Gebrauch hinaus nutzen möchte, braucht vorher unsere schriftliche Zustimmung.</p>
   </div>
 </section>
-</main>
+</main>'''
 
-<footer class="fuss">
+
+def impressum(css, farbe, kopfzeile, fuss):
+    seite = kopf("Impressum | Autoverwertung.de.com", css.replace('"../fonts/', '"../../fonts/'), farbe)
+    seite = seite.replace('<a href="../">Zur anderen Variante</a>', '')
+    return seite + kopfzeile + "\n\n" + IMPRESSUM_TEXT + "\n\n" + fuss + "\n</body>\n</html>\n"
+
+
+FUSS_RECHT = f'''<footer class="fuss">
   <div class="rand">
     <span>Autoverwertung.de.com, Ankauf und Verwertung von Fahrzeugen</span>
     <span><a href="./">Impressum</a> &nbsp; <a href="#">Datenschutz</a></span>
   </div>
 </footer>
-<div class="leiste"><a href="{TEL_LINK}">Anrufen</a><a href="https://wa.me/{WA_NR}">WhatsApp</a></div>
-</body>
-</html>
-'''
+<div class="leiste"><a href="{TEL_LINK}">Anrufen</a><a href="https://wa.me/{WA_NR}">WhatsApp</a></div>'''
+NAV_RECHT = '<nav aria-label="Hauptmenü"><a href="../#ankauf">Was wir kaufen</a><a href="../#ablauf">Ablauf</a><a href="../#papiere">Papiere</a><a href="../#fragen">Fragen</a></nav>'
+KOPF_A = f'''<header class="oben">
+  <div class="rand">
+    <a class="marke" href="../">Autoverwertung<span>.de.com</span></a>
+    {NAV_RECHT}
+    <a class="ruf" href="{TEL_LINK}">{TEL}</a>
+  </div>
+</header>'''
+KOPF_B = f'''<header class="oben">
+  <div class="rand">
+    <a class="marke" href="../"><i>AV</i>Autoverwertung.de.com</a>
+    {NAV_RECHT}
+    <a class="ruf" href="{TEL_LINK}"><small>Anruf oder WhatsApp</small>{TEL}</a>
+  </div>
+</header>'''
 
 
 def main():
@@ -655,7 +666,9 @@ def main():
     (ZIEL / "a" / "index.html").write_text(seite_a(), encoding="utf-8")
     (ZIEL / "b" / "index.html").write_text(seite_b(), encoding="utf-8")
     (ZIEL / "a" / "impressum").mkdir(parents=True, exist_ok=True)
-    (ZIEL / "a" / "impressum" / "index.html").write_text(impressum_a(), encoding="utf-8")
+    (ZIEL / "a" / "impressum" / "index.html").write_text(impressum(CSS_A, "#ffc400", KOPF_A, FUSS_RECHT), encoding="utf-8")
+    (ZIEL / "b" / "impressum").mkdir(parents=True, exist_ok=True)
+    (ZIEL / "b" / "impressum" / "index.html").write_text(impressum(CSS_B, "#15402f", KOPF_B, FUSS_RECHT), encoding="utf-8")
     (ZIEL / "index.html").write_text(WAHL, encoding="utf-8")
     print("Entwürfe geschrieben: autoverwertung/a, autoverwertung/b, autoverwertung/index.html")
 

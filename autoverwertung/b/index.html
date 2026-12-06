@@ -26,6 +26,8 @@ ul,ol{padding:0;list-style:none}
 
 @font-face{font-family:"Bricolage";src:url("../fonts/bricolage.woff2") format("woff2");font-weight:200 800;font-display:swap}
 @font-face{font-family:"Instrument";src:url("../fonts/instrument.woff2") format("woff2");font-weight:400 700;font-display:swap}
+.mehr{margin-top:28px;font-weight:600}.mehr a{color:inherit}
+.rand.recht>*{max-width:720px}.recht h1{margin-bottom:8px}.teil > .rand.recht > h2{font-size:1.25rem;margin:32px 0 8px}.recht p{line-height:1.6}.recht a{color:inherit}.recht .stand{font-size:.9rem;opacity:.75}
 :root{--gruen:#15402f;--gruen-hell:#dfeadf;--nebel:#f2f6f2;--tinte:#12211a;--text:#3b4a42;--bernstein:#f2a900;--bernstein-tief:#d69200;--linie:#c9d6cb;--weiss:#fff;--nabe:var(--nebel);--breite:1120px}
 body{background:var(--nebel);color:var(--text);font:17.5px/1.62 "Instrument",system-ui,sans-serif}
 a{color:var(--gruen);text-underline-offset:3px}
@@ -192,9 +194,10 @@ input:focus-visible,select:focus-visible{outline:3px solid var(--bernstein);outl
 
 <section class="teil weiss" id="ankauf">
   <div class="rand">
-    <h2>Vom Kleinwagen bis zum Bagger</h2>
+    <h2>Wir nehmen alles, was auf Rädern steht</h2>
     <p class="vor">Die meisten Ankäufer nehmen nur Autos. Wir kommen auch für das, was größer ist oder schon lange auf dem Hof steht.</p>
     <ul class="arten"><li><svg class="pikto " viewBox="0 0 120 60" aria-hidden="true" focusable="false"><path d="M6 46V35l11-3 12-13h33l16 13 28 5v9z"/><path d="M33 23h13v9H25zM50 23h11l11 9H50z" fill="var(--nabe)"/><circle cx="30" cy="46" r="9"/><circle cx="30" cy="46" r="3.4" fill="var(--nabe)"/><circle cx="88" cy="46" r="9"/><circle cx="88" cy="46" r="3.4" fill="var(--nabe)"/></svg><h3>Autos</h3><p>Kleinwagen, Kombi, SUV oder Oldtimer. Mit oder ohne TÜV, angemeldet oder abgemeldet.</p></li><li><svg class="pikto " viewBox="0 0 120 60" aria-hidden="true" focusable="false"><path d="M5 46V12h66l24 15 19 5v14z"/><path d="M74 17l17 11H74z" fill="var(--nabe)"/><circle cx="28" cy="46" r="9"/><circle cx="28" cy="46" r="3.4" fill="var(--nabe)"/><circle cx="92" cy="46" r="9"/><circle cx="92" cy="46" r="3.4" fill="var(--nabe)"/></svg><h3>Transporter und Wohnmobile</h3><p>Kastenwagen, Pritsche, Kleinbus oder Wohnmobil, auch mit hoher Laufleistung.</p></li><li><svg class="pikto " viewBox="0 0 120 60" aria-hidden="true" focusable="false"><path d="M3 46V6h70v40z"/><path d="M77 46V17h20l17 14v15z"/><path d="M82 22h13l10 9H82z" fill="var(--nabe)"/><circle cx="18" cy="46" r="9"/><circle cx="18" cy="46" r="3.4" fill="var(--nabe)"/><circle cx="40" cy="46" r="9"/><circle cx="40" cy="46" r="3.4" fill="var(--nabe)"/><circle cx="96" cy="46" r="9"/><circle cx="96" cy="46" r="3.4" fill="var(--nabe)"/></svg><h3>LKW</h3><p>Vom 7,5-Tonner bis zur Zugmaschine. Auch wenn er schon länger steht.</p></li><li><svg class="pikto " viewBox="0 0 120 60" aria-hidden="true" focusable="false"><path d="M3 46V9h106a8 8 0 0 1 8 8v29z"/><path d="M9 15h18v12H9zM31 15h18v12H31zM53 15h18v12H53zM75 15h18v12H75zM97 15h14v14H97z" fill="var(--nabe)"/><circle cx="24" cy="46" r="9"/><circle cx="24" cy="46" r="3.4" fill="var(--nabe)"/><circle cx="94" cy="46" r="9"/><circle cx="94" cy="46" r="3.4" fill="var(--nabe)"/></svg><h3>Busse</h3><p>Linienbus, Reisebus oder Kleinbus, einzeln oder mehrere auf einmal.</p></li><li><svg class="pikto " viewBox="0 0 120 60" aria-hidden="true" focusable="false"><rect x="6" y="40" width="62" height="15" rx="7.5"/><circle cx="16" cy="47.5" r="3.2" fill="var(--nabe)"/><circle cx="37" cy="47.5" r="3.2" fill="var(--nabe)"/><circle cx="58" cy="47.5" r="3.2" fill="var(--nabe)"/><path d="M14 38V24h18V10h20v28z"/><path d="M36 14h12v11H36z" fill="var(--nabe)"/><path d="M48 22L82 5l22 21" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M97 24l17 5-7 16-15-6z"/></svg><h3>Baumaschinen</h3><p>Bagger und andere Baustellenfahrzeuge, fahrbereit oder defekt.</p></li></ul>
+    <p class="mehr">Dein Fahrzeug ist nicht dabei, zum Beispiel ein Motorrad? Ruf an: <a href="tel:+4915231344444">0152 313 444 44</a>. Wir nehmen auch das.</p>
   </div>
 </section>
 
@@ -242,7 +245,7 @@ input:focus-visible,select:focus-visible{outline:3px solid var(--bernstein);outl
 <footer class="fuss">
   <div class="rand">
     <span>Autoverwertung.de.com, Ankauf und Verwertung von Fahrzeugen</span>
-    <span><a href="#">Impressum</a> &nbsp; <a href="#">Datenschutz</a></span>
+    <span><a href="impressum/">Impressum</a> &nbsp; <a href="#">Datenschutz</a></span>
   </div>
 </footer>
 <div class="leiste"><a href="tel:+4915231344444">Anrufen</a><a href="https://wa.me/4915231344444">WhatsApp</a></div>
