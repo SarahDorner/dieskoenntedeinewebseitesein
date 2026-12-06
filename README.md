@@ -5,6 +5,7 @@ Website-Entwürfe von Snackable Ads, gehostet mit GitHub Pages unter https://ent
 | Pfad | Entwurf |
 |---|---|
 | `/auto-schrottplatz/` | Auto-Schrottplatz.de (Autoverwertung Bochum, Abholung deutschlandweit): neue Startseite mit 3D-Scroll-Szene (Abschleppwagen lädt das Auto auf) plus Muster-Ortsseite `/auto-schrottplatz/hamburg/`. HTML und CSS ohne Build, Schriften lokal, Logo wird von auto-schrottplatz.de geladen. Anfrageformular öffnet WhatsApp mit den Angaben |
+| `/autoverwertung/` | autoverwertung.de.com (zweite Seite von Adam, Thema Ankauf und Verwertung von PKW, Transportern, LKW, Bussen und Baumaschinen): Auswahlseite plus zwei Varianten, `/autoverwertung/a/` (Maschinengelb) und `/autoverwertung/b/` (Flaschengrün). Erzeugt aus `quelltext/autoverwertung/bauen.py`, Formular öffnet im Entwurf WhatsApp |
 | `/legalpythia/` | Legal Pythia, Prototyp mit Partikel-Animation in 7 Kapiteln (Auge, Dokument, Netz, Fallakten, Festpreis-Siegel, Software, Schluss) |
 
 ## Legal Pythia neu bauen
