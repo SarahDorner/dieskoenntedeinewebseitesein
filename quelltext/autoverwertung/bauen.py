@@ -6,7 +6,8 @@ Schreibt nach autoverwertung/a/index.html, autoverwertung/b/index.html und autov
 
 Beide Varianten teilen sich Texte, Formular und Skript, nur Aufbau und Aussehen sind verschieden.
 Anrede Du (Wunsch Adam für seine Kunden). Keine Stadtseiten, keine Sterne, keine erfundenen Zahlen.
-Offen und vor dem Livegang mit Adam zu klären: Telefonnummer, Impressum, ob wirklich keine Ersatzteile.
+Von Adam bestätigt (06.12.2026): Variante A (gelb), Telefonnummer, Anrede Du, Impressum wie auf auto-schrottplatz.de,
+Ankauf von allem, was auf Rädern steht. Offen: ob wirklich keine Ersatzteile, E-Mail-Adresse, Fotos.
 """
 import pathlib
 
@@ -14,6 +15,7 @@ ZIEL = pathlib.Path(__file__).resolve().parents[2] / "autoverwertung"
 TEL = "0152 313 444 44"          # von Adam bestätigt (Sarah, 06.12.2026)
 TEL_LINK = "tel:+4915231344444"
 WA_NR = "4915231344444"
+MAIL = "info@auto-schrottplatz.de"   # wie im Impressum von auto-schrottplatz.de, eigene Adresse mit Adam klären
 
 # Fahrzeug-Piktogramme, Seitenansicht, viewBox 0 0 120 60, Farbe über currentColor, Radnaben über --nabe
 RAD = '<circle cx="{x}" cy="46" r="9"/><circle cx="{x}" cy="46" r="3.4" fill="var(--nabe)"/>'
@@ -145,6 +147,8 @@ CSS_A = GEMEINSAM + '''
 @font-face{font-family:"Big Shoulders";src:url("../fonts/big-shoulders.woff2") format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Plex";src:url("../fonts/plex-400.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Plex";src:url("../fonts/plex-600.woff2") format("woff2");font-weight:600;font-display:swap}
+.mehr{margin-top:28px;font-weight:600}.mehr a{color:inherit}
+.rand.recht>*{max-width:720px}.recht h1{margin-bottom:8px}.rand.recht h2{font-size:1.25rem;margin:32px 0 8px;max-width:720px}.recht p{line-height:1.6}.recht a{color:inherit}.recht .stand{color:var(--stahl);font-size:.9rem}
 :root{--gelb:#ffc400;--gelb-tief:#e6ad00;--asphalt:#1d2023;--stahl:#5d656d;--blech:#eceef0;--weiss:#fff;--nabe:var(--gelb);--breite:1180px}
 body{background:var(--weiss);color:var(--asphalt);font:17px/1.6 "Plex",system-ui,sans-serif}
 a{color:inherit;text-underline-offset:3px}
@@ -294,9 +298,10 @@ def seite_a():
 
 <section class="teil" id="ankauf">
   <div class="rand">
-    <h2>Fünf Sorten Fahrzeug, ein Ansprechpartner</h2>
+    <h2>Wir nehmen alles, was auf Rädern steht</h2>
     <p class="vor">Die meisten Ankäufer nehmen nur Autos. Wir kommen auch für das, was größer ist oder schon lange auf dem Hof steht.</p>
     <ul class="arten">{arten}</ul>
+    <p class="mehr">Dein Fahrzeug ist nicht dabei, zum Beispiel ein Motorrad? Ruf an: <a href="{TEL_LINK}">{TEL}</a>. Wir nehmen auch das.</p>
   </div>
 </section>
 
@@ -344,7 +349,7 @@ def seite_a():
 <footer class="fuss">
   <div class="rand">
     <span>Autoverwertung.de.com, Ankauf und Verwertung von Fahrzeugen</span>
-    <span><a href="#">Impressum</a> &nbsp; <a href="#">Datenschutz</a></span>
+    <span><a href="impressum/">Impressum</a> &nbsp; <a href="#">Datenschutz</a></span>
   </div>
 </footer>
 <div class="leiste"><a href="{TEL_LINK}">Anrufen</a><a href="https://wa.me/{WA_NR}">WhatsApp</a></div>
@@ -596,11 +601,61 @@ p{position:fixed;top:0;left:0;right:0;margin:0;background:#fff3b0;color:#3a3000;
 '''
 
 
+def impressum_a():
+    css = CSS_A.replace('"../fonts/', '"../../fonts/')
+    return kopf("Impressum | Autoverwertung.de.com", css, "#ffc400").replace('<a href="../">Zur anderen Variante</a>', '') + f'''
+<header class="oben">
+  <div class="rand">
+    <a class="marke" href="../">Autoverwertung<span>.de.com</span></a>
+    <nav aria-label="Hauptmenü"><a href="../#ankauf">Was wir kaufen</a><a href="../#ablauf">Ablauf</a><a href="../#papiere">Papiere</a><a href="../#fragen">Fragen</a></nav>
+    <a class="ruf" href="{TEL_LINK}">{TEL}</a>
+  </div>
+</header>
+
+<main>
+<section class="teil">
+  <div class="rand recht">
+    <h1>Impressum</h1>
+    <p class="stand">Stand: Dezember 2026</p>
+    <h2>Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG)</h2>
+    <p>Bochumer Autohandel<br>Inhaber: Adam El Lahib<br>Dieselstraße 33<br>44805 Bochum<br>Deutschland</p>
+    <h2>Kontakt</h2>
+    <p>Telefon: <a href="{TEL_LINK}">{TEL}</a><br>E-Mail: <a href="mailto:{MAIL}">{MAIL}</a><br>Website: www.autoverwertung.de.com</p>
+    <h2>Umsatzsteuer-ID</h2>
+    <p>Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz: DE453941222</p>
+    <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+    <p>Adam El Lahib, Dieselstraße 33, 44805 Bochum</p>
+    <h2>Verbraucherschlichtung</h2>
+    <p>Wir sind weder verpflichtet noch bereit, an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+    <h2>Haftung für Inhalte</h2>
+    <p>Für die eigenen Inhalte dieser Website sind wir nach den allgemeinen Gesetzen verantwortlich (§ 7 Abs. 1 DDG). Wir sind aber nicht verpflichtet, fremde Informationen zu überwachen, die wir übermitteln oder speichern (§§ 8 bis 10 DDG). Erfahren wir von einer Rechtsverletzung, entfernen wir den betroffenen Inhalt umgehend.</p>
+    <h2>Haftung für Links</h2>
+    <p>Diese Website verlinkt auf Seiten anderer Anbieter, zum Beispiel auf WhatsApp. Auf deren Inhalte haben wir keinen Einfluss, verantwortlich ist der jeweilige Anbieter. Erfahren wir von rechtswidrigen Inhalten auf einer verlinkten Seite, entfernen wir den Link.</p>
+    <h2>Urheberrecht</h2>
+    <p>Texte, Bilder und Gestaltung dieser Website sind urheberrechtlich geschützt. Wer sie über den privaten Gebrauch hinaus nutzen möchte, braucht vorher unsere schriftliche Zustimmung.</p>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="rand">
+    <span>Autoverwertung.de.com, Ankauf und Verwertung von Fahrzeugen</span>
+    <span><a href="./">Impressum</a> &nbsp; <a href="#">Datenschutz</a></span>
+  </div>
+</footer>
+<div class="leiste"><a href="{TEL_LINK}">Anrufen</a><a href="https://wa.me/{WA_NR}">WhatsApp</a></div>
+</body>
+</html>
+'''
+
+
 def main():
     (ZIEL / "a").mkdir(parents=True, exist_ok=True)
     (ZIEL / "b").mkdir(parents=True, exist_ok=True)
     (ZIEL / "a" / "index.html").write_text(seite_a(), encoding="utf-8")
     (ZIEL / "b" / "index.html").write_text(seite_b(), encoding="utf-8")
+    (ZIEL / "a" / "impressum").mkdir(parents=True, exist_ok=True)
+    (ZIEL / "a" / "impressum" / "index.html").write_text(impressum_a(), encoding="utf-8")
     (ZIEL / "index.html").write_text(WAHL, encoding="utf-8")
     print("Entwürfe geschrieben: autoverwertung/a, autoverwertung/b, autoverwertung/index.html")
 
