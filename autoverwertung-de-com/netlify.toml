@@ -1,0 +1,19 @@
+# Netlify-Einstellungen für autoverwertung.de.com.
+# Im Netlify-Projekt als Basisordner "autoverwertung-de-com" eintragen. Kein Build-Befehl nötig.
+[build]
+  publish = "."
+
+[functions]
+  directory = "netlify/functions"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

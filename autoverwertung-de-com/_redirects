@@ -1,0 +1,9 @@
+# Weiterleitungen der alten Adressen von autoverwertung.de.com (Netlify).
+# Erzeugt von quelltext/autoverwertung/seite.py. Nicht von Hand ändern.
+
+/kontakt.php        /#anfrage        301
+/impressum.php      /impressum/      301
+/datenschutz.php    /datenschutz/    301
+/index.php          /                301
+/kontakt            /#anfrage        301
+/kontakt/           /#anfrage        301

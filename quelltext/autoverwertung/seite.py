@@ -1,0 +1,299 @@
+#!/usr/bin/env python3
+"""Baut die fertige Website autoverwertung.de.com (gewählte Variante B, Flaschengrün).
+
+Aufruf im Repo-Hauptordner:  python3 quelltext/autoverwertung/seite.py
+Schreibt nach /autoverwertung-de-com/. Dieser Ordner ist die Netlify-Basis der Live-Seite und zugleich
+als Vorschau unter https://entwurf.snackable-ads.de/autoverwertung-de-com/ zu sehen.
+
+Texte, Fahrzeugarten, Fragen, Telefonnummer und E-Mail stehen in bauen.py (gleicher Ordner) und gelten
+für Entwurf und fertige Seite.
+
+Livegang: Die leere Datei LIVE neben dieses Skript legen und neu bauen. Dann fallen die Google-Sperre
+(noindex) und der gelbe Vorschau-Hinweis weg, robots.txt erlaubt das Lesen und sitemap.xml wird geschrieben.
+Impressum, Datenschutz und Danke-Seite bleiben immer auf noindex.
+"""
+import datetime
+import json
+import pathlib
+import re
+import shutil
+import sys
+
+HIER = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HIER))
+import bauen as b  # noqa: E402
+
+REPO = HIER.parents[1]
+ZIEL = REPO / "autoverwertung-de-com"
+DOMAIN = "https://autoverwertung.de.com"
+LIVE = (HIER / "LIVE").exists()
+FARBE = "#15402f"
+STAND = "Dezember 2026"
+
+CSS_ZUSATZ = '''
+.falle{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.feld input[type=file]{padding:10px;font-size:15px;height:auto}
+.knopf.zweit{background:transparent;border:1.5px solid var(--gruen);color:var(--gruen);margin-top:10px;min-height:50px;font-size:16.5px}
+.knopf.zweit:hover{background:var(--gruen-hell)}
+.knopf[disabled]{opacity:.6;cursor:progress}
+.status.fehler{color:#a4281b}
+.schein .eilig{margin-top:14px;font-weight:600}
+.recht .gross-link{display:inline-block;margin-top:22px;background:var(--bernstein);color:var(--tinte);text-decoration:none;font:700 19px/1 "Bricolage",sans-serif;padding:18px 24px;border-radius:14px}
+.recht .zurueck{margin-top:22px}
+'''
+
+
+def kopf(titel, beschreibung, pfad, tiefe, index=True, extra=""):
+    """Seitenkopf. tiefe = Anzahl Ordner unter der Startseite, pfad = Adresse ab der Startseite."""
+    hoch = "../" * tiefe
+    sperre = "" if (LIVE and index) else '<meta name="robots" content="noindex, nofollow">\n'
+    kanon = f'<link rel="canonical" href="{DOMAIN}/{pfad}">\n' if (LIVE and index) else ""
+    hinweis = "" if LIVE else '<p class="entwurf">Vorschau von Snackable Ads für autoverwertung.de.com. Diese Seite ist noch nicht online.</p>\n'
+    return f'''<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{titel}</title>
+<meta name="description" content="{beschreibung}">
+{sperre}{kanon}<meta name="theme-color" content="{FARBE}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{titel}">
+<meta property="og:description" content="{beschreibung}">
+<meta property="og:locale" content="de_DE">
+<link rel="preload" href="{hoch}fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{hoch}style.css">
+{extra}</head>
+<body>
+{hinweis}'''
+
+
+def kopfzeile(tiefe):
+    hoch = "../" * tiefe or "./"
+    anker = "" if tiefe == 0 else hoch
+    return f'''<header class="oben">
+  <div class="rand">
+    <a class="marke" href="{hoch}"><i>AV</i>Autoverwertung.de.com</a>
+    <nav aria-label="Hauptmenü"><a href="{anker}#ankauf">Was wir kaufen</a><a href="{anker}#ablauf">Ablauf</a><a href="{anker}#papiere">Papiere</a><a href="{anker}#fragen">Fragen</a></nav>
+    <a class="ruf" href="{b.TEL_LINK}"><small>Anruf oder WhatsApp</small>{b.TEL}</a>
+  </div>
+</header>'''
+
+
+def fuss(tiefe):
+    hoch = "../" * tiefe
+    return f'''<footer class="fuss">
+  <div class="rand">
+    <span>Autoverwertung.de.com, Ankauf und Verwertung von Fahrzeugen</span>
+    <span><a href="{hoch}impressum/">Impressum</a> &nbsp; <a href="{hoch}datenschutz/">Datenschutz</a></span>
+  </div>
+</footer>
+<div class="leiste"><a href="{b.TEL_LINK}">Anrufen</a><a href="https://wa.me/{b.WA_NR}">WhatsApp</a></div>
+<script src="{hoch}app.js" defer></script>
+</body>
+</html>
+'''
+
+
+def formular():
+    opts = "".join(f"<option>{wert}</option>" for _, wert, _, _ in b.ARTEN)
+    zust = "".join(f"<option>{z}</option>" for z in ["Fährt noch", "Fährt nicht mehr", "Motorschaden", "Unfallschaden", "Ohne TÜV"])
+    return f'''<form class="schein" id="anfrage" name="anfrage" method="POST" action="danke/" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="website" data-wa="{b.WA_NR}" data-tel="{b.TEL}" data-tel-link="{b.TEL_LINK}" autocomplete="on">
+      <input type="hidden" name="form-name" value="anfrage">
+      <p class="falle"><label>Bitte leer lassen <input name="website" tabindex="-1" autocomplete="off"></label></p>
+      <h2 data-titel>Was ist dein Fahrzeug noch wert?</h2>
+      <p class="schein-sub">Ein paar Angaben reichen für ein Angebot.</p>
+      <div class="feld"><label for="art">Fahrzeugart</label><select id="art" name="art">{opts}</select></div>
+      <div class="zwei">
+        <div class="feld"><label for="marke">Marke und Modell</label><input id="marke" name="marke" placeholder="z. B. Mercedes Sprinter" required></div>
+        <div class="feld"><label for="baujahr">Baujahr</label><input id="baujahr" name="baujahr" inputmode="numeric" placeholder="z. B. 2009"></div>
+      </div>
+      <div class="zwei">
+        <div class="feld"><label for="zustand">Zustand</label><select id="zustand" name="zustand">{zust}</select></div>
+        <div class="feld"><label for="ort">PLZ oder Ort</label><input id="ort" name="ort" placeholder="Wo steht es?" required autocomplete="postal-code"></div>
+      </div>
+      <div class="zwei">
+        <div class="feld"><label for="name">Dein Name</label><input id="name" name="name" autocomplete="name"></div>
+        <div class="feld"><label for="telefon">Telefon</label><input id="telefon" name="telefon" type="tel" inputmode="tel" placeholder="Für den Rückruf" required autocomplete="tel"></div>
+      </div>
+      <div class="feld">
+        <label for="fotos">Fotos vom Fahrzeug (bis zu 3, freiwillig)</label>
+        <input id="fotos" type="file" accept="image/*" multiple>
+        <input class="falle" type="file" name="foto1" tabindex="-1" aria-hidden="true"><input class="falle" type="file" name="foto2" tabindex="-1" aria-hidden="true"><input class="falle" type="file" name="foto3" tabindex="-1" aria-hidden="true">
+        <input type="hidden" name="seite" value="">
+      </div>
+      <button class="knopf" type="submit">Angebot anfragen</button>
+      <button class="knopf zweit per-whatsapp" type="button">Lieber per WhatsApp</button>
+      <p class="status" role="status" aria-live="polite"></p>
+      <p class="klein">Lieber sprechen? <a href="{b.TEL_LINK}">{b.TEL}</a>. Wir nutzen deine Angaben nur für dein Angebot. Mehr dazu im <a href="datenschutz/">Datenschutz</a>.</p>
+    </form>'''
+
+
+def startseite():
+    roh = b.seite_b()
+    haupt = re.search(r"<main>.*?</main>", roh, re.S).group(0)
+    alt = re.search(r'<form class="schein".*?</form>', haupt, re.S).group(0)
+    haupt = haupt.replace(alt, formular())
+    titel = re.search(r"<title>(.*?)</title>", roh, re.S).group(1)
+    fragen = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": f, "acceptedAnswer": {"@type": "Answer", "text": a}} for f, a in b.FRAGEN]}
+    firma = {"@context": "https://schema.org", "@type": "AutomotiveBusiness", "name": "Autoverwertung.de.com",
+             "url": DOMAIN + "/", "telephone": "+" + b.WA_NR, "areaServed": {"@type": "Country", "name": "Deutschland"},
+             "description": b.META}
+    extra = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in (firma, fragen))
+    return kopf(titel, b.META, "", 0, extra=extra) + kopfzeile(0) + "\n\n" + haupt + "\n\n" + fuss(0)
+
+
+def textseite(titel, pfad, inhalt):
+    return (kopf(f"{titel} | Autoverwertung.de.com", f"{titel} von Autoverwertung.de.com.", pfad, 1, index=False)
+            + kopfzeile(1) + f'\n\n<main>\n<section class="teil">\n  <div class="rand recht">\n{inhalt}\n  </div>\n</section>\n</main>\n\n' + fuss(1))
+
+
+def impressum():
+    inhalt = re.search(r'<div class="rand recht">\n(.*?)\n  </div>', b.IMPRESSUM_TEXT, re.S).group(1)
+    return textseite("Impressum", "impressum/", inhalt)
+
+
+def datenschutz():
+    return textseite("Datenschutz", "datenschutz/", f'''    <h1>Datenschutz</h1>
+    <p class="stand">Stand: {STAND}</p>
+    <p>Hier steht, welche Daten wir verarbeiten, wenn du diese Website besuchst oder uns eine Anfrage schickst. Kurz gesagt: Wir setzen keine Cookies, nutzen keine Werbedienste und verwenden deine Angaben nur, um dir ein Angebot zu machen und dein Fahrzeug abzuholen.</p>
+
+    <h2>Wer ist verantwortlich?</h2>
+    <p>Adam El Lahib<br>Bochumer Autohandel<br>Dieselstraße 33<br>44805 Bochum<br>Telefon: <a href="{b.TEL_LINK}">{b.TEL}</a><br>E-Mail: <a href="mailto:{b.MAIL}">{b.MAIL}</a></p>
+
+    <h2>Hosting und Server-Protokolle</h2>
+    <p>Diese Website liegt bei Netlify (Netlify, Inc., San Francisco, USA). Wenn du eine Seite aufrufst, verarbeitet Netlify technisch notwendige Daten: deine IP-Adresse, Datum und Uhrzeit, die aufgerufene Seite und Angaben zu Browser und Gerät. Das ist nötig, um die Seite auszuliefern und sie vor Angriffen zu schützen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DS-GVO. Unser berechtigtes Interesse ist der sichere und stabile Betrieb der Website.</p>
+    <p>Netlify verarbeitet Daten auch auf Servern in den USA. Mit Netlify besteht ein Vertrag zur Auftragsverarbeitung.</p>
+
+    <h2>Anfrageformular</h2>
+    <p>Wenn du das Anfrageformular nutzt, verarbeiten wir deine Angaben: Fahrzeugart, Marke und Modell, Baujahr, Zustand, Ort, deine Telefonnummer, auf Wunsch deinen Namen und bis zu drei Fotos. Wir brauchen sie, um dir einen Preis zu nennen und einen Abholtermin abzustimmen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DS-GVO (Schritte vor einem Vertrag).</p>
+    <p>Technisch läuft das Formular über Netlify Forms. Deine Angaben und Fotos werden dort gespeichert und uns per E-Mail zugeschickt. Fotos verkleinert dein Browser vor dem Senden.</p>
+
+    <h2>Telefon, E-Mail und WhatsApp</h2>
+    <p>Rufst du uns an oder schreibst du uns eine E-Mail, verarbeiten wir deine Angaben, um dein Anliegen zu bearbeiten (Art. 6 Abs. 1 lit. b DS-GVO).</p>
+    <p>Die WhatsApp-Knöpfe auf dieser Website sind einfache Links. Erst wenn du darauf tippst, öffnet sich WhatsApp. Ab dann gelten die Datenschutzregeln von WhatsApp (WhatsApp Ireland Limited). Wenn du das nicht möchtest, ruf uns an oder nutze das Formular.</p>
+
+    <h2>Cookies, Statistik und Schriften</h2>
+    <p>Diese Website setzt keine Cookies und nutzt keine Werbedienste. Deshalb gibt es auch kein Cookie-Banner. Schriften, Grafiken und Skripte laden wir vom eigenen Speicherplatz, nicht von Servern Dritter.</p>
+    <p>Wir zählen, wie oft auf „Anrufen“ und „WhatsApp“ getippt wird und auf welcher Seite. Dabei speichern wir nur die Art des Klicks und die Seite, keine Telefonnummer, keinen Namen und keine IP-Adresse. So sehen wir, ob die Kontaktwege gut zu finden sind. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DS-GVO.</p>
+
+    <h2>Weitergabe von Daten</h2>
+    <p>Wir verkaufen deine Daten nicht und geben sie nicht zu Werbezwecken weiter. Eine Weitergabe gibt es nur, soweit sie für Ankauf, Abholung und Verwertung deines Fahrzeugs nötig ist (zum Beispiel an die Zulassungsstelle für die Abmeldung) oder ein Gesetz sie vorschreibt.</p>
+
+    <h2>Wie lange speichern wir?</h2>
+    <p>Anfragen, aus denen kein Auftrag wird, löschen wir, sobald sie erledigt sind. Kaufverträge und Nachweise bewahren wir so lange auf, wie es Handels- und Steuerrecht verlangen.</p>
+
+    <h2>Deine Rechte</h2>
+    <p>Du kannst Auskunft über deine gespeicherten Daten verlangen, falsche Angaben berichtigen lassen, die Löschung oder Einschränkung der Verarbeitung verlangen, der Verarbeitung widersprechen und deine Daten in einem gängigen Format erhalten. Schreib uns dafür einfach an <a href="mailto:{b.MAIL}">{b.MAIL}</a>.</p>
+    <p>Du kannst dich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel bei der Landesbeauftragten für Datenschutz und Informationsfreiheit Nordrhein-Westfalen.</p>
+
+    <h2>Änderungen</h2>
+    <p>Wenn sich an der Website etwas ändert, passen wir diese Erklärung an. Hier steht immer die aktuelle Fassung.</p>''')
+
+
+def danke():
+    return textseite("Danke", "danke/", f'''    <h1>Danke, deine Anfrage ist da.</h1>
+    <p>Wir melden uns so schnell wie möglich bei dir, meist per Anruf oder WhatsApp.</p>
+    <p><a class="gross-link" href="{b.TEL_LINK}">Eilig? Jetzt anrufen: {b.TEL}</a></p>
+    <p class="zurueck"><a href="../">Zurück zur Startseite</a></p>''')
+
+
+def nicht_gefunden():
+    """404-Seite. Netlify liefert sie unter jeder Adresse aus, deshalb feste Pfade ab der Hauptadresse."""
+    return f'''<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seite nicht gefunden | Autoverwertung.de.com</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="{FARBE}">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="oben">
+  <div class="rand">
+    <a class="marke" href="/"><i>AV</i>Autoverwertung.de.com</a>
+    <a class="ruf" href="{b.TEL_LINK}"><small>Anruf oder WhatsApp</small>{b.TEL}</a>
+  </div>
+</header>
+<main>
+<section class="teil">
+  <div class="rand recht">
+    <h1>Diese Seite gibt es nicht (mehr).</h1>
+    <p>Vielleicht hat sich die Adresse geändert. Dein Fahrzeug kaufen wir trotzdem an, und wir holen es kostenlos ab.</p>
+    <p><a class="gross-link" href="/">Zur Startseite</a></p>
+  </div>
+</section>
+</main>
+<script src="/app.js" defer></script>
+</body>
+</html>
+'''
+
+
+WEITERLEITUNGEN = '''# Weiterleitungen der alten Adressen von autoverwertung.de.com (Netlify).
+# Erzeugt von quelltext/autoverwertung/seite.py. Nicht von Hand ändern.
+
+/kontakt.php        /#anfrage        301
+/impressum.php      /impressum/      301
+/datenschutz.php    /datenschutz/    301
+/index.php          /                301
+/kontakt            /#anfrage        301
+/kontakt/           /#anfrage        301
+'''
+
+NETLIFY_TOML = '''# Netlify-Einstellungen für autoverwertung.de.com.
+# Im Netlify-Projekt als Basisordner "autoverwertung-de-com" eintragen. Kein Build-Befehl nötig.
+[build]
+  publish = "."
+
+[functions]
+  directory = "netlify/functions"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+'''
+
+
+def main():
+    for ordner in ("impressum", "datenschutz", "danke", "fonts", "netlify/functions"):
+        (ZIEL / ordner).mkdir(parents=True, exist_ok=True)
+    css = b.CSS_B.replace('"../fonts/', '"fonts/') + CSS_ZUSATZ
+    (ZIEL / "style.css").write_text(css.strip() + "\n", encoding="utf-8")
+    (ZIEL / "index.html").write_text(startseite(), encoding="utf-8")
+    (ZIEL / "impressum" / "index.html").write_text(impressum(), encoding="utf-8")
+    (ZIEL / "datenschutz" / "index.html").write_text(datenschutz(), encoding="utf-8")
+    (ZIEL / "danke" / "index.html").write_text(danke(), encoding="utf-8")
+    (ZIEL / "404.html").write_text(nicht_gefunden(), encoding="utf-8")
+    (ZIEL / "_redirects").write_text(WEITERLEITUNGEN, encoding="utf-8")
+    (ZIEL / "netlify.toml").write_text(NETLIFY_TOML, encoding="utf-8")
+    for schrift in ("bricolage.woff2", "instrument.woff2"):
+        shutil.copyfile(REPO / "autoverwertung" / "fonts" / schrift, ZIEL / "fonts" / schrift)
+    shutil.copyfile(HIER / "app.js", ZIEL / "app.js")
+    for funktion in ("submission-created.js", "klick.js"):
+        shutil.copyfile(HIER / "funktionen" / funktion, ZIEL / "netlify" / "functions" / funktion)
+    if LIVE:
+        heute = datetime.date.today().isoformat()
+        (ZIEL / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n", encoding="utf-8")
+        (ZIEL / "sitemap.xml").write_text(
+            '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            f"  <url><loc>{DOMAIN}/</loc><lastmod>{heute}</lastmod></url>\n</urlset>\n", encoding="utf-8")
+    else:
+        (ZIEL / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
+        (ZIEL / "sitemap.xml").unlink(missing_ok=True)
+    print(f"autoverwertung-de-com geschrieben ({'LIVE' if LIVE else 'Vorschau, noindex'})")
+
+
+if __name__ == "__main__":
+    main()
