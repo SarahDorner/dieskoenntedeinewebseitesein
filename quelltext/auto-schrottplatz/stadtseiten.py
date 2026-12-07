@@ -30,7 +30,7 @@ STAEDTE = [
         "fakt_bezirke": "Abholung in allen neun Stadtbezirken, kostenlos",
         "ort_beispiel": "z. B. 50823 Ehrenfeld",
         "marke_beispiel": ("Ford", "Fiesta"),
-        "meta": "Auto verschrotten in Köln: kostenlose Abholung in allen neun Stadtbezirken, oft schon in 6 Stunden, Restwert bei Übergabe, Abmeldung kostenlos. Jetzt anfragen.",
+        "meta": "Auto verschrotten in Köln: kostenlose Abholung in allen neun Stadtbezirken, oft in 6 Stunden. Restwert bar, Abmeldung kostenlos. Anruf: " + TEL,
         "praktisch": "Gerade in Köln ist das praktisch. Wer ein Auto ohne TÜV oder mit Motorschaden hat, darf damit nicht mehr quer durch die Stadt fahren, und ein Abschleppdienst zum nächsten Verwerter kostet schnell mehr, als das Auto wert ist.",
         "eng_titel": "Enge Veedel, Tiefgaragen, Hinterhöfe",
         "eng_text": "Viele Kölner Autos stehen dort, wo ein Abschleppwagen nicht einfach vorfahren kann: in der Tiefgarage in Deutz, im Hinterhof in Ehrenfeld, in der zugeparkten Straße in Nippes oder der Südstadt. Das ist für uns kein Problem. Wir holen dein Auto überall raus und bringen das passende Werkzeug mit. Schreib uns kurz, wie das Fahrzeug steht und ob es noch rollt.",
@@ -62,7 +62,7 @@ STAEDTE = [
         "fakt_bezirke": "Abholung in allen sieben Bezirken, kostenlos",
         "ort_beispiel": "z. B. 22765 Ottensen",
         "marke_beispiel": ("VW", "Polo"),
-        "meta": "Auto verschrotten in Hamburg: kostenlose Abholung in allen sieben Bezirken, oft schon in 6 Stunden, Restwert bei Übergabe, Abmeldung kostenlos. Jetzt anfragen.",
+        "meta": "Auto verschrotten in Hamburg: kostenlose Abholung in allen sieben Bezirken, oft in 6 Stunden. Restwert bar, Abmeldung kostenlos. Anruf: " + TEL,
         "praktisch": "Gerade in Hamburg ist das praktisch. Wer ein Auto ohne TÜV oder mit Motorschaden hat, darf damit nicht mehr quer durch die Stadt fahren, und ein Abschleppdienst zum nächsten Verwerter kostet schnell mehr, als das Auto wert ist.",
         "eng_titel": "Enge Straßen, Tiefgaragen, Hinterhöfe",
         "eng_text": "Viele Hamburger Autos stehen dort, wo ein Abschleppwagen nicht einfach vorfahren kann: in der Tiefgarage in Eimsbüttel, im Hinterhof in Ottensen, in der zugeparkten Wohnstraße in Barmbek. Das ist für uns kein Problem. Wir holen dein Auto überall raus und bringen das passende Werkzeug mit. Schreib uns kurz, wie das Fahrzeug steht und ob es noch rollt.",
@@ -165,6 +165,8 @@ STAEDTE = [
     },
     {
         "slug": "mainz", "name": "Mainz", "bewohner": "Mainzer",
+        # Test seit 07.12.2026: 78 Einblendungen auf Platz 3 bis 4 ohne Klick. Wirkt der neue Titel, auf alle Städte übertragen.
+        "titel": "Autoverwertung Mainz: Autoschrottplatz holt kostenlos ab, Restwert bar",
         "von_bis": "Von Mombach bis Laubenheim, von Finthen bis in die Neustadt",
         "fakt_bezirke": "Abholung in allen 15 Ortsbezirken, kostenlos",
         "ort_beispiel": "z. B. 55118 Neustadt", "marke_beispiel": ("Opel", "Astra"),
@@ -1404,8 +1406,11 @@ def ergaenze(s):
         s["stelle"] = f"die Kfz-Zulassungsstelle der Stadt {n}"
     if "lead" not in s:
         s["lead"] = f"{s['von_bis']}: Wir holen dein Fahrzeug kostenlos bei dir ab, zahlen dir den Restwert bei der Übergabe und melden das Auto kostenlos für dich ab."
+    if "titel" not in s:
+        s["titel"] = f"Autoverwertung {n}: Autoschrottplatz mit kostenloser Abholung"
     if "meta" not in s:
-        s["meta"] = f"Autoverwertung in {n}: kostenlose Abholung in allen Stadtteilen, oft schon in 6 Stunden, Restwert bei Übergabe, Abmeldung kostenlos. Jetzt anfragen."
+        # Stand 07.12.2026: Nutzen zuerst, Telefonnummer am Ende (Adam bevorzugt Anrufe). Unter 160 Zeichen halten.
+        s["meta"] = f"Autoverwertung in {n}: kostenlose Abholung, oft in 6 Stunden. Restwert bar, Abmeldung und Verwertungsnachweis inklusive. Anruf: {TEL}"
     if "praktisch" not in s:
         s["praktisch"] = f"Gerade in {n} ist das praktisch. Wer ein Auto ohne TÜV oder mit Motorschaden hat, darf damit nicht mehr durch die Stadt fahren, und ein Abschleppdienst zum nächsten Verwerter kostet schnell mehr, als das Auto wert ist."
     if "eng_titel" not in s:
@@ -1484,7 +1489,7 @@ def seite(s):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Autoverwertung {n}: Autoschrottplatz mit kostenloser Abholung</title>
+<title>{e(s['titel'])}</title>
 <meta name="description" content="{e(s['meta'])}">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#ffffff">
