@@ -1,5 +1,7 @@
 // Benachrichtigung für das Anfrageformular von autoverwertung.de.com.
 // Gleicher Aufbau wie bei auto-schrottplatz.de (dort liegt das Original), angepasst an die Felder dieser Seite.
+// Technische Kennungen (Message-ID, Content-ID der Fotos, EHLO) tragen bewusst die Domain des Absender-Postfachs,
+// genau wie bei der ersten Seite, damit die Mail in Adams Postfach gleich behandelt wird.
 // Netlify ruft diese Funktion nach jeder geprüften Formular-Anfrage auf ("submission-created").
 // Sie schickt eine Mail, in der die Fotos direkt zu sehen sind (eingebettet und als Anhang),
 // über das Postfach des Kunden bei seinem eigenen Mail-Anbieter. Kein zusätzlicher Dienst, keine Pakete.
@@ -77,7 +79,7 @@ async function ladeFotos(adressen) {
     summe += f.inhalt.length;
     const endung = { "image/png": "png", "image/webp": "webp", "image/gif": "gif", "image/heic": "heic", "image/heif": "heif" }[f.typ] || "jpg";
     const nr = fotos.length + 1;
-    fotos.push({ ...f, name: `foto-${nr}.${endung}`, cid: `foto${nr}@autoverwertung.de.com` });
+    fotos.push({ ...f, name: `foto-${nr}.${endung}`, cid: `foto${nr}@auto-schrottplatz.de` });
   }
   return fotos;
 }
@@ -126,7 +128,7 @@ ${fotoLinks.filter((u) => !fotos.some((f) => f.url === u)).map((u, i) => `<p sty
     `To: <${an}>`,
     `Subject: ${kopf(betreff)}`,
     `Date: ${new Date().toUTCString().replace("GMT", "+0000")}`,
-    `Message-ID: <${crypto.randomBytes(16).toString("hex")}@autoverwertung.de.com>`,
+    `Message-ID: <${crypto.randomBytes(16).toString("hex")}@auto-schrottplatz.de>`,
     "MIME-Version: 1.0",
     `Content-Type: multipart/related; type="multipart/alternative"; boundary="${g1}"`
   ];
@@ -167,12 +169,12 @@ function sendeSmtp({ host, port, user, pass, von, an, roh, zeiten = {} }) {
       zeiten.verbunden = jetzt() - t0;
       await erwarte(220);
       zeiten.begruessung = jetzt() - t0;
-      let kann = await befehl("EHLO autoverwertung.de.com", 250);
+      let kann = await befehl("EHLO auto-schrottplatz.de", 250);
       if (port !== 465) {
         await befehl("STARTTLS", 220);
         const klar = socket; klar.removeAllListeners("data"); klar.removeAllListeners("close");
         await new Promise((ok) => binde(tls.connect({ socket: klar, servername: host }, ok)));
-        kann = await befehl("EHLO autoverwertung.de.com", 250);
+        kann = await befehl("EHLO auto-schrottplatz.de", 250);
       }
       if (/^250[ -]AUTH\b.*\bPLAIN\b/im.test(kann)) {
         await befehl("AUTH PLAIN " + Buffer.from("\u0000" + user + "\u0000" + pass, "utf8").toString("base64"), 235);
