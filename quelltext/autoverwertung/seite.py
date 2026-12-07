@@ -29,6 +29,7 @@ DOMAIN = "https://autoverwertung.de.com"
 LIVE = (HIER / "LIVE").exists()
 FARBE = "#15402f"
 STAND = "Dezember 2026"
+WA_LINK = f"https://wa.me/{b.WA_NR}?text=Hallo%2C%20ich%20m%C3%B6chte%20ein%20Fahrzeug%20verkaufen."
 
 CSS_ZUSATZ = '''
 .falle{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
@@ -40,6 +41,34 @@ CSS_ZUSATZ = '''
 .schein .eilig{margin-top:14px;font-weight:600}
 .recht .gross-link{display:inline-block;margin-top:22px;background:var(--bernstein);color:var(--tinte);text-decoration:none;font:700 19px/1 "Bricolage",sans-serif;padding:18px 24px;border-radius:14px}
 .recht .zurueck{margin-top:22px}
+/* Anrufen sichtbarer machen (Adam wird am liebsten angerufen) */
+.oben .ruf{background:var(--bernstein);padding:9px 18px;border-radius:14px;align-items:center}
+.oben .ruf:hover{background:var(--bernstein-tief)}
+.oben .ruf small{color:var(--tinte)}
+.anruf{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}
+.anruf a{display:inline-flex;align-items:center;gap:12px;min-height:62px;padding:0 28px;background:var(--bernstein);color:var(--tinte);font:800 clamp(20px,2vw,24px)/1 "Bricolage",sans-serif;border-radius:16px;text-decoration:none;white-space:nowrap}
+.anruf a:hover{background:var(--bernstein-tief)}
+.anruf a::before{content:"";width:22px;height:22px;flex:none;background:currentColor;-webkit-mask:var(--hoerer) center/contain no-repeat;mask:var(--hoerer) center/contain no-repeat}
+.anruf small{font-size:15.5px;line-height:1.4;flex-basis:100%}
+.anruf a.wa{background:transparent;box-shadow:inset 0 0 0 2px var(--gruen);color:var(--gruen)}
+.anruf a.wa:hover{background:var(--gruen-hell)}
+.anruf a.wa::before{-webkit-mask-image:var(--blase);mask-image:var(--blase)}
+.telkarte .anruf a.wa{box-shadow:inset 0 0 0 2px #fff;color:#fff}
+.telkarte .anruf a.wa:hover{background:rgba(255,255,255,.12)}
+.schein .direkt-zwei{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.schein .direkt.wa{background:transparent;box-shadow:inset 0 0 0 1.5px var(--gruen);color:var(--gruen)}
+.schein .direkt.wa:hover{background:var(--gruen-hell)}
+.telkarte{margin-top:30px;background:var(--gruen);color:#d5e3d8;border-radius:22px;padding:clamp(22px,2.6vw,30px)}
+.telkarte h3{color:#fff;font-size:clamp(21px,2vw,25px)}
+.telkarte p{margin-top:8px}
+.telkarte .anruf{margin-top:18px}
+.telkarte .anruf small{color:#d5e3d8}
+.oder{display:flex;align-items:center;gap:14px;margin:18px 0 4px;font-size:14px;color:var(--text)}
+.oder::before,.oder::after{content:"";flex:1;height:1px;background:var(--linie)}
+.schein .direkt{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border-radius:14px;background:var(--gruen);color:#fff;font:700 18px/1 "Bricolage",sans-serif;text-decoration:none}
+.schein .direkt:hover{background:#0f3023}
+:root{--blase:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3a9 9 0 0 0-7.8 13.5L3 21l4.7-1.2A9 9 0 1 0 12 3z'/%3E%3C/svg%3E");--hoerer:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z'/%3E%3C/svg%3E")}
+@media (max-width:560px){.anruf a{width:100%;justify-content:center}.oben .ruf{padding:8px 12px}}
 '''
 
 
@@ -102,7 +131,9 @@ def formular():
       <input type="hidden" name="form-name" value="anfrage">
       <p class="falle"><label>Bitte leer lassen <input name="website" tabindex="-1" autocomplete="off"></label></p>
       <h2 data-titel>Was ist dein Fahrzeug noch wert?</h2>
-      <p class="schein-sub">Ein paar Angaben reichen für ein Angebot.</p>
+      <p class="schein-sub">Am schnellsten geht es per Anruf oder WhatsApp. Da bekommst du deinen Preis direkt.</p>
+      <div class="direkt-zwei"><a class="direkt" href="{b.TEL_LINK}">Anrufen</a><a class="direkt wa" href="{WA_LINK}">WhatsApp</a></div>
+      <p class="oder">oder über das Formular</p>
       <div class="feld"><label for="art">Fahrzeugart</label><select id="art" name="art">{opts}</select></div>
       <div class="zwei">
         <div class="feld"><label for="marke">Marke und Modell</label><input id="marke" name="marke" placeholder="z. B. Mercedes Sprinter" required></div>
@@ -134,6 +165,19 @@ def startseite():
     haupt = re.search(r"<main>.*?</main>", roh, re.S).group(0)
     alt = re.search(r'<form class="schein".*?</form>', haupt, re.S).group(0)
     haupt = haupt.replace(alt, formular())
+    # Anrufen hervorheben: großer Knopf unter der Einleitung und eine Karte neben dem Formular
+    lead = re.search(r'<p class="lead">.*?</p>', haupt, re.S).group(0)
+    haupt = haupt.replace(lead, lead + f'''
+    <p class="anruf"><a href="{b.TEL_LINK}">Jetzt anrufen: {b.TEL}</a><a class="wa" href="{WA_LINK}">WhatsApp schreiben</a><small>Am schnellsten geht es per Anruf oder WhatsApp. Wir sind jeden Tag erreichbar, auch am Wochenende.</small></p>''', 1)
+    liste = re.search(r'<ul class="zusagen">.*?</ul>', haupt, re.S).group(0)
+    haupt = haupt.replace(liste, f'''<div>
+    {liste}
+    <div class="telkarte">
+      <h3>Ruf an oder schreib per WhatsApp</h3>
+      <p>Sag uns, was du hast und wo es steht. Du bekommst deinen Preis direkt und wir machen gleich einen Termin aus. Fotos kannst du per WhatsApp einfach mitschicken.</p>
+      <p class="anruf"><a href="{b.TEL_LINK}">{b.TEL}</a><a class="wa" href="{WA_LINK}">WhatsApp</a><small>Jeden Tag erreichbar, auch am Wochenende.</small></p>
+    </div>
+    </div>''', 1)
     titel = re.search(r"<title>(.*?)</title>", roh, re.S).group(1)
     fragen = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": f, "acceptedAnswer": {"@type": "Answer", "text": a}} for f, a in b.FRAGEN]}

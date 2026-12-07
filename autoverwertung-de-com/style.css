@@ -138,3 +138,31 @@ input:focus-visible,select:focus-visible{outline:3px solid var(--bernstein);outl
 .schein .eilig{margin-top:14px;font-weight:600}
 .recht .gross-link{display:inline-block;margin-top:22px;background:var(--bernstein);color:var(--tinte);text-decoration:none;font:700 19px/1 "Bricolage",sans-serif;padding:18px 24px;border-radius:14px}
 .recht .zurueck{margin-top:22px}
+/* Anrufen sichtbarer machen (Adam wird am liebsten angerufen) */
+.oben .ruf{background:var(--bernstein);padding:9px 18px;border-radius:14px;align-items:center}
+.oben .ruf:hover{background:var(--bernstein-tief)}
+.oben .ruf small{color:var(--tinte)}
+.anruf{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}
+.anruf a{display:inline-flex;align-items:center;gap:12px;min-height:62px;padding:0 28px;background:var(--bernstein);color:var(--tinte);font:800 clamp(20px,2vw,24px)/1 "Bricolage",sans-serif;border-radius:16px;text-decoration:none;white-space:nowrap}
+.anruf a:hover{background:var(--bernstein-tief)}
+.anruf a::before{content:"";width:22px;height:22px;flex:none;background:currentColor;-webkit-mask:var(--hoerer) center/contain no-repeat;mask:var(--hoerer) center/contain no-repeat}
+.anruf small{font-size:15.5px;line-height:1.4;flex-basis:100%}
+.anruf a.wa{background:transparent;box-shadow:inset 0 0 0 2px var(--gruen);color:var(--gruen)}
+.anruf a.wa:hover{background:var(--gruen-hell)}
+.anruf a.wa::before{-webkit-mask-image:var(--blase);mask-image:var(--blase)}
+.telkarte .anruf a.wa{box-shadow:inset 0 0 0 2px #fff;color:#fff}
+.telkarte .anruf a.wa:hover{background:rgba(255,255,255,.12)}
+.schein .direkt-zwei{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.schein .direkt.wa{background:transparent;box-shadow:inset 0 0 0 1.5px var(--gruen);color:var(--gruen)}
+.schein .direkt.wa:hover{background:var(--gruen-hell)}
+.telkarte{margin-top:30px;background:var(--gruen);color:#d5e3d8;border-radius:22px;padding:clamp(22px,2.6vw,30px)}
+.telkarte h3{color:#fff;font-size:clamp(21px,2vw,25px)}
+.telkarte p{margin-top:8px}
+.telkarte .anruf{margin-top:18px}
+.telkarte .anruf small{color:#d5e3d8}
+.oder{display:flex;align-items:center;gap:14px;margin:18px 0 4px;font-size:14px;color:var(--text)}
+.oder::before,.oder::after{content:"";flex:1;height:1px;background:var(--linie)}
+.schein .direkt{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border-radius:14px;background:var(--gruen);color:#fff;font:700 18px/1 "Bricolage",sans-serif;text-decoration:none}
+.schein .direkt:hover{background:#0f3023}
+:root{--blase:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3a9 9 0 0 0-7.8 13.5L3 21l4.7-1.2A9 9 0 1 0 12 3z'/%3E%3C/svg%3E");--hoerer:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z'/%3E%3C/svg%3E")}
+@media (max-width:560px){.anruf a{width:100%;justify-content:center}.oben .ruf{padding:8px 12px}}
