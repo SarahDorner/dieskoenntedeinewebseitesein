@@ -183,12 +183,12 @@ def startseite():
     wahl = re.search(r'<ul class="wahl">.*?</ul>', haupt, re.S).group(0)
     haupt = haupt.replace(wahl, wahl + f'''
     <div class="teilefrage">
-      <p><b>Du suchst ein Autoteil?</b> Für gebrauchte Teile gibt es eine eigene Nummer.</p>
+      <p><b>Du suchst ein Autoteil?</b> Für gebrauchte Teile ist Jusef dein Ansprechpartner.</p>
       <button type="button" data-weiche="teile" aria-expanded="false" aria-controls="teile">Autoteile anfragen</button>
     </div>
     <div class="teile" id="teile" hidden>
-      <h2>Autoteile: bitte diese Nummer anrufen</h2>
-      <p>Dort erfährst du direkt, ob dein Teil da ist und was es kostet.</p>
+      <h2>Autoteile: bitte Jusef anrufen</h2>
+      <p>Jusef macht bei uns den Teile-Verkauf. Er sagt dir direkt, ob dein Teil da ist und was es kostet.</p>
       <p class="anruf"><a href="{b.TEILE_TEL_LINK}" data-klick="teile">Teile anfragen: {b.TEILE_TEL}</a><a class="wa" href="{b.TEILE_WA}" data-klick="teile">WhatsApp schreiben</a><small>Erreichbar von 9 bis 18 Uhr.</small></p>
       <ul>
         <li>Gebrauchte Teile für alle Automarken, von A bis Z, je nach Bestand</li>

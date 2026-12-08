@@ -71,7 +71,7 @@ FRAGEN = [
     ("Kauft ihr auch Fahrzeuge, die nicht mehr fahren?", "Ja. Motorschaden, Unfall, kein TÜV oder seit Jahren abgestellt: Wir kommen mit dem passenden Fahrzeug und laden auf."),
     ("Ich habe mehrere Fahrzeuge. Geht das auch?", "Ja. Schreib uns, wie viele es sind und wo sie stehen, dann machen wir dir ein Angebot für alle zusammen."),
     ("Welche Unterlagen brauche ich?", "Fahrzeugschein und Fahrzeugbrief, dazu deinen Ausweis. Fehlt etwas, ruf kurz an, dann klären wir das vorher."),
-    ("Verkauft ihr Ersatzteile?", f"Ja. Wir verkaufen gebrauchte Teile für alle Automarken, je nach Bestand. Abholen oder Versand ist möglich. Dafür gibt es eine eigene Nummer: {TEILE_TEL}, erreichbar von 9 bis 18 Uhr."),
+    ("Verkauft ihr Ersatzteile?", f"Ja. Wir verkaufen gebrauchte Teile für alle Automarken, je nach Bestand. Abholen oder Versand ist möglich. Dein Ansprechpartner ist Jusef. Du erreichst ihn unter {TEILE_TEL}, von 9 bis 18 Uhr."),
 ]
 
 H1 = "Wir kaufen dein Fahrzeug. Auch wenn es nicht mehr fährt."
