@@ -7,7 +7,7 @@ Schreibt nach autoverwertung/a/index.html, autoverwertung/b/index.html und autov
 Beide Varianten teilen sich Texte, Formular und Skript, nur Aufbau und Aussehen sind verschieden.
 Anrede Du (Wunsch Adam für seine Kunden). Keine Stadtseiten, keine Sterne, keine erfundenen Zahlen.
 Von Adam bestätigt (06.12.2026): erst Variante A (gelb), dann endgültig Variante B (grün), Telefonnummer, Anrede Du, Impressum wie auf auto-schrottplatz.de,
-Ankauf von allem, was auf Rädern steht. Offen: ob wirklich keine Ersatzteile, E-Mail-Adresse, Fotos.
+Ankauf von allem, was auf Rädern steht. Ersatzteile: ja, über eigene Nummer (08.12.2026). Offen: E-Mail-Adresse, Fotos.
 """
 import pathlib
 
@@ -15,6 +15,11 @@ ZIEL = pathlib.Path(__file__).resolve().parents[2] / "autoverwertung"
 TEL = "0152 313 444 44"          # von Adam bestätigt (Sarah, 06.12.2026)
 TEL_LINK = "tel:+4915231344444"
 WA_NR = "4915231344444"
+# Autoteile laufen über Adams Bruder, eigene Nummer (von ihm bestätigt am 07.12.2026: alle Marken, je nach Bestand,
+# Abholen oder Versand, 9 bis 18 Uhr, läuft über dieselbe Firma)
+TEILE_TEL = "0173 7000334"
+TEILE_TEL_LINK = "tel:+491737000334"
+TEILE_WA = "https://wa.me/491737000334?text=Hallo%2C%20ich%20suche%20ein%20Autoteil."
 MAIL = "info@auto-schrottplatz.de"   # wie im Impressum von auto-schrottplatz.de, eigene Adresse mit Adam klären
 
 # Fahrzeug-Piktogramme, Seitenansicht, viewBox 0 0 120 60, Farbe über currentColor, Radnaben über --nabe
@@ -66,7 +71,7 @@ FRAGEN = [
     ("Kauft ihr auch Fahrzeuge, die nicht mehr fahren?", "Ja. Motorschaden, Unfall, kein TÜV oder seit Jahren abgestellt: Wir kommen mit dem passenden Fahrzeug und laden auf."),
     ("Ich habe mehrere Fahrzeuge. Geht das auch?", "Ja. Schreib uns, wie viele es sind und wo sie stehen, dann machen wir dir ein Angebot für alle zusammen."),
     ("Welche Unterlagen brauche ich?", "Fahrzeugschein und Fahrzeugbrief, dazu deinen Ausweis. Fehlt etwas, ruf kurz an, dann klären wir das vorher."),
-    ("Verkauft ihr Ersatzteile?", "Nein. Wir kaufen Fahrzeuge an und verwerten sie. Einzelne Teile verkaufen wir nicht."),
+    ("Verkauft ihr Ersatzteile?", f"Ja. Wir verkaufen gebrauchte Teile für alle Automarken, je nach Bestand. Abholen oder Versand ist möglich. Dafür gibt es eine eigene Nummer: {TEILE_TEL}, erreichbar von 9 bis 18 Uhr."),
 ]
 
 H1 = "Wir kaufen dein Fahrzeug. Auch wenn es nicht mehr fährt."

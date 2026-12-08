@@ -63,12 +63,22 @@ CSS_ZUSATZ = '''
 .telkarte p{margin-top:8px}
 .telkarte .anruf{margin-top:18px}
 .telkarte .anruf small{color:#d5e3d8}
+.teilefrage{margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;background:var(--weiss);border:1.5px dashed var(--gruen);border-radius:18px;padding:14px 18px}
+.teilefrage p{margin:0}
+.teilefrage b{color:var(--tinte)}
+.teilefrage button{all:unset;box-sizing:border-box;cursor:pointer;background:var(--gruen);color:#fff;font:700 17px/1 "Bricolage",sans-serif;padding:14px 20px;border-radius:12px;white-space:nowrap}
+.teilefrage button[aria-expanded="true"]{background:var(--bernstein);color:var(--tinte)}
+.teilefrage button:focus-visible{outline:3px solid var(--bernstein);outline-offset:3px}
+.teile{margin-top:12px;background:var(--weiss);border-radius:18px;border:1.5px solid var(--linie);padding:clamp(20px,2.6vw,28px)}
+.teile h2{font-size:clamp(22px,2.4vw,28px)}
+.teile>p{margin-top:8px}
+.teile ul{margin:16px 0 0;padding-left:22px;display:grid;gap:5px;list-style:disc}
 .oder{display:flex;align-items:center;gap:14px;margin:18px 0 4px;font-size:14px;color:var(--text)}
 .oder::before,.oder::after{content:"";flex:1;height:1px;background:var(--linie)}
 .schein .direkt{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border-radius:14px;background:var(--gruen);color:#fff;font:700 18px/1 "Bricolage",sans-serif;text-decoration:none}
 .schein .direkt:hover{background:#0f3023}
 :root{--blase:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3a9 9 0 0 0-7.8 13.5L3 21l4.7-1.2A9 9 0 1 0 12 3z'/%3E%3C/svg%3E");--hoerer:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z'/%3E%3C/svg%3E")}
-@media (max-width:560px){.anruf a{width:100%;justify-content:center}.oben .ruf{padding:8px 12px}}
+@media (max-width:560px){.anruf a{width:100%;justify-content:center}.teile .anruf a{white-space:normal;text-align:center;font-size:19px;padding:14px 16px;line-height:1.2}.oben .ruf{padding:8px 12px}}
 '''
 
 
@@ -169,6 +179,24 @@ def startseite():
     lead = re.search(r'<p class="lead">.*?</p>', haupt, re.S).group(0)
     haupt = haupt.replace(lead, lead + f'''
     <p class="anruf"><a href="{b.TEL_LINK}">Jetzt anrufen: {b.TEL}</a><a class="wa" href="{WA_LINK}">WhatsApp schreiben</a><small>Am schnellsten geht es per Anruf oder WhatsApp. Wir sind jeden Tag erreichbar, auch am Wochenende.</small></p>''', 1)
+    # Weiche für Autoteile: eigene Karte unter den Auswahlkacheln, klappt die Teile-Nummer auf
+    wahl = re.search(r'<ul class="wahl">.*?</ul>', haupt, re.S).group(0)
+    haupt = haupt.replace(wahl, wahl + f'''
+    <div class="teilefrage">
+      <p><b>Du suchst ein Autoteil?</b> Für gebrauchte Teile gibt es eine eigene Nummer.</p>
+      <button type="button" data-weiche="teile" aria-expanded="false" aria-controls="teile">Autoteile anfragen</button>
+    </div>
+    <div class="teile" id="teile" hidden>
+      <h2>Autoteile: bitte diese Nummer anrufen</h2>
+      <p>Dort erfährst du direkt, ob dein Teil da ist und was es kostet.</p>
+      <p class="anruf"><a href="{b.TEILE_TEL_LINK}" data-klick="teile">Teile anfragen: {b.TEILE_TEL}</a><a class="wa" href="{b.TEILE_WA}" data-klick="teile">WhatsApp schreiben</a><small>Erreichbar von 9 bis 18 Uhr.</small></p>
+      <ul>
+        <li>Gebrauchte Teile für alle Automarken, von A bis Z, je nach Bestand</li>
+        <li>Abholen oder Versand, beides ist möglich</li>
+        <li>Rücknahme nach Absprache</li>
+        <li>Tipp: Schick per WhatsApp Marke, Modell, Baujahr und ein Foto vom Teil oder die Teilenummer</li>
+      </ul>
+    </div>''', 1)
     liste = re.search(r'<ul class="zusagen">.*?</ul>', haupt, re.S).group(0)
     haupt = haupt.replace(liste, f'''<div>
     {liste}

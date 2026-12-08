@@ -1,7 +1,7 @@
 // Zählt Klicks auf "Anrufen" und "WhatsApp" auf auto-schrottplatz.de.
-// Schreibt pro Klick genau eine Protokollzeile: Art (tel oder whatsapp) und Seite. Sonst nichts:
+// Schreibt pro Klick genau eine Protokollzeile: Art (tel, whatsapp, teile-tel, teile-whatsapp) und Seite. Sonst nichts:
 // keine IP-Adresse, kein Gerät, keine Telefonnummer. Auswertung über das Funktionsprotokoll bei Netlify.
-const ARTEN = ["tel", "whatsapp"];
+const ARTEN = ["tel", "whatsapp", "teile-tel", "teile-whatsapp"]; // "teile-" = Nummer für Autoteile
 
 exports.handler = async (event) => {
   const q = event.queryStringParameters || {};

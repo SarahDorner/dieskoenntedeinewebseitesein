@@ -5,12 +5,31 @@
     var a = ev.target && ev.target.closest ? ev.target.closest('a[href^="tel:"],a[href^="https://wa.me"]') : null;
     if (!a) return;
     var art = a.getAttribute("href").indexOf("tel:") === 0 ? "tel" : "whatsapp";
+    if (a.getAttribute("data-klick") === "teile") art = "teile-" + art; // Nummer für Autoteile getrennt zählen
     var url = "/.netlify/functions/klick?a=" + art + "&s=" + encodeURIComponent(location.pathname);
     try {
       if (navigator.sendBeacon) navigator.sendBeacon(url);
       else fetch(url, { method: "POST", keepalive: true });
     } catch (e) {}
   }, true);
+})();
+
+// Weiche "Auto verschrotten oder Autoteile": Der Knopf "Autoteile" klappt den Bereich mit der Teile-Nummer auf.
+(function () {
+  var knopf = document.querySelector('[data-weiche="teile"]');
+  var bereich = document.getElementById("teile");
+  if (!knopf || !bereich) return;
+  function zeige(offen) {
+    bereich.hidden = !offen;
+    knopf.setAttribute("aria-expanded", offen ? "true" : "false");
+  }
+  knopf.addEventListener("click", function () {
+    zeige(bereich.hidden);
+    if (!bereich.hidden) bereich.scrollIntoView({ block: "nearest" });
+  });
+  function ausAdresse() { if (location.hash === "#teile") zeige(true); }
+  window.addEventListener("hashchange", ausAdresse);
+  ausAdresse();
 })();
 
 // Anfrageformular von Auto-Schrottplatz.de.
