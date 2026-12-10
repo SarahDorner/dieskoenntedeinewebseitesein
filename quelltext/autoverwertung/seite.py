@@ -314,6 +314,11 @@ WEITERLEITUNGEN = '''# Weiterleitungen der alten Adressen von autoverwertung.de.
 /index.php          /                301
 /kontakt            /#anfrage        301
 /kontakt/           /#anfrage        301
+
+# Alle übrigen alten Adressen der früheren Seite (rund 2.000 Ortsseiten nach dem Muster /Autoverschrottung-Ort/
+# und alles andere, was es nicht mehr gibt) landen auf der Startseite. Sarahs Freigabe vom 10.12.2026.
+# Die Regel greift nur, wenn es unter der Adresse keine Datei gibt. Muss die letzte Zeile bleiben.
+/*   /   301
 '''
 
 NETLIFY_TOML = '''# Netlify-Einstellungen für autoverwertung.de.com.
