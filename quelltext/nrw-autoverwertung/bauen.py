@@ -14,12 +14,22 @@ Wunsch Adam (10.12.2026): Bochum soll nicht im Vordergrund stehen, weil er über
 Bochum steht deshalb nur im Impressum.
 Anrede Du. Keine Sterne, keine erfundenen Zahlen. Aussagen zu Abholung, Bezahlung und Papieren
 wie auf autoverwertung.de.com (dort von Adam bestätigt).
-Im Entwurf öffnet das Formular WhatsApp. Fertige Seite: Netlify-Formular wie bei den anderen beiden.
+Der Ordner /nrw-autoverwertung/ ist zugleich die Netlify-Basis der Live-Seite (wie bei autoverwertung.de.com).
+Formular: Netlify Forms, danach schickt die Funktion submission-created eine Mail (Einstellungen wie bei der
+Ankauf-Seite). Klick-Zähler: Funktion klick.
+
+Livegang: Die leere Datei LIVE neben dieses Skript legen und neu bauen. Dann fallen die Google-Sperre
+(noindex) und der gelbe Vorschau-Hinweis weg, robots.txt erlaubt das Lesen und sitemap.xml wird geschrieben.
+Impressum, Datenschutz und Danke-Seite bleiben immer auf noindex.
 """
 import pathlib
+import shutil
 
-REPO = pathlib.Path(__file__).resolve().parents[2]
+HIER = pathlib.Path(__file__).resolve().parent
+REPO = HIER.parents[1]
 ZIEL = REPO / "nrw-autoverwertung"
+DOMAIN = "https://nrw-autoverwertung.de"
+LIVE = (HIER / "LIVE").exists()
 TEL = "0152 313 444 44"
 TEL_LINK = "tel:+4915231344444"
 WA_NR = "4915231344444"
@@ -149,9 +159,15 @@ HOERER = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" 
 # Das eine auffällige Element ist die große Telefonnummer im Kopfbereich.
 
 
-def kopf(titel, meta, tiefe=0, teile_anker=None):
+def kopf(titel, meta, tiefe=0, teile_anker=None, pfad="", index=True):
+    """pfad = Adresse ab der Startseite (für canonical), index=False hält die Seite immer aus Google raus."""
     wurzel = "../" * tiefe
     teile_anker = teile_anker or f"{wurzel}#teile"
+    sperre = "" if (LIVE and index) else '<meta name="robots" content="noindex, nofollow">\n'
+    kanon = f'<link rel="canonical" href="{DOMAIN}/{pfad}">\n' if (LIVE and index) else ""
+    hinweis = "" if LIVE else '<p class="vorschau">Entwurf von Snackable Ads für nrw-autoverwertung.de. Diese Seite ist noch nicht online.</p>\n'
+    og = (f'<meta property="og:type" content="website">\n<meta property="og:title" content="{titel}">\n'
+          f'<meta property="og:description" content="{meta}">\n<meta property="og:locale" content="de_DE">\n')
     return f'''<!doctype html>
 <html lang="de">
 <head>
@@ -159,14 +175,14 @@ def kopf(titel, meta, tiefe=0, teile_anker=None):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{titel}</title>
 <meta name="description" content="{meta}">
-<meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#1f4a3a">
+{sperre}{kanon}{og}<meta name="theme-color" content="#1f4a3a">
+<link rel="icon" href="{wurzel}favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{wurzel}apple-touch-icon.png">
 <link rel="preload" href="{wurzel}fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{wurzel}style.css">
 </head>
 <body>
-<p class="vorschau">Entwurf von Snackable Ads für nrw-autoverwertung.de. Diese Seite ist noch nicht online.</p>
-<header class="kopf">
+{hinweis}<header class="kopf">
   <div class="innen">
     <a class="marke" href="{wurzel or './'}">NRW-Autoverwertung</a>
     <nav aria-label="Hauptmenü">
@@ -198,7 +214,7 @@ def fuss(tiefe=0):
       <p>Autoteile bei Jusef: <a href="{TEILE_TEL_LINK}" data-klick="teile">{TEILE_TEL}</a>, 9 bis 18 Uhr</p>
     </div>
     <div>
-      <p><a href="{wurzel}ratgeber/verwertungsnachweis/">Ratgeber Verwertungsnachweis</a><br><a href="{wurzel}impressum/">Impressum</a></p>
+      <p><a href="{wurzel}ratgeber/verwertungsnachweis/">Ratgeber Verwertungsnachweis</a><br><a href="{wurzel}impressum/">Impressum</a><br><a href="{wurzel}datenschutz/">Datenschutz</a></p>
       <p class="klein">Vom selben Betrieb: {schwestern}.</p>
     </div>
   </div>
@@ -215,10 +231,13 @@ def ruf_gross():
       <p class="ruf-zusatz">Jeden Tag erreichbar, auch am Wochenende. Am schnellsten geht es mit einem <a href="{WA_FOTO}">Foto per WhatsApp</a>.</p>'''
 
 
-def formular(ort=""):
+def formular(ort="", tiefe=0):
+    wurzel = "../" * tiefe
     wert = f' value="{ort}"' if ort else ""
     zust = "".join(f"<option>{z}</option>" for z in ["Fährt noch", "Fährt nicht mehr", "Motorschaden", "Unfallschaden", "Ohne TÜV", "Lange gestanden"])
-    return f'''<form class="anfrage" id="anfrage" data-wa="{WA_NR}" autocomplete="on">
+    return f'''<form class="anfrage" id="anfrage" name="anfrage" method="POST" action="/danke/" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="website" data-tel="{TEL}" data-tel-link="{TEL_LINK}" data-wa-link="{WA_FOTO}" autocomplete="on">
+      <input type="hidden" name="form-name" value="anfrage">
+      <p class="falle"><label>Bitte leer lassen <input name="website" tabindex="-1" autocomplete="off"></label></p>
       <h2>Auto anmelden</h2>
       <p class="sub">Wir rufen dich zurück und nennen dir Preis und Termin.</p>
       <div class="feld"><label for="marke">Marke und Modell</label><input id="marke" name="marke" placeholder="z. B. Opel Astra" required></div>
@@ -230,9 +249,15 @@ def formular(ort=""):
         <div class="feld"><label for="ort">PLZ oder Ort</label><input id="ort" name="ort" placeholder="Wo steht das Auto?" required autocomplete="postal-code"{wert}></div>
         <div class="feld"><label for="telefon">Telefon</label><input id="telefon" name="telefon" type="tel" inputmode="tel" placeholder="Für den Rückruf" required autocomplete="tel"></div>
       </div>
+      <div class="feld">
+        <label for="fotos">Fotos vom Auto (bis zu 3, freiwillig)</label>
+        <input id="fotos" type="file" accept="image/*" multiple>
+        <input class="falle" type="file" name="foto1" tabindex="-1" aria-hidden="true"><input class="falle" type="file" name="foto2" tabindex="-1" aria-hidden="true"><input class="falle" type="file" name="foto3" tabindex="-1" aria-hidden="true">
+        <input type="hidden" name="seite" value="">
+      </div>
       <button class="knopf" type="submit">Anfrage senden</button>
       <p class="status" role="status" aria-live="polite"></p>
-      <p class="klein">Wir nutzen deine Angaben nur für deine Anfrage.</p>
+      <p class="klein">Wir nutzen deine Angaben nur für deine Anfrage. Mehr dazu im <a href="{wurzel}datenschutz/">Datenschutz</a>.</p>
     </form>'''
 
 
@@ -340,7 +365,7 @@ def stadtseite(o):
     ]
     meta = (f"Autoverwertung {name}: kostenlose Abholung {im}, Verwertungsnachweis vom anerkannten "
             f"Demontagebetrieb, Abmeldung kostenlos durch uns.")
-    return kopf(f"Autoverwertung {name}: Abholung, Nachweis und Abmeldung | NRW-Autoverwertung.de", meta, 1, "#teile") + f'''
+    return kopf(f"Autoverwertung {name}: Abholung, Nachweis und Abmeldung | NRW-Autoverwertung.de", meta, 1, "#teile", f"{o['slug']}/") + f'''
 <section class="buehne">
   <div class="innen buehne-raster">
     <div>
@@ -349,7 +374,7 @@ def stadtseite(o):
       <p class="lead">Wir holen dein Auto in {name} und {im_ganzen} kostenlos ab, auch wenn es nicht mehr fährt. Den Verwertungsnachweis stellen wir selbst aus, die Abmeldung machen wir kostenlos für dich.</p>
       {ruf_gross()}
     </div>
-    {formular(name)}
+    {formular(name, 1)}
   </div>
 </section>
 
@@ -392,7 +417,7 @@ def stadtseite(o):
 def ratgeber_verwertungsnachweis():
     meta = ("Verwertungsnachweis einfach erklärt: wer ihn ausstellen darf, wozu du ihn bei der Abmeldung "
             "brauchst und was mit Fahrzeugschein und Fahrzeugbrief passiert.")
-    return kopf("Verwertungsnachweis: was er ist und wozu du ihn brauchst | NRW-Autoverwertung.de", meta, 2) + f'''
+    return kopf("Verwertungsnachweis: was er ist und wozu du ihn brauchst | NRW-Autoverwertung.de", meta, 2, pfad="ratgeber/verwertungsnachweis/") + f'''
 <section class="buehne schmal-buehne">
   <div class="innen spalte">
     <p class="pfad"><a href="../../">NRW-Autoverwertung</a> / Ratgeber</p>
@@ -431,7 +456,7 @@ def ratgeber_verwertungsnachweis():
 
 
 def impressum():
-    return kopf("Impressum | NRW-Autoverwertung.de", "Impressum von NRW-Autoverwertung.de.", 1) + f'''
+    return kopf("Impressum | NRW-Autoverwertung.de", "Impressum von NRW-Autoverwertung.de.", 1, index=False) + f'''
 <section class="abschnitt">
   <div class="innen spalte text">
     <h1>Impressum</h1>
@@ -443,10 +468,143 @@ def impressum():
     <p>Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz: DE453941222</p>
     <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
     <p>Adam El Lahib, Dieselstraße 33, 44805 Bochum</p>
-    <p class="klein">Angaben wie auf auto-schrottplatz.de. Vor dem Livegang mit Adam abgleichen, die Datenschutzerklärung folgt mit der fertigen Seite.</p>
   </div>
 </section>
 ''' + fuss(1)
+
+
+STAND = "Dezember 2026"
+
+
+def datenschutz():
+    return kopf("Datenschutz | NRW-Autoverwertung.de", "Datenschutzerklärung von NRW-Autoverwertung.de.", 1, index=False) + f"""
+<section class="abschnitt">
+  <div class="innen spalte text">
+    <h1>Datenschutz</h1>
+    <p class="klein">Stand: {STAND}</p>
+    <p>Hier steht, welche Daten wir verarbeiten, wenn du diese Website besuchst oder uns eine Anfrage schickst. Kurz gesagt: Wir setzen keine Cookies, nutzen keine Werbedienste und verwenden deine Angaben nur, um dein Auto abzuholen, zu verwerten und abzumelden.</p>
+
+    <h2>Wer ist verantwortlich?</h2>
+    <p>Adam El Lahib<br>Bochumer Autohandel<br>Dieselstraße 33<br>44805 Bochum<br>Telefon: <a href="{TEL_LINK}">{TEL}</a><br>E-Mail: <a href="mailto:{MAIL}">{MAIL}</a></p>
+
+    <h2>Hosting und Server-Protokolle</h2>
+    <p>Diese Website liegt bei Netlify (Netlify, Inc., San Francisco, USA). Wenn du eine Seite aufrufst, verarbeitet Netlify technisch notwendige Daten: deine IP-Adresse, Datum und Uhrzeit, die aufgerufene Seite und Angaben zu Browser und Gerät. Das ist nötig, um die Seite auszuliefern und sie vor Angriffen zu schützen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DS-GVO. Unser berechtigtes Interesse ist der sichere und stabile Betrieb der Website.</p>
+    <p>Netlify verarbeitet Daten auch auf Servern in den USA. Mit Netlify besteht ein Vertrag zur Auftragsverarbeitung.</p>
+
+    <h2>Anfrageformular</h2>
+    <p>Wenn du das Anfrageformular nutzt, verarbeiten wir deine Angaben: Marke und Modell, Baujahr, Zustand, Ort, deine Telefonnummer und auf Wunsch bis zu drei Fotos. Wir brauchen sie, um dich zurückzurufen, dir einen Preis zu nennen und einen Abholtermin abzustimmen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DS-GVO (Schritte vor einem Vertrag).</p>
+    <p>Technisch läuft das Formular über Netlify Forms. Deine Angaben und Fotos werden dort gespeichert und uns per E-Mail zugeschickt. Fotos verkleinert dein Browser vor dem Senden.</p>
+
+    <h2>Telefon, E-Mail und WhatsApp</h2>
+    <p>Rufst du uns an oder schreibst du uns eine E-Mail, verarbeiten wir deine Angaben, um dein Anliegen zu bearbeiten (Art. 6 Abs. 1 lit. b DS-GVO). Das gilt auch für Anfragen zu Autoteilen unter der Nummer von Jusef.</p>
+    <p>Die WhatsApp-Knöpfe auf dieser Website sind einfache Links. Erst wenn du darauf tippst, öffnet sich WhatsApp. Ab dann gelten die Datenschutzregeln von WhatsApp (WhatsApp Ireland Limited). Wenn du das nicht möchtest, ruf uns an oder nutze das Formular.</p>
+
+    <h2>Cookies, Statistik und Schriften</h2>
+    <p>Diese Website setzt keine Cookies und nutzt keine Werbedienste. Deshalb gibt es auch kein Cookie-Banner. Schriften, Grafiken und Skripte laden wir vom eigenen Speicherplatz, nicht von Servern Dritter.</p>
+    <p>Wir zählen, wie oft auf Anruf- und WhatsApp-Knöpfe getippt wird und auf welcher Seite. Dabei speichern wir nur die Art des Klicks und die Seite, keine Telefonnummer, keinen Namen und keine IP-Adresse. So sehen wir, ob die Kontaktwege gut zu finden sind. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DS-GVO.</p>
+
+    <h2>Weitergabe von Daten</h2>
+    <p>Wir verkaufen deine Daten nicht und geben sie nicht zu Werbezwecken weiter. Eine Weitergabe gibt es nur, soweit sie für Abholung, Verwertung und Abmeldung deines Autos nötig ist (zum Beispiel an die Zulassungsstelle) oder ein Gesetz sie vorschreibt.</p>
+
+    <h2>Wie lange speichern wir?</h2>
+    <p>Anfragen, aus denen kein Auftrag wird, löschen wir, sobald sie erledigt sind. Kaufverträge und Nachweise bewahren wir so lange auf, wie es Handels- und Steuerrecht verlangen.</p>
+
+    <h2>Deine Rechte</h2>
+    <p>Du kannst Auskunft über deine gespeicherten Daten verlangen, falsche Angaben berichtigen lassen, die Löschung oder Einschränkung der Verarbeitung verlangen, der Verarbeitung widersprechen und deine Daten in einem gängigen Format erhalten. Schreib uns dafür einfach an <a href="mailto:{MAIL}">{MAIL}</a>.</p>
+    <p>Du kannst dich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel bei der Landesbeauftragten für Datenschutz und Informationsfreiheit Nordrhein-Westfalen.</p>
+
+    <h2>Änderungen</h2>
+    <p>Wenn sich an der Website etwas ändert, passen wir diese Erklärung an. Hier steht immer die aktuelle Fassung.</p>
+  </div>
+</section>
+""" + fuss(1)
+
+
+def danke():
+    """Ziel des Formulars, falls das Skript nicht läuft (ohne Skript schickt der Browser das Formular klassisch ab)."""
+    return kopf("Danke | NRW-Autoverwertung.de", "Deine Anfrage ist angekommen.", 1, index=False) + f"""
+<section class="abschnitt">
+  <div class="innen spalte text">
+    <h1>Danke, deine Anfrage ist da.</h1>
+    <p>Wir rufen dich so schnell wie möglich zurück.</p>
+    <p class="knoepfe"><a class="knopf" href="{TEL_LINK}">{HOERER} Eilig? {TEL} anrufen</a> <a class="knopf rand" href="../">Zur Startseite</a></p>
+  </div>
+</section>
+""" + fuss(1)
+
+
+def nicht_gefunden():
+    """404-Seite. Netlify liefert sie unter jeder Adresse aus, deshalb feste Pfade ab der Hauptadresse."""
+    seite = kopf("Seite nicht gefunden | NRW-Autoverwertung.de", "Diese Seite gibt es nicht.", 0, index=False) + f"""
+<section class="abschnitt">
+  <div class="innen spalte text">
+    <h1>Diese Seite gibt es nicht (mehr).</h1>
+    <p>Vielleicht hat sich die Adresse geändert. Dein Auto holen wir trotzdem ab, überall in NRW und kostenlos.</p>
+    <p class="knoepfe"><a class="knopf" href="{TEL_LINK}">{HOERER} {TEL} anrufen</a> <a class="knopf rand" href="/">Zur Startseite</a></p>
+  </div>
+</section>
+""" + fuss(0)
+    for alt, neu in (('href="style.css"', 'href="/style.css"'), ('href="favicon.svg"', 'href="/favicon.svg"'),
+                     ('href="apple-touch-icon.png"', 'href="/apple-touch-icon.png"'), ('href="fonts/', 'href="/fonts/'),
+                     ('src="app.js"', 'src="/app.js"'), ('href="./"', 'href="/"'), ('href="#', 'href="/#'),
+                     ('href="ratgeber/', 'href="/ratgeber/'), ('href="impressum/', 'href="/impressum/'), ('href="datenschutz/', 'href="/datenschutz/')):
+        seite = seite.replace(alt, neu)
+    return seite
+
+
+WEITERLEITUNGEN = """# Weiterleitungen für nrw-autoverwertung.de (Netlify). Erzeugt von quelltext/nrw-autoverwertung/bauen.py.
+# Die frühere WordPress-Seite zeigte seit mindestens Januar 2025 nur noch "Wartungsarbeiten". Ihre alten Adressen
+# sind unbekannt, deshalb landen alle Adressen ohne eigene Datei auf der Startseite (wie bei autoverwertung.de.com).
+# Die Regeln greifen nur, wenn es unter der Adresse keine Datei gibt. Bewusst mit Platzhaltern statt /*,
+# eine Regel /* nach / wertet Netlify als Schleife und wendet sie nicht an.
+/kontakt            /#anfrage           301
+/kontakt/           /#anfrage           301
+/datenschutzerklaerung/  /datenschutz/  301
+/:eins              /   301
+/:eins/:zwei        /   301
+/:eins/:zwei/:drei  /   301
+"""
+
+NETLIFY_TOML = """# Netlify-Einstellungen für nrw-autoverwertung.de.
+# Im Netlify-Projekt als Basisordner "nrw-autoverwertung" eintragen. Kein Build-Befehl nötig.
+[build]
+  publish = "."
+
+[functions]
+  directory = "netlify/functions"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+"""
+
+FAVICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="4" fill="#1f4a3a"/><path d="M8 25V7h3.6l7.2 11.2V7H22.4v18h-3.6L11.6 13.8V25z" fill="#f3c623"/></svg>
+"""
+
+
+def bilder():
+    """favicon.ico und apple-touch-icon.png aus derselben Form wie favicon.svg (braucht Pillow)."""
+    try:
+        from PIL import Image, ImageDraw
+    except ImportError:
+        print("Pillow fehlt, favicon.ico und apple-touch-icon.png nicht neu erzeugt")
+        return
+    def zeichne(groesse):
+        f = groesse / 32
+        bild = Image.new("RGB", (groesse, groesse), "#1f4a3a")
+        punkte = [(8, 25), (8, 7), (11.6, 7), (18.8, 18.2), (18.8, 7), (22.4, 7), (22.4, 25), (18.8, 25), (11.6, 13.8), (11.6, 25)]
+        ImageDraw.Draw(bild).polygon([(x * f, y * f) for x, y in punkte], fill="#f3c623")
+        return bild
+    zeichne(180).save(ZIEL / "apple-touch-icon.png")
+    zeichne(64).save(ZIEL / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)])
 
 
 CSS = '''@font-face{font-family:"Barlow";src:url(fonts/barlow-400.woff2) format("woff2");font-weight:400;font-display:swap}
@@ -504,6 +662,11 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--tinte);outline-offs
 .anfrage .knopf{width:100%;justify-content:center;margin-top:.3rem}
 .status{margin:.6rem 0 0;font-weight:600;color:var(--gruen)}
 .status:empty{display:none}
+.status.fehler{color:#a4281b}
+.status a{margin-left:.3rem}
+.falle{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.feld input[type=file]{padding:.5rem;font-size:.95rem}
+.knopf[disabled]{opacity:.6;cursor:progress}
 .klein{font-size:.93rem;line-height:1.5;color:var(--grau)}
 .anfrage .klein{margin:.7rem 0 0}
 .teile{background:var(--stahl);border-bottom:1px solid var(--linie);padding:2.3rem 0}
@@ -567,36 +730,37 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--tinte);outline-offs
 '''
 
 
-JS = '''// Entwurf: Das Formular öffnet WhatsApp mit den Angaben. Fertige Seite: Netlify-Formular mit Mail an Adam.
-(function () {
-  var form = document.getElementById("anfrage");
-  if (!form) return;
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    var w = function (n) { return (form.elements[n].value || "").trim(); };
-    var zeilen = ["Hallo, ich möchte ein Auto verwerten lassen.", "Fahrzeug: " + w("marke")];
-    if (w("baujahr")) zeilen.push("Baujahr: " + w("baujahr"));
-    zeilen.push("Zustand: " + w("zustand"), "Standort: " + w("ort"), "Telefon: " + w("telefon"));
-    form.querySelector(".status").textContent = "WhatsApp öffnet sich mit deinen Angaben.";
-    window.open("https://wa.me/" + form.dataset.wa + "?text=" + encodeURIComponent(zeilen.join("\\n")), "_blank", "noopener");
-  });
-})();
-'''
-
-
 def main():
     ZIEL.mkdir(exist_ok=True)
     (ZIEL / "style.css").write_text(CSS, encoding="utf-8")
-    (ZIEL / "app.js").write_text(JS, encoding="utf-8")
+    shutil.copyfile(HIER / "app.js", ZIEL / "app.js")
     (ZIEL / "index.html").write_text(startseite(), encoding="utf-8")
     for o in STAEDTE:
         (ZIEL / o["slug"]).mkdir(exist_ok=True)
         (ZIEL / o["slug"] / "index.html").write_text(stadtseite(o), encoding="utf-8")
-    (ZIEL / "impressum").mkdir(exist_ok=True)
-    (ZIEL / "impressum" / "index.html").write_text(impressum(), encoding="utf-8")
+    for ordner, inhalt in (("impressum", impressum), ("datenschutz", datenschutz), ("danke", danke)):
+        (ZIEL / ordner).mkdir(exist_ok=True)
+        (ZIEL / ordner / "index.html").write_text(inhalt(), encoding="utf-8")
     (ZIEL / "ratgeber" / "verwertungsnachweis").mkdir(parents=True, exist_ok=True)
     (ZIEL / "ratgeber" / "verwertungsnachweis" / "index.html").write_text(ratgeber_verwertungsnachweis(), encoding="utf-8")
-    print("nrw-autoverwertung geschrieben (Entwurf, noindex):", 3 + len(STAEDTE), "Seiten")
+    (ZIEL / "404.html").write_text(nicht_gefunden(), encoding="utf-8")
+    (ZIEL / "_redirects").write_text(WEITERLEITUNGEN, encoding="utf-8")
+    (ZIEL / "netlify.toml").write_text(NETLIFY_TOML, encoding="utf-8")
+    (ZIEL / "favicon.svg").write_text(FAVICON, encoding="utf-8")
+    bilder()
+    (ZIEL / "netlify" / "functions").mkdir(parents=True, exist_ok=True)
+    for funktion in ("submission-created.js", "klick.js"):
+        shutil.copyfile(HIER / "funktionen" / funktion, ZIEL / "netlify" / "functions" / funktion)
+    seiten = [""] + [f"{o['slug']}/" for o in STAEDTE] + ["ratgeber/verwertungsnachweis/"]
+    if LIVE:
+        (ZIEL / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n", encoding="utf-8")
+        (ZIEL / "sitemap.xml").write_text(
+            '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            + "".join(f"  <url><loc>{DOMAIN}/{s}</loc></url>\n" for s in seiten) + "</urlset>\n", encoding="utf-8")
+    else:
+        (ZIEL / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
+        (ZIEL / "sitemap.xml").unlink(missing_ok=True)
+    print(f"nrw-autoverwertung geschrieben ({'LIVE' if LIVE else 'Entwurf, noindex'}):", len(seiten) + 4, "Seiten")
 
 
 if __name__ == "__main__":

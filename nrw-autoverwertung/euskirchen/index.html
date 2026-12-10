@@ -6,7 +6,13 @@
 <title>Autoverwertung Euskirchen: Abholung, Nachweis und Abmeldung | NRW-Autoverwertung.de</title>
 <meta name="description" content="Autoverwertung Euskirchen: kostenlose Abholung im Kreis Euskirchen, Verwertungsnachweis vom anerkannten Demontagebetrieb, Abmeldung kostenlos durch uns.">
 <meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Autoverwertung Euskirchen: Abholung, Nachweis und Abmeldung | NRW-Autoverwertung.de">
+<meta property="og:description" content="Autoverwertung Euskirchen: kostenlose Abholung im Kreis Euskirchen, Verwertungsnachweis vom anerkannten Demontagebetrieb, Abmeldung kostenlos durch uns.">
+<meta property="og:locale" content="de_DE">
 <meta name="theme-color" content="#1f4a3a">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preload" href="../fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
 </head>
@@ -36,7 +42,9 @@
       <p class="ruf-gross"><span>Anruf oder WhatsApp</span><a href="tel:+4915231344444">0152 313 444 44</a></p>
       <p class="ruf-zusatz">Jeden Tag erreichbar, auch am Wochenende. Am schnellsten geht es mit einem <a href="https://wa.me/4915231344444?text=Hallo%2C%20ich%20schicke%20euch%20ein%20Foto%20von%20meinem%20Auto.">Foto per WhatsApp</a>.</p>
     </div>
-    <form class="anfrage" id="anfrage" data-wa="4915231344444" autocomplete="on">
+    <form class="anfrage" id="anfrage" name="anfrage" method="POST" action="/danke/" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="website" data-tel="0152 313 444 44" data-tel-link="tel:+4915231344444" data-wa-link="https://wa.me/4915231344444?text=Hallo%2C%20ich%20schicke%20euch%20ein%20Foto%20von%20meinem%20Auto." autocomplete="on">
+      <input type="hidden" name="form-name" value="anfrage">
+      <p class="falle"><label>Bitte leer lassen <input name="website" tabindex="-1" autocomplete="off"></label></p>
       <h2>Auto anmelden</h2>
       <p class="sub">Wir rufen dich zurück und nennen dir Preis und Termin.</p>
       <div class="feld"><label for="marke">Marke und Modell</label><input id="marke" name="marke" placeholder="z. B. Opel Astra" required></div>
@@ -48,9 +56,15 @@
         <div class="feld"><label for="ort">PLZ oder Ort</label><input id="ort" name="ort" placeholder="Wo steht das Auto?" required autocomplete="postal-code" value="Euskirchen"></div>
         <div class="feld"><label for="telefon">Telefon</label><input id="telefon" name="telefon" type="tel" inputmode="tel" placeholder="Für den Rückruf" required autocomplete="tel"></div>
       </div>
+      <div class="feld">
+        <label for="fotos">Fotos vom Auto (bis zu 3, freiwillig)</label>
+        <input id="fotos" type="file" accept="image/*" multiple>
+        <input class="falle" type="file" name="foto1" tabindex="-1" aria-hidden="true"><input class="falle" type="file" name="foto2" tabindex="-1" aria-hidden="true"><input class="falle" type="file" name="foto3" tabindex="-1" aria-hidden="true">
+        <input type="hidden" name="seite" value="">
+      </div>
       <button class="knopf" type="submit">Anfrage senden</button>
       <p class="status" role="status" aria-live="polite"></p>
-      <p class="klein">Wir nutzen deine Angaben nur für deine Anfrage.</p>
+      <p class="klein">Wir nutzen deine Angaben nur für deine Anfrage. Mehr dazu im <a href="../datenschutz/">Datenschutz</a>.</p>
     </form>
   </div>
 </section>
@@ -112,7 +126,7 @@
       <p>Autoteile bei Jusef: <a href="tel:+491737000334" data-klick="teile">0173 7000334</a>, 9 bis 18 Uhr</p>
     </div>
     <div>
-      <p><a href="../ratgeber/verwertungsnachweis/">Ratgeber Verwertungsnachweis</a><br><a href="../impressum/">Impressum</a></p>
+      <p><a href="../ratgeber/verwertungsnachweis/">Ratgeber Verwertungsnachweis</a><br><a href="../impressum/">Impressum</a><br><a href="../datenschutz/">Datenschutz</a></p>
       <p class="klein">Vom selben Betrieb: <a href="https://auto-schrottplatz.de/">auto-schrottplatz.de</a> (Auto verschrotten und abholen lassen, deutschlandweit) und <a href="https://autoverwertung.de.com/">autoverwertung.de.com</a> (Ankauf von PKW, LKW, Bussen und Baumaschinen).</p>
     </div>
   </div>

@@ -53,6 +53,11 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--tinte);outline-offs
 .anfrage .knopf{width:100%;justify-content:center;margin-top:.3rem}
 .status{margin:.6rem 0 0;font-weight:600;color:var(--gruen)}
 .status:empty{display:none}
+.status.fehler{color:#a4281b}
+.status a{margin-left:.3rem}
+.falle{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.feld input[type=file]{padding:.5rem;font-size:.95rem}
+.knopf[disabled]{opacity:.6;cursor:progress}
 .klein{font-size:.93rem;line-height:1.5;color:var(--grau)}
 .anfrage .klein{margin:.7rem 0 0}
 .teile{background:var(--stahl);border-bottom:1px solid var(--linie);padding:2.3rem 0}

@@ -1,0 +1,11 @@
+# Weiterleitungen für nrw-autoverwertung.de (Netlify). Erzeugt von quelltext/nrw-autoverwertung/bauen.py.
+# Die frühere WordPress-Seite zeigte seit mindestens Januar 2025 nur noch "Wartungsarbeiten". Ihre alten Adressen
+# sind unbekannt, deshalb landen alle Adressen ohne eigene Datei auf der Startseite (wie bei autoverwertung.de.com).
+# Die Regeln greifen nur, wenn es unter der Adresse keine Datei gibt. Bewusst mit Platzhaltern statt /*,
+# eine Regel /* nach / wertet Netlify als Schleife und wendet sie nicht an.
+/kontakt            /#anfrage           301
+/kontakt/           /#anfrage           301
+/datenschutzerklaerung/  /datenschutz/  301
+/:eins              /   301
+/:eins/:zwei        /   301
+/:eins/:zwei/:drei  /   301

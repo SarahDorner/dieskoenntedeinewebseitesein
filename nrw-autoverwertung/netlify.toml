@@ -1,0 +1,19 @@
+# Netlify-Einstellungen für nrw-autoverwertung.de.
+# Im Netlify-Projekt als Basisordner "nrw-autoverwertung" eintragen. Kein Build-Befehl nötig.
+[build]
+  publish = "."
+
+[functions]
+  directory = "netlify/functions"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
