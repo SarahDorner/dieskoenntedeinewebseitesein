@@ -317,8 +317,10 @@ WEITERLEITUNGEN = '''# Weiterleitungen der alten Adressen von autoverwertung.de.
 
 # Alle übrigen alten Adressen der früheren Seite (rund 2.000 Ortsseiten nach dem Muster /Autoverschrottung-Ort/
 # und alles andere, was es nicht mehr gibt) landen auf der Startseite. Sarahs Freigabe vom 10.12.2026.
-# Die Regel greift nur, wenn es unter der Adresse keine Datei gibt. Muss die letzte Zeile bleiben.
-/*   /   301
+# Die Regeln greifen nur, wenn es unter der Adresse keine Datei gibt. Müssen die letzten Zeilen bleiben.
+# Bewusst mit Platzhaltern statt /*: Eine Regel /* nach / wertet Netlify als Schleife und wendet sie nicht an.
+/:eins          /   301
+/:eins/:zwei    /   301
 '''
 
 NETLIFY_TOML = '''# Netlify-Einstellungen für autoverwertung.de.com.
