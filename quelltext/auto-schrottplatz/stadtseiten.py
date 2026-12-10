@@ -10,6 +10,7 @@ Google als Brückenseite. Anrede gegenüber den Kunden: Du (Wunsch Adam, 22.11.2
 """
 import html
 import json
+import hashlib
 import pathlib
 
 ZIEL = pathlib.Path(__file__).resolve().parents[2] / "auto-schrottplatz"
@@ -1396,31 +1397,144 @@ STAEDTE = [
 ]
 
 
+# --- Textvarianten (Sarah, 10.12.2026) -------------------------------------------------------------
+# Die 60 Stadtseiten waren zu rund 85 Prozent wortgleich. Google wertet viele fast gleiche Ortsseiten
+# als Brückenseiten. Deshalb gibt es für jeden Baustein mehrere Fassungen mit denselben Fakten. Welche
+# Fassung eine Stadt bekommt, hängt fest am Slug (kein Zufall): Ein neuer Lauf ändert also nichts.
+# Fakten, die in allen Fassungen gleich bleiben müssen: Abholung kostenlos, oft innerhalb von 6 Stunden
+# oder Wunschtermin, Festpreis vorab, Restwert bei Übergabe (bar oder Echtzeitüberweisung), Abmeldung
+# kostenlos, Einzelfälle 2.500 bis 3.000 Euro, Partnerbetriebe und Hotline.
+def wahl(slug, salz, liste):
+    return liste[int(hashlib.md5(f"{slug}:{salz}".encode()).hexdigest(), 16) % len(liste)]
+
+
+def umland_satz(s):
+    orte = [o for _, o in s["umland"]]
+    start = int(hashlib.md5(f"{s['slug']}:umland".encode()).hexdigest(), 16) % len(orte)
+    drei = [orte[(start + i) % len(orte)] for i in range(min(3, len(orte)))]
+    liste = ", ".join(drei[:-1]) + " und " + drei[-1] if len(drei) > 1 else drei[0]
+    return wahl(s["slug"], "umlandform", [
+        f"Im Umland sind wir genauso unterwegs, zum Beispiel in {liste}.",
+        f"Auch rund um {s['name']} holen wir ab, etwa in {liste}.",
+        f"Steht dein Auto außerhalb, zum Beispiel in {liste}? Auch dort holen wir ab.",
+    ])
+
+
+def bausteine(s):
+    n, i, slug = s["name"], s["in"], s["slug"]
+    w = lambda salz, liste: wahl(slug, salz, liste)
+    intro = w("intro", [
+        ("Du musst nicht zum Schrottplatz fahren. Wir kommen zu dir.",
+         f"Wir holen in ganz Deutschland ab, auch {i}. Du musst dein Auto nirgendwo hinbringen: Unsere Fahrer kommen mit dem Transporter zu dir, laden das Fahrzeug auf und nehmen es mit. Die Abholung kostet dich nichts."),
+        (f"Der Schrottplatz kommt zu dir nach {n}.",
+         f"Statt selbst einen Verwerter anzufahren, bestellst du uns einfach vor die Tür. Unser Fahrer kommt mit dem Transporter vorbei, lädt dein Auto auf und fährt es weg. Für die Abholung {i} zahlst du keinen Cent."),
+        (f"Auto loswerden {i}, ohne selbst zu fahren.",
+         f"Ein Auto, das nicht mehr fährt, bekommst du schlecht zum Verwerter. Musst du auch nicht. Wir schicken einen Transporter, {i} genauso wie im Rest von Deutschland, und nehmen das Fahrzeug kostenlos mit."),
+        (f"Wir holen dein altes Auto {i} ab.",
+         "Du nennst uns den Standort, wir erledigen den Rest. Der Transporter kommt zu dir, das Auto wird verladen, und du bist es los. Anfahrt und Aufladen sind für dich kostenlos, egal in welchem Stadtteil."),
+    ])
+    ablauf = w("ablauf", [
+        (f"Autoverwertung {i}: So läuft die Abholung ab",
+         "Du schickst uns Marke, Modell, Baujahr und ein paar Fotos. Wir nennen dir einen Festpreis und stimmen einen Termin ab. Oft sind wir schon innerhalb von 6 Stunden bei dir. Wenn du noch auf dein neues Auto wartest, kommen wir zu deinem Wunschtermin, auch erst in ein paar Wochen. Am Abholtag brauchen wir nur Zugang zum Fahrzeug, die Papiere und die Schlüssel. Den Restwert zahlen wir direkt bei der Übergabe, bar oder per Echtzeitüberweisung."),
+        (f"Autoverwertung {i}: vom Foto bis zur Abholung",
+         "Am Anfang stehen ein paar Eckdaten: Marke, Modell, Baujahr, dazu am besten Fotos. Daraus machen wir dir einen Festpreis. Passt er dir, suchen wir einen Termin, oft klappt es noch innerhalb von 6 Stunden. Wartest du noch auf dein neues Auto, kommen wir auch erst in ein paar Wochen, ganz nach deinem Wunschtermin. Bei der Abholung brauchen wir die Papiere, die Schlüssel und freien Zugang zum Auto. Dein Geld bekommst du direkt bei der Übergabe, bar oder per Echtzeitüberweisung."),
+        (f"Autoverwertung {i} in vier Schritten",
+         "Erstens: Du schickst Marke, Modell, Baujahr und ein paar Fotos. Zweitens: Du bekommst von uns einen Festpreis. Drittens: Wir vereinbaren den Termin, oft schon innerhalb von 6 Stunden, auf Wunsch aber auch erst in einigen Wochen, wenn dein neues Auto noch nicht da ist. Viertens: Wir kommen, du gibst uns Papiere und Schlüssel, und wir zahlen den Restwert sofort bei der Übergabe, bar oder per Echtzeitüberweisung."),
+        (f"Autoverwertung {i}: Was nach deiner Anfrage passiert",
+         "Mit Marke, Modell, Baujahr und ein paar Bildern können wir dein Auto einschätzen und dir einen Festpreis nennen. Den Abholtermin legst du mit uns fest: Häufig sind wir innerhalb von 6 Stunden da, und wer noch auf den Neuwagen wartet, bekommt einen Wunschtermin in ein paar Wochen. Am Tag selbst reichen Papiere, Schlüssel und ein zugängliches Fahrzeug. Der Restwert wird bei der Übergabe bezahlt, bar oder als Echtzeitüberweisung."),
+    ])
+    return {
+        "intro_h": intro[0], "intro_p": intro[1] + " " + umland_satz(s),
+        "ablauf_h": ablauf[0], "ablauf_p": ablauf[1],
+        "fakt2": w("fakt2", ["Oft schon innerhalb von 6 Stunden oder zum Wunschtermin",
+                             "Abholung oft in 6 Stunden, sonst zum Wunschtermin",
+                             "Wunschtermin oder schnell: oft innerhalb von 6 Stunden"]),
+        "fakt3": w("fakt3", ["Du bekommst immer den Restwert, Abmeldung kostenlos",
+                             "Restwert bei der Übergabe, Abmeldung kostenlos",
+                             "Immer mit Restwert und kostenloser Abmeldung"]),
+        "box1_h": w("box1", ["Das brauchen wir am Abholtag", "Bitte am Abholtag bereithalten", "Was du zur Abholung brauchst"]),
+        "box2_h": w("box2", ["Das bekommst du schriftlich", "Diese Unterlagen bekommst du von uns", "Deine Belege nach der Abholung"]),
+        "box3": w("box3", [
+            ("Nicht nur Autos", "Wir nehmen alles, was auf Reifen läuft: Autos, Transporter, Motorräder und Wohnmobile. In jedem Zustand."),
+            ("Auch Transporter und Motorräder", "Es muss kein PKW sein. Wir holen auch Transporter, Motorräder und Wohnmobile ab, egal in welchem Zustand."),
+            ("Was wir alles mitnehmen", "Autos, Transporter, Motorräder, Wohnmobile: Solange es Reifen hat, holen wir es ab. Der Zustand spielt keine Rolle."),
+        ]),
+        "box4": w("box4", [
+            ("Gut zu wissen", "Ein abgemeldetes Auto darf nicht an der öffentlichen Straße stehen bleiben. Wenn dein Fahrzeug schon ohne Zulassung draußen parkt, melde dich am besten zeitnah. Wir suchen dann einen schnellen Termin."),
+            ("Abgemeldet an der Straße?", "Ohne Zulassung darf ein Auto nicht im öffentlichen Straßenraum parken. Steht deins schon so draußen, warte nicht lange und melde dich. Wir finden einen schnellen Termin."),
+            ("Wichtig bei abgemeldeten Autos", "Ein Auto ohne Zulassung gehört nicht an die öffentliche Straße. Parkt dein Fahrzeug schon abgemeldet draußen, ruf am besten gleich an, dann kommen wir kurzfristig."),
+        ]),
+        "bezirke_p": w("bezirke", [
+            f"Die Abholung ist überall {i} kostenlos. Hier ein Überblick mit Beispielen.",
+            f"Egal in welchem Teil der Stadt dein Auto steht: Die Abholung {i} kostet nichts. Die Tabelle zeigt Beispiele.",
+            "Wir fahren jeden Stadtteil an, kostenlos. Ein paar Beispiele findest du hier.",
+        ]),
+        "final": w("final", [
+            (f"Dein Auto steht {i}? Wir holen es.",
+             "Eckdaten oder Fotos schicken, Festpreis bekommen, Termin abstimmen. Unverbindlich und kostenlos. Per Anruf, WhatsApp oder E-Mail."),
+            (f"Auto {i} abholen lassen? Melde dich.",
+             "Schick uns Eckdaten oder Fotos, wir nennen dir einen Festpreis und stimmen den Termin ab. Das kostet nichts und verpflichtet dich zu nichts. Anruf, WhatsApp oder E-Mail, wie es dir passt."),
+            (f"Bereit, dein Auto {i} abzugeben?",
+             "Ein paar Eckdaten oder Fotos reichen. Du bekommst einen Festpreis, wir finden einen Termin. Unverbindlich, kostenlos und auf dem Weg, der dir am liebsten ist: Anruf, WhatsApp oder E-Mail."),
+        ]),
+    }
+
+
 def ergaenze(s):
     """Füllt Texte, die bei den meisten Städten gleich aufgebaut sind, aus den Ortsangaben."""
     s = dict(s)
-    n, b = s["name"], s["bewohner"]
+    n, b, slug = s["name"], s["bewohner"], s["slug"]
+    w = lambda salz, liste: wahl(slug, salz, liste)
     if "in" not in s:
         s["in"] = f"in {n}"
+    i = s["in"]
     if "stelle" not in s:
         s["stelle"] = f"die Kfz-Zulassungsstelle der Stadt {n}"
+    st = s["stelle"]
     if "lead" not in s:
-        s["lead"] = f"{s['von_bis']}: Wir holen dein Fahrzeug kostenlos bei dir ab, zahlen dir den Restwert bei der Übergabe und melden das Auto kostenlos für dich ab."
+        s["lead"] = w("lead", [
+            f"{s['von_bis']}: Wir holen dein Fahrzeug kostenlos bei dir ab, zahlen dir den Restwert bei der Übergabe und melden das Auto kostenlos für dich ab.",
+            f"{s['von_bis']}: Dein Auto holen wir kostenlos ab. Den Restwert zahlen wir bei der Übergabe, und die Abmeldung übernehmen wir ohne Kosten für dich.",
+            f"{s['von_bis']}: Wir kommen zu dir, laden dein Fahrzeug kostenlos auf, zahlen den Restwert direkt bei der Übergabe und melden es kostenlos ab.",
+        ])
     if "titel" not in s:
         s["titel"] = f"Autoverwertung {n}: Autoschrottplatz mit kostenloser Abholung"
     if "meta" not in s:
         # Stand 07.12.2026: Nutzen zuerst, Telefonnummer am Ende (Adam bevorzugt Anrufe). Unter 160 Zeichen halten.
         s["meta"] = f"Autoverwertung in {n}: kostenlose Abholung, oft in 6 Stunden. Restwert bar, Abmeldung und Verwertungsnachweis inklusive. Anruf: {TEL}"
     if "praktisch" not in s:
-        s["praktisch"] = f"Gerade in {n} ist das praktisch. Wer ein Auto ohne TÜV oder mit Motorschaden hat, darf damit nicht mehr durch die Stadt fahren, und ein Abschleppdienst zum nächsten Verwerter kostet schnell mehr, als das Auto wert ist."
+        s["praktisch"] = w("praktisch", [
+            f"Gerade in {n} ist das praktisch. Wer ein Auto ohne TÜV oder mit Motorschaden hat, darf damit nicht mehr durch die Stadt fahren, und ein Abschleppdienst zum nächsten Verwerter kostet schnell mehr, als das Auto wert ist.",
+            f"Ohne TÜV oder mit Motorschaden kommst du {i} nicht mehr legal zum nächsten Verwerter. Einen Abschleppdienst zu rufen lohnt sich selten, denn der kostet oft mehr, als das Auto noch bringt. Deshalb kommen wir zu dir.",
+            f"Viele alte Autos {i} haben keinen TÜV mehr oder springen nicht an. Selbst hinfahren fällt damit aus, und ein privat bestellter Abschleppwagen frisst schnell den ganzen Restwert auf. Bei uns ist die Abholung schon dabei.",
+            f"Das spart dir {i} Zeit und Geld: Ein Auto mit abgelaufenem TÜV oder kaputtem Motor darf nicht mehr auf die Straße, und Abschleppen auf eigene Rechnung ist teuer. Wir bringen den Transporter mit, ohne Aufpreis.",
+        ])
     if "eng_titel" not in s:
-        s["eng_titel"] = "Tiefgaragen, Hinterhöfe, enge Straßen"
+        s["eng_titel"] = w("engtitel", ["Tiefgaragen, Hinterhöfe, enge Straßen", "Auch aus Tiefgarage und Hinterhof",
+                                        "Schwierige Stellplätze sind kein Problem"])
     if "eng_text" not in s:
-        s["eng_text"] = f"Viele Autos in {n} stehen dort, wo ein Abschleppwagen nicht einfach vorfahren kann: {s['eng_orte']}. Das ist für uns kein Problem. Wir holen dein Auto überall raus und bringen das passende Werkzeug mit. Schreib uns kurz, wie das Fahrzeug steht und ob es noch rollt."
+        eo = s["eng_orte"]
+        s["eng_text"] = w("engtext", [
+            f"Viele Autos in {n} stehen dort, wo ein Abschleppwagen nicht einfach vorfahren kann: {eo}. Das ist für uns kein Problem. Wir holen dein Auto überall raus und bringen das passende Werkzeug mit. Schreib uns kurz, wie das Fahrzeug steht und ob es noch rollt.",
+            f"Nicht jedes Auto {i} steht bequem am Straßenrand. Manche stehen {eo}. Auch da holen wir es raus, das passende Werkzeug haben wir dabei. Sag uns vorher kurz, wie das Fahrzeug steht und ob es noch rollt.",
+            f"Ob {eo}: Wir kommen auch dorthin, wo ein normaler Abschleppwagen nicht einfach vorfahren kann. Das nötige Werkzeug bringen wir mit. Schreib uns nur vorab, wie das Auto steht und ob es noch rollt.",
+        ])
     if "abmelden" not in s:
-        s["abmelden"] = f"Für die Abmeldung ist {s['stelle']} zuständig, alternativ geht es online über die internetbasierte Fahrzeugzulassung. Den Weg kannst du dir sparen: Wir melden dein Auto kostenlos für dich ab. Die Abmeldebescheinigung und den Verwertungsnachweis bekommst du per WhatsApp, E-Mail oder Post."
+        s["abmelden"] = w("abmelden", [
+            f"Für die Abmeldung ist {st} zuständig, alternativ geht es online über die internetbasierte Fahrzeugzulassung. Den Weg kannst du dir sparen: Wir melden dein Auto kostenlos für dich ab. Die Abmeldebescheinigung und den Verwertungsnachweis bekommst du per WhatsApp, E-Mail oder Post.",
+            f"Dein Auto melden wir kostenlos für dich ab, du musst also nicht selbst los. Zuständig wäre {st}, online geht es über die internetbasierte Fahrzeugzulassung. Abmeldebescheinigung und Verwertungsnachweis schicken wir dir per WhatsApp, E-Mail oder Post.",
+            f"Die Abmeldung gehört bei uns dazu und kostet dich nichts. Wer es lieber selbst macht: Zuständig ist {st}, oder du nutzt die internetbasierte Fahrzeugzulassung. Von uns bekommst du die Abmeldebescheinigung und den Verwertungsnachweis per WhatsApp, E-Mail oder Post.",
+        ])
     if "abmelden_kurz" not in s:
-        s["abmelden_kurz"] = f"Zuständig ist {s['stelle']}, alternativ geht es online über die internetbasierte Fahrzeugzulassung. Einfacher: Wir melden dein Auto kostenlos für dich ab und schicken dir die Abmeldebescheinigung per WhatsApp, E-Mail oder Post."
+        s["abmelden_frage"], s["abmelden_kurz"] = w("abmeldenkurz", [
+            (f"Wo melde ich mein Auto in {n} ab?",
+             f"Zuständig ist {st}, alternativ geht es online über die internetbasierte Fahrzeugzulassung. Einfacher: Wir melden dein Auto kostenlos für dich ab und schicken dir die Abmeldebescheinigung per WhatsApp, E-Mail oder Post."),
+            (f"Muss ich mein Auto in {n} selbst abmelden?",
+             f"Nein. Wir melden dein Auto kostenlos ab und schicken dir die Abmeldebescheinigung per WhatsApp, E-Mail oder Post. Wer es selbst machen will: Zuständig ist {st}, oder du nutzt die internetbasierte Fahrzeugzulassung."),
+            (f"Wer kümmert sich in {n} um die Abmeldung?",
+             f"Das übernehmen wir kostenlos für dich, die Abmeldebescheinigung kommt per WhatsApp, E-Mail oder Post. Möchtest du selbst hin, ist {st} zuständig. Online geht es über die internetbasierte Fahrzeugzulassung."),
+        ])
+    s.setdefault("abmelden_frage", f"Wo melde ich mein Auto in {n} ab?")
     if "umland_titel" not in s:
         s["umland_titel"] = f"Auch im {b} Umland"
     if "faq_titel" not in s:
@@ -1429,28 +1543,82 @@ def ergaenze(s):
 
 
 def faq(s):
-    n = s["name"]
-    return [
+    n, i, slug = s["name"], s["in"], s["slug"]
+    w = lambda salz, liste: wahl(slug, salz, liste)
+    platz = w("f1", [
         (f"Habt ihr einen Schrottplatz in {n}?",
          f"Wir arbeiten in ganz Deutschland mit Partnerbetrieben zusammen. Wenn du dein Auto selbst bringen möchtest, ruf unsere Hotline an: {TEL}. Wir nennen dir die nächste Annahmestelle in deiner Nähe. Bequemer ist die Abholung: Unsere eigenen Fahrer kommen kostenlos direkt zu dir."),
-        (f"Was kostet die Abholung in {n}?",
-         "Nichts. Die Abholung ist kostenlos, in allen Stadtteilen und im Umland."),
-        ("Bekomme ich für mein altes Auto noch Geld?",
-         "Ja. Du bekommst immer den Restwert für dein Fahrzeug. Wir nennen dir vorab einen Festpreis und zahlen bei der Übergabe. Für gut erhaltene Fahrzeuge zahlen wir in einzelnen Fällen auch 2.500 bis 3.000 Euro."),
-        ("Wie schnell meldet ihr euch auf meine Anfrage?",
-         "Meist innerhalb weniger Minuten. Wir rufen dich direkt zurück, das Handy liegt bei uns immer griffbereit."),
-        ("Mein Fahrzeugbrief ist weg. Holt ihr trotzdem ab?",
-         "Ja, wenn der Brief verloren gegangen ist. Du bestätigst uns das schriftlich, und wir vermerken es im Kaufvertrag. Liegt der Brief wegen einer Finanzierung bei der Bank, muss die Bank ihn erst freigeben."),
-        ("Wie schnell holt ihr ab?",
-         "Oft schon innerhalb von 6 Stunden. Oder zum Wunschtermin: Wenn du noch auf dein neues Auto wartest, holen wir das alte auch erst in ein paar Wochen ab."),
-        (f"Wo melde ich mein Auto in {n} ab?", s["abmelden_kurz"]),
-        ("Holt ihr auch aus der Tiefgarage ab?",
-         "Ja. Wir holen dein Auto aus der Tiefgarage, vom Hinterhof oder sogar aus dem Graben. Das passende Werkzeug bringen wir mit. Sag uns vorab die Durchfahrtshöhe und ob das Fahrzeug noch rollt."),
-        ("Mein Auto steht ohne Zulassung an der Straße. Was nun?",
-         "Abgemeldete Fahrzeuge dürfen nicht im öffentlichen Straßenraum stehen. Klebt schon ein roter Aufkleber vom Ordnungsamt am Auto, läuft eine Frist. Melde dich zeitnah, damit wir einen schnellen Abholtermin finden."),
-        ("Nehmt ihr nur Autos?",
-         "Nein. Wir nehmen alles, was auf Reifen läuft: Autos, Transporter, Motorräder und Wohnmobile."),
+        (f"Kann ich mein Auto {i} auch selbst abgeben?",
+         f"Ja, über einen unserer Partnerbetriebe. Wir arbeiten deutschlandweit mit Annahmestellen zusammen. Ruf die Hotline an ({TEL}), dann nennen wir dir die nächste in deiner Nähe. Einfacher ist die kostenlose Abholung durch unsere eigenen Fahrer."),
+        (f"Wo ist euer Schrottplatz in {n}?",
+         f"Wir haben in ganz Deutschland Partnerbetriebe. Welche Annahmestelle für dich am nächsten liegt, sagen wir dir an der Hotline: {TEL}. Die meisten lassen ihr Auto aber einfach kostenlos von unseren Fahrern abholen."),
+    ])
+    kosten = w("f2", [
+        (f"Was kostet die Abholung in {n}?", "Nichts. Die Abholung ist kostenlos, in allen Stadtteilen und im Umland."),
+        (f"Kostet die Abholung in {n} etwas?", "Nein. Wir holen kostenlos ab, im ganzen Stadtgebiet und auch im Umland."),
+        (f"Muss ich für die Abholung in {n} zahlen?", "Nein, die Abholung übernehmen wir. Das gilt für jeden Stadtteil und für das Umland."),
+    ])
+    rest = [
+        w("f3", [
+            ("Bekomme ich für mein altes Auto noch Geld?",
+             "Ja. Du bekommst immer den Restwert für dein Fahrzeug. Wir nennen dir vorab einen Festpreis und zahlen bei der Übergabe. Für gut erhaltene Fahrzeuge zahlen wir in einzelnen Fällen auch 2.500 bis 3.000 Euro."),
+            ("Gibt es für ein altes Auto überhaupt noch Geld?",
+             "Ja, den Restwert bekommst du immer. Wir sagen dir vorher einen Festpreis und zahlen ihn bei der Übergabe. Bei gut erhaltenen Fahrzeugen sind in einzelnen Fällen auch 2.500 bis 3.000 Euro drin."),
+            ("Zahlt ihr mir etwas für mein Auto?",
+             "Ja. Für jedes Fahrzeug gibt es den Restwert, als Festpreis vorab genannt und bei der Übergabe bezahlt. Gut erhaltene Autos bringen in Einzelfällen 2.500 bis 3.000 Euro."),
+        ]),
+        w("f4", [
+            ("Wie schnell meldet ihr euch auf meine Anfrage?",
+             "Meist innerhalb weniger Minuten. Wir rufen dich direkt zurück, das Handy liegt bei uns immer griffbereit."),
+            ("Wann höre ich nach meiner Anfrage von euch?",
+             "In der Regel nach wenigen Minuten. Wir rufen direkt zurück, das Handy haben wir immer dabei."),
+            ("Wie lange dauert es, bis ihr antwortet?",
+             "Meist nur ein paar Minuten. Wir melden uns per Rückruf, denn das Handy liegt bei uns immer griffbereit."),
+        ]),
+        w("f5", [
+            ("Mein Fahrzeugbrief ist weg. Holt ihr trotzdem ab?",
+             "Ja, wenn der Brief verloren gegangen ist. Du bestätigst uns das schriftlich, und wir vermerken es im Kaufvertrag. Liegt der Brief wegen einer Finanzierung bei der Bank, muss die Bank ihn erst freigeben."),
+            ("Ich finde den Fahrzeugbrief nicht mehr. Geht es trotzdem?",
+             "Ja, bei einem verlorenen Brief holen wir trotzdem ab. Du bestätigst den Verlust schriftlich, wir halten das im Kaufvertrag fest. Anders ist es bei einer Finanzierung: Liegt der Brief bei der Bank, muss sie ihn zuerst freigeben."),
+            ("Was ist, wenn der Fahrzeugbrief fehlt?",
+             "Ist er verloren gegangen, ist das kein Hindernis: Du gibst uns eine schriftliche Bestätigung, und wir vermerken es im Kaufvertrag. Liegt der Brief wegen einer Finanzierung noch bei der Bank, braucht es erst deren Freigabe."),
+        ]),
+        w("f6", [
+            ("Wie schnell holt ihr ab?",
+             "Oft schon innerhalb von 6 Stunden. Oder zum Wunschtermin: Wenn du noch auf dein neues Auto wartest, holen wir das alte auch erst in ein paar Wochen ab."),
+            ("Wann könnt ihr mein Auto abholen?",
+             "Häufig innerhalb von 6 Stunden. Du kannst aber auch einen Wunschtermin nennen, zum Beispiel erst in ein paar Wochen, wenn dein neues Auto da ist."),
+            ("Wie kurzfristig ist eine Abholung möglich?",
+             "Oft sind wir schon nach 6 Stunden da. Wer noch auf sein neues Auto wartet, bekommt einen späteren Wunschtermin, auch in einigen Wochen."),
+        ]),
+        (s["abmelden_frage"], s["abmelden_kurz"]),
+        w("f8", [
+            ("Holt ihr auch aus der Tiefgarage ab?",
+             "Ja. Wir holen dein Auto aus der Tiefgarage, vom Hinterhof oder sogar aus dem Graben. Das passende Werkzeug bringen wir mit. Sag uns vorab die Durchfahrtshöhe und ob das Fahrzeug noch rollt."),
+            ("Mein Auto steht in der Tiefgarage. Ist das ein Problem?",
+             "Nein. Wir holen Fahrzeuge aus Tiefgaragen, von Hinterhöfen und zur Not auch aus dem Graben, das Werkzeug dafür haben wir dabei. Wichtig für uns vorab: die Durchfahrtshöhe und ob das Auto noch rollt."),
+            ("Kommt ihr auch an schwierige Stellplätze?",
+             "Ja, ob Tiefgarage, Hinterhof oder sogar Graben. Das passende Werkzeug bringen wir mit. Nenn uns vorher die Durchfahrtshöhe und sag uns, ob das Fahrzeug noch rollt."),
+        ]),
+        w("f9", [
+            ("Mein Auto steht ohne Zulassung an der Straße. Was nun?",
+             "Abgemeldete Fahrzeuge dürfen nicht im öffentlichen Straßenraum stehen. Klebt schon ein roter Aufkleber vom Ordnungsamt am Auto, läuft eine Frist. Melde dich zeitnah, damit wir einen schnellen Abholtermin finden."),
+            ("Am Auto klebt ein roter Aufkleber vom Ordnungsamt. Was tun?",
+             "Dann läuft eine Frist, denn abgemeldete Fahrzeuge dürfen nicht im öffentlichen Straßenraum stehen. Melde dich möglichst bald, wir suchen einen schnellen Abholtermin."),
+            ("Darf mein abgemeldetes Auto an der Straße stehen bleiben?",
+             "Nein, im öffentlichen Straßenraum ist das nicht erlaubt. Hat das Ordnungsamt schon einen roten Aufkleber angebracht, läuft eine Frist. Ruf zeitnah an, dann finden wir einen schnellen Termin."),
+        ]),
+        w("f10", [
+            ("Nehmt ihr nur Autos?",
+             "Nein. Wir nehmen alles, was auf Reifen läuft: Autos, Transporter, Motorräder und Wohnmobile."),
+            ("Holt ihr auch Motorräder oder Transporter ab?",
+             "Ja. Neben Autos nehmen wir Transporter, Motorräder und Wohnmobile, also alles, was auf Reifen läuft."),
+            ("Welche Fahrzeuge nehmt ihr an?",
+             "Alles, was auf Reifen läuft: Autos, Transporter, Motorräder und Wohnmobile."),
+        ]),
     ]
+    dreh = int(hashlib.md5(f"{slug}:faqfolge".encode()).hexdigest(), 16) % len(rest)
+    return [platz, kosten] + rest[dreh:] + rest[:dreh]
 
 
 def seite(s):
@@ -1458,6 +1626,7 @@ def seite(s):
     s = ergaenze(s)
     n, slug = s["name"], s["slug"]
     fragen = faq(s)
+    v = bausteine(s)
     ld_service = {"@context": "https://schema.org", "@type": "Service", "serviceType": "Autoverwertung mit Abholung",
                   "name": f"Auto verschrotten in {n}",
                   "provider": {"@type": "AutomotiveBusiness", "name": "Auto-Schrottplatz.de",
@@ -1554,8 +1723,8 @@ def seite(s):
       <p class="lead">{e(s['lead'])}</p>
       <ul class="facts">
         <li>{e(s['fakt_bezirke'])}</li>
-        <li>Oft schon innerhalb von 6 Stunden oder zum Wunschtermin</li>
-        <li>Du bekommst immer den Restwert, Abmeldung kostenlos</li>
+        <li>{v['fakt2']}</li>
+        <li>{v['fakt3']}</li>
       </ul>
       <p class="anruf"><span class="knoepfe"><a class="btn" href="{TEL_LINK}">Jetzt anrufen: {TEL}</a><a class="btn line" href="{WA}">WhatsApp schreiben</a></span><small>Am schnellsten geht es per Anruf oder WhatsApp. Wir sind jeden Tag erreichbar, auch am Wochenende.</small></p>
       <p class="sterne"><span aria-hidden="true">★</span> 4,6 von 5 Sternen bei <a href="https://www.google.com/maps/place/?q=place_id:ChIJBVyOATIfuUcR5EKjoBRwzWU" target="_blank" rel="noopener">196 Google-Bewertungen</a> <small>Stand: November 2026</small></p>
@@ -1605,12 +1774,12 @@ def seite(s):
 <section>
   <div class="wrap two">
     <div class="prose">
-      <h2>Du musst nicht zum Schrottplatz fahren. Wir kommen zu dir.</h2>
-      <p>Wir holen in ganz Deutschland ab, auch {s['in']}. Du musst dein Auto nirgendwo hinbringen: Unsere Fahrer kommen mit dem Transporter zu dir, laden das Fahrzeug auf und nehmen es mit. Die Abholung kostet dich nichts.</p>
+      <h2>{e(v['intro_h'])}</h2>
+      <p>{e(v['intro_p'])}</p>
       <p>{e(s['praktisch'])}</p>
 
-      <h3>Autoverwertung {s['in']}: So läuft die Abholung ab</h3>
-      <p>Du schickst uns Marke, Modell, Baujahr und ein paar Fotos. Wir nennen dir einen Festpreis und stimmen einen Termin ab. Oft sind wir schon innerhalb von 6 Stunden bei dir. Wenn du noch auf dein neues Auto wartest, kommen wir zu deinem Wunschtermin, auch erst in ein paar Wochen. Am Abholtag brauchen wir nur Zugang zum Fahrzeug, die Papiere und die Schlüssel. Den Restwert zahlen wir direkt bei der Übergabe, bar oder per Echtzeitüberweisung.</p>
+      <h3>{e(v['ablauf_h'])}</h3>
+      <p>{e(v['ablauf_p'])}</p>
 
       <h3>{e(s['eng_titel'])}</h3>
       <p>{e(s['eng_text'])}</p>
@@ -1621,7 +1790,7 @@ def seite(s):
 
     <aside>
       <div class="box">
-        <h3>Das brauchen wir am Abholtag</h3>
+        <h3>{v['box1_h']}</h3>
         <ul>
           <li>Fahrzeugschein und Fahrzeugbrief</li>
           <li>Alle vorhandenen Schlüssel</li>
@@ -1630,7 +1799,7 @@ def seite(s):
         </ul>
       </div>
       <div class="box">
-        <h3>Das bekommst du schriftlich</h3>
+        <h3>{v['box2_h']}</h3>
         <ul>
           <li>Abmeldebescheinigung der Zulassungsstelle</li>
           <li>Verwertungsnachweis von einem anerkannten Demontagebetrieb</li>
@@ -1638,12 +1807,12 @@ def seite(s):
         </ul>
       </div>
       <div class="box">
-        <h3>Nicht nur Autos</h3>
-        <p>Wir nehmen alles, was auf Reifen läuft: Autos, Transporter, Motorräder und Wohnmobile. In jedem Zustand.</p>
+        <h3>{v['box3'][0]}</h3>
+        <p>{v['box3'][1]}</p>
       </div>
       <div class="box">
-        <h3>Gut zu wissen</h3>
-        <p>Ein abgemeldetes Auto darf nicht an der öffentlichen Straße stehen bleiben. Wenn dein Fahrzeug schon ohne Zulassung draußen parkt, melde dich am besten zeitnah. Wir suchen dann einen schnellen Termin.</p>
+        <h3>{v['box4'][0]}</h3>
+        <p>{v['box4'][1]}</p>
       </div>
     </aside>
   </div>
@@ -1653,7 +1822,7 @@ def seite(s):
   <div class="wrap">
     <div class="head">
       <div><h2>{e(s['bezirke_titel'])}</h2></div>
-      <p>Die Abholung ist überall {s['in']} kostenlos. Hier ein Überblick mit Beispielen.</p>
+      <p>{e(v['bezirke_p'])}</p>
     </div>
     <div class="tablewrap">
       <table>
@@ -1683,8 +1852,8 @@ def seite(s):
 
 <section class="final">
   <div class="wrap">
-    <h2>Dein Auto steht {s['in']}? Wir holen es.</h2>
-    <p>Eckdaten oder Fotos schicken, Festpreis bekommen, Termin abstimmen. Unverbindlich und kostenlos. Per Anruf, WhatsApp oder E-Mail.</p>
+    <h2>{e(v['final'][0])}</h2>
+    <p>{e(v['final'][1])}</p>
     <a class="bigtel" href="{TEL_LINK}">{TEL}</a>
     <div class="cta">
       <a class="btn" href="{WA}">Fotos per WhatsApp schicken</a>
