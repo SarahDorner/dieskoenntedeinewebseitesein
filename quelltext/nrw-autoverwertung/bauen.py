@@ -2,7 +2,7 @@
 """Baut den Entwurf für nrw-autoverwertung.de (Thema: Verwertung mit Papieren, Region NRW).
 
 Aufruf im Repo-Hauptordner:  python3 quelltext/nrw-autoverwertung/bauen.py
-Schreibt nach /nrw-autoverwertung/ (Startseite, Muster-Stadtseite /siegen/, Impressum).
+Schreibt nach /nrw-autoverwertung/ (Startseite, 8 Stadtseiten, Ratgeber, Impressum).
 Vorschau: https://entwurf.snackable-ads.de/nrw-autoverwertung/
 
 Abgrenzung zu Adams anderen Seiten (mit Sarah abgestimmt am 10.12.2026):
@@ -110,30 +110,30 @@ REGIONEN = ["Ruhrgebiet", "Rheinland", "Niederrhein", "Münsterland", "Ostwestfa
             "Sauerland", "Siegerland", "Bergisches Land"]
 
 ABLAUF = [
-    ("Du meldest dich", "Anruf, WhatsApp oder Formular. Marke, Baujahr, Zustand und Standort reichen."),
-    ("Wir machen einen Termin", "Du bekommst eine klare Aussage, was wir für dein Auto zahlen oder ob wir es kostenlos mitnehmen. Dann legen wir den Tag fest."),
-    ("Abholung bei dir", "Wir kommen mit dem Abschleppwagen, auch wenn das Auto nicht mehr rollt. Die Abholung kostet dich nichts."),
-    ("Papiere und Geld", "Bei der Übergabe bekommst du den Kaufvertrag und dein Geld. Erst wird bezahlt, dann laden wir auf."),
-    ("Verwertung und Nachweis", "Wird das Auto verwertet, bekommst du den Verwertungsnachweis. Damit ist die Sache für dich erledigt."),
+    ("Du rufst an oder schreibst uns", "Am Telefon, per WhatsApp oder über das Formular. Marke, Baujahr, Zustand und Standort reichen uns."),
+    ("Wir nennen dir Preis und Termin", "Du erfährst vorher, ob wir für dein Auto etwas zahlen oder es kostenlos mitnehmen. Dann legen wir den Tag fest."),
+    ("Wir holen das Auto ab", "Mit dem Abschleppwagen, auch wenn das Auto nicht mehr fährt. Die Abholung kostet dich nichts."),
+    ("Du bekommst Vertrag und Geld", "Bei der Übergabe unterschreibst du den Kaufvertrag. Zahlen wir etwas für dein Auto, bekommst du das Geld, bevor wir aufladen."),
+    ("Wir verwerten und melden ab", "Wird das Auto verwertet, stellen wir den Verwertungsnachweis aus und melden das Auto kostenlos für dich ab."),
 ]
 
-VERWERTUNG = [
-    ("Trockenlegen", "Zuerst kommen Öl, Kraftstoff, Kühl- und Bremsflüssigkeit heraus. Auch Batterie und Airbags werden gesichert ausgebaut."),
-    ("Teile ausbauen", "Was noch gut ist, wird ausgebaut und als Gebrauchtteil weiterverwendet. Das spart Rohstoffe und anderen Fahrern Geld."),
-    ("Sortieren", "Reifen, Glas, Kunststoffe und Katalysator werden getrennt, weil jedes Material seinen eigenen Weg geht."),
-    ("Karosse verwerten", "Die leere Karosse wird gepresst und als Stahlschrott eingeschmolzen. Aus dem alten Auto wird neues Metall."),
+KOSTEN = [
+    ("Abholung, überall in NRW", "kostenlos"),
+    ("Abmeldung bei der Zulassungsstelle", "kostenlos, das machen wir für dich"),
+    ("Verwertungsnachweis", "kostenlos"),
+    ("Dein Auto", "Ob wir etwas dafür zahlen und wie viel, hängt von Modell, Zustand und Gewicht ab. Das erfährst du vor dem Termin."),
 ]
 
 PAPIERE = [
-    ("Kaufvertrag", "Schwarz auf weiß, wem das Auto ab der Übergabe gehört. Du unterschreibst vor Ort und behältst dein Exemplar."),
-    ("Verwertungsnachweis", "Der Beleg, dass dein Auto ordnungsgemäß verwertet wurde. Ausgestellt wird er vom anerkannten Demontagebetrieb."),
-    ("Abmeldung", "Erst mit der Abmeldung enden Kfz-Steuer und Versicherung. Wir melden dein Auto kostenlos für dich ab. Du kannst es auch selbst erledigen, wenn dir das lieber ist."),
+    ("Kaufvertrag", "Regelt, wem das Auto ab der Übergabe gehört. Du unterschreibst vor Ort und behältst ein Exemplar."),
+    ("Verwertungsnachweis", "Belegt, dass dein Auto ordnungsgemäß verwertet wurde. Wir stellen ihn als anerkannter Demontagebetrieb selbst aus."),
+    ("Abmeldebescheinigung", "Zeigt, dass das Auto abgemeldet ist. Ab dann enden Kfz-Steuer und Versicherung."),
 ]
 
 FRAGEN = [
     ("Muss ich für die Abholung etwas bezahlen?", "Nein. Der Abschleppwagen kommt auf unsere Kosten, egal wo in NRW dein Auto steht."),
     ("Bekomme ich noch Geld für mein Auto?", "Das hängt von Modell, Zustand und Gewicht ab. Ruf an oder schick uns die Eckdaten, dann sagen wir dir vorab, womit du rechnen kannst."),
-    ("Wozu brauche ich den Verwertungsnachweis?", "Er ist dein Beleg, dass das Auto fachgerecht verwertet wurde. Für die Abmeldung wird er in der Zulassungsstelle vorgelegt. Das übernehmen wir kostenlos für dich. Mehr dazu steht im <a href=\"{W}ratgeber/verwertungsnachweis/\">Ratgeber zum Verwertungsnachweis</a>."),
+    ("Wozu brauche ich den Verwertungsnachweis?", "Er belegt, dass das Auto fachgerecht verwertet wurde, und wird bei der Abmeldung in der Zulassungsstelle vorgelegt. Das übernehmen wir kostenlos für dich. Mehr dazu steht im <a href=\"{W}ratgeber/verwertungsnachweis/\">Ratgeber zum Verwertungsnachweis</a>."),
     ("Mein Auto springt nicht mehr an. Könnt ihr es trotzdem holen?", "Ja, dafür ist der Abschleppwagen da. Ob der Motor kaputt ist, der TÜV lange abgelaufen oder das Auto seit Jahren im Hof steht, spielt keine Rolle."),
     ("Was muss ich bereitlegen?", "Den Fahrzeugschein, den Fahrzeugbrief und deinen Ausweis. Ist ein Papier nicht mehr auffindbar, sag es uns am Telefon, dann besprechen wir, wie es trotzdem geht."),
     ("Kann ich bei euch auch gebrauchte Teile kaufen?", f"Ja. Um die Autoteile kümmert sich Jusef. Du erreichst ihn von 9 bis 18 Uhr unter {TEILE_TEL}, per Anruf oder WhatsApp."),
@@ -142,9 +142,16 @@ FRAGEN = [
 
 HOERER = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>'
 
+# Gestaltung (Sarah, 10.12.2026: soll nicht nach KI aussehen). Bewusst schlicht wie der Auftritt eines Betriebs:
+# Moosgrün und Weiß, Signalgelb nur für die Telefonnummer (wie die Beschriftung am Abschleppwagen),
+# Schrift Barlow und Barlow Condensed (Verkehrsschild-Anmutung). Keine Kartenraster, keine Großbuchstaben-
+# Etiketten über Überschriften, keine Häkchenlisten, keine Aufklapp-Fragen, keine Mittelpunkte als Trenner.
+# Das eine auffällige Element ist die große Telefonnummer im Kopfbereich.
 
-def kopf(titel, meta, tiefe=0):
+
+def kopf(titel, meta, tiefe=0, teile_anker=None):
     wurzel = "../" * tiefe
+    teile_anker = teile_anker or f"{wurzel}#teile"
     return f'''<!doctype html>
 <html lang="de">
 <head>
@@ -153,22 +160,24 @@ def kopf(titel, meta, tiefe=0):
 <title>{titel}</title>
 <meta name="description" content="{meta}">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#1c2230">
-<link rel="preload" href="{wurzel}fonts/zilla-slab-700.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#1f4a3a">
+<link rel="preload" href="{wurzel}fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{wurzel}style.css">
 </head>
 <body>
 <p class="vorschau">Entwurf von Snackable Ads für nrw-autoverwertung.de. Diese Seite ist noch nicht online.</p>
-<header class="oben">
-  <a class="marke" href="{wurzel or './'}"><span class="schild">NRW</span><span>Autoverwertung</span></a>
-  <nav aria-label="Hauptmenü">
-    <a href="{wurzel}#ablauf">Ablauf</a>
-    <a href="{wurzel}#verwertung">Was passiert mit dem Auto</a>
-    <a href="{wurzel}#papiere">Papiere</a>
-    <a href="{wurzel}#orte">Orte</a>
-    <a class="nav-teile" href="#teile">Autoteile</a>
-  </nav>
-  <a class="ruf" href="{TEL_LINK}">{HOERER}<span>{TEL}</span></a>
+<header class="kopf">
+  <div class="innen">
+    <a class="marke" href="{wurzel or './'}">NRW-Autoverwertung</a>
+    <nav aria-label="Hauptmenü">
+      <a href="{wurzel}#ablauf">Ablauf</a>
+      <a href="{wurzel}#kosten">Kosten</a>
+      <a href="{teile_anker}">Autoteile</a>
+      <a href="{wurzel}#orte">Orte</a>
+      <a href="{wurzel}#fragen">Fragen</a>
+    </nav>
+    <a class="kopf-tel" href="{TEL_LINK}">{TEL}</a>
+  </div>
 </header>
 <main>
 '''
@@ -176,29 +185,42 @@ def kopf(titel, meta, tiefe=0):
 
 def fuss(tiefe=0):
     wurzel = "../" * tiefe
+    schwestern = " und ".join(f'<a href="{u}">{n}</a> ({t})' for n, u, t in SCHWESTERN)
     return f'''</main>
-<footer class="unten">
-  <div class="innen">
-    <p class="marke"><span class="schild">NRW</span><span>Autoverwertung</span></p>
-    <p>Autoverwertung mit kostenloser Abholung in ganz Nordrhein-Westfalen.</p>
-    <p><a href="{TEL_LINK}">{TEL}</a> · <a href="{WA_LINK}">WhatsApp</a> · Autoteile (Jusef): <a href="{TEILE_TEL_LINK}" data-klick="teile">{TEILE_TEL}</a> · <a href="{wurzel}ratgeber/verwertungsnachweis/">Ratgeber</a> · <a href="{wurzel}impressum/">Impressum</a></p>
-    <p class="schwestern">Vom selben Betrieb: {" · ".join(f'<a href="{u}">{n}</a> ({t})' for n, u, t in SCHWESTERN)}</p>
+<footer class="fuss">
+  <div class="innen fuss-raster">
+    <div>
+      <p class="marke">NRW-Autoverwertung</p>
+      <p>Autoverwertung mit kostenloser Abholung in ganz Nordrhein-Westfalen.</p>
+    </div>
+    <div>
+      <p>Autos: <a href="{TEL_LINK}">{TEL}</a>, Anruf oder <a href="{WA_LINK}">WhatsApp</a></p>
+      <p>Autoteile bei Jusef: <a href="{TEILE_TEL_LINK}" data-klick="teile">{TEILE_TEL}</a>, 9 bis 18 Uhr</p>
+    </div>
+    <div>
+      <p><a href="{wurzel}ratgeber/verwertungsnachweis/">Ratgeber Verwertungsnachweis</a><br><a href="{wurzel}impressum/">Impressum</a></p>
+      <p class="klein">Vom selben Betrieb: {schwestern}.</p>
+    </div>
   </div>
 </footer>
-<div class="leiste"><a href="{TEL_LINK}">{HOERER} Anrufen</a><a class="wa" href="{WA_LINK}">WhatsApp</a><a class="wa" href="#teile">Autoteile</a></div>
+<div class="leiste"><a class="gelb" href="{TEL_LINK}">{HOERER} Anrufen</a><a href="{WA_LINK}">WhatsApp</a><a href="{wurzel}#teile">Autoteile</a></div>
 <script src="{wurzel}app.js" defer></script>
 </body>
 </html>
 '''
 
 
+def ruf_gross():
+    return f'''<p class="ruf-gross"><span>Anruf oder WhatsApp</span><a href="{TEL_LINK}">{TEL}</a></p>
+      <p class="ruf-zusatz">Jeden Tag erreichbar, auch am Wochenende. Am schnellsten geht es mit einem <a href="{WA_FOTO}">Foto per WhatsApp</a>.</p>'''
+
+
 def formular(ort=""):
     wert = f' value="{ort}"' if ort else ""
     zust = "".join(f"<option>{z}</option>" for z in ["Fährt noch", "Fährt nicht mehr", "Motorschaden", "Unfallschaden", "Ohne TÜV", "Lange gestanden"])
-    return f'''<form class="karte" id="anfrage" data-wa="{WA_NR}" autocomplete="on">
-      <p class="stempel" aria-hidden="true">Anfrage</p>
-      <h2>Auto zur Verwertung anmelden</h2>
-      <p class="sub">Vier Angaben reichen. Wir melden uns mit Termin und Preis.</p>
+    return f'''<form class="anfrage" id="anfrage" data-wa="{WA_NR}" autocomplete="on">
+      <h2>Auto anmelden</h2>
+      <p class="sub">Wir rufen dich zurück und nennen dir Preis und Termin.</p>
       <div class="feld"><label for="marke">Marke und Modell</label><input id="marke" name="marke" placeholder="z. B. Opel Astra" required></div>
       <div class="zwei">
         <div class="feld"><label for="baujahr">Baujahr</label><input id="baujahr" name="baujahr" inputmode="numeric" placeholder="z. B. 2007"></div>
@@ -210,167 +232,104 @@ def formular(ort=""):
       </div>
       <button class="knopf" type="submit">Anfrage senden</button>
       <p class="status" role="status" aria-live="polite"></p>
-      <p class="klein">Lieber sprechen? <a href="{TEL_LINK}">{TEL}</a>. Wir nutzen deine Angaben nur für deine Anfrage.</p>
+      <p class="klein">Wir nutzen deine Angaben nur für deine Anfrage.</p>
     </form>'''
 
 
 def teile_html():
-    """Autoteile: steht auf jeder Seite direkt unter dem Kopfbereich, Nummer und Knöpfe sind sofort sichtbar
-    (Sarah, 10.12.2026: soll präsenter sein). Die Einzelheiten klappen darunter auf."""
+    """Autoteile: auf jeder Seite direkt unter dem Kopfbereich, Nummer und Knöpfe sofort sichtbar
+    (Sarah, 10.12.2026: soll präsent sein)."""
     return f'''<section class="teile" id="teile">
-  <div class="innen">
-    <div class="teile-kopf">
-      <div>
-        <p class="ober">Autoteile</p>
-        <h2>Du suchst ein gebrauchtes Ersatzteil?</h2>
-        <p>Dafür ist Jusef da. Er weiß, was gerade im Regal liegt, und nennt dir gleich den Preis. Erreichbar von 9 bis 18 Uhr.</p>
-      </div>
-      <div class="teile-ruf">
-        <a class="knopf" href="{TEILE_TEL_LINK}" data-klick="teile">{HOERER} Teile anfragen: {TEILE_TEL}</a>
-        <a class="knopf hell" href="{TEILE_WA}" data-klick="teile">WhatsApp an Jusef</a>
-      </div>
+  <div class="innen teile-raster">
+    <div>
+      <h2>Gebrauchte Autoteile</h2>
+      <p>Für Ersatzteile ist Jusef zuständig, er hat eine eigene Nummer. Er sagt dir gleich, ob dein Teil da ist und was es kostet. Du erreichst ihn von 9 bis 18 Uhr.</p>
+      <p class="klein">Teile für alle Marken, je nachdem, was da ist. Abholen oder Versand, Rücknahme nach Absprache. Am schnellsten geht es per WhatsApp mit Marke, Modell, Baujahr und einem Foto oder der Teilenummer.</p>
     </div>
-    <details>
-      <summary>So läuft die Teile-Anfrage</summary>
-      <ul class="haken">
-        <li>Teile für alle Automarken, je nachdem, was da ist</li>
-        <li>Du holst ab oder wir verschicken</li>
-        <li>Rücknahme nach Absprache</li>
-        <li>Am schnellsten geht es mit Marke, Modell, Baujahr und einem Foto oder der Teilenummer per WhatsApp</li>
-      </ul>
-    </details>
-  </div>
-</section>'''
-
-
-def siegel_html():
-    punkte = [("Anerkannter Demontagebetrieb", "Den Verwertungsnachweis stellen wir selbst aus."),
-              ("Abholung kostenlos", "Überall in NRW, auch wenn das Auto nicht mehr rollt."),
-              ("Geld bei Übergabe", "Erst wird bezahlt, dann laden wir auf."),
-              ("Kaufvertrag vor Ort", "Du behältst dein Exemplar.")]
-    return '<section class="siegel"><div class="innen">' + "".join(f"<div><b>{t}</b><span>{x}</span></div>" for t, x in punkte) + "</div></section>"
-
-
-def kosten_html():
-    return '''<section id="kosten" class="abschnitt hell">
-  <div class="innen">
-    <p class="ober">Kosten</p>
-    <h2>Was kostet das, und wann gibt es Geld?</h2>
-    <div class="kurz">
-      <div><b>Abholung: 0 Euro</b>Der Abschleppwagen kommt auf unsere Kosten. Das gilt für jeden Ort in NRW.</div>
-      <div><b>Geld für dein Auto</b>Ob und wie viel wir zahlen, hängt von Modell, Zustand und Gewicht ab. Du erfährst es vor dem Termin, nicht erst auf dem Hof.</div>
-      <div><b>Abmeldung: 0 Euro</b>Wir melden dein Auto kostenlos für dich ab. Den Weg zur Zulassungsstelle kannst du dir sparen.</div>
+    <div class="teile-knoepfe">
+      <a class="knopf" href="{TEILE_TEL_LINK}" data-klick="teile">{HOERER} Jusef anrufen: {TEILE_TEL}</a>
+      <a class="knopf rand" href="{TEILE_WA}" data-klick="teile">WhatsApp an Jusef</a>
     </div>
   </div>
 </section>'''
 
 
-def ablauf_html():
-    teile = "".join(f'<li><span class="nr">{i}</span><div><h3>{t}</h3><p>{x}</p></div></li>' for i, (t, x) in enumerate(ABLAUF, 1))
-    return f'<ol class="ablauf">{teile}</ol>'
+def schritte_html():
+    return '<ol class="schritte">' + "".join(f"<li><div><h3>{t}</h3><p>{x}</p></div></li>" for t, x in ABLAUF) + "</ol>"
 
 
-def verwertung_html():
-    return "".join(f'<article><span class="nr">{i:02d}</span><h3>{t}</h3><p>{x}</p></article>' for i, (t, x) in enumerate(VERWERTUNG, 1))
-
-
-def papiere_html():
-    return "".join(f'<article class="beleg"><h3>{t}</h3><p>{x}</p></article>' for t, x in PAPIERE)
+def tabelle(zeilen, kopf_links, kopf_rechts):
+    rumpf = "".join(f'<tr><th scope="row">{a}</th><td>{b}</td></tr>' for a, b in zeilen)
+    return f'<table class="liste"><thead><tr><th scope="col">{kopf_links}</th><th scope="col">{kopf_rechts}</th></tr></thead><tbody>{rumpf}</tbody></table>'
 
 
 def fragen_html(fragen, wurzel=""):
-    return "".join(f'<details><summary>{f}</summary><p>{a.replace("{W}", wurzel)}</p></details>' for f, a in fragen)
+    return "".join(f'<div class="frage"><h3>{f}</h3><p>{a.replace("{W}", wurzel)}</p></div>' for f, a in fragen)
 
 
 def startseite():
     orte_links = "".join(f'<li><a href="{o["slug"]}/">{o["name"]}</a></li>' for o in STAEDTE)
-    regionen = ", ".join(REGIONEN[:-1]) + " und " + REGIONEN[-1]
-    meta = ("Autoverwertung in NRW: kostenlose Abholung, Geld bei Übergabe, Kaufvertrag und "
-            "Verwertungsnachweis. Auch ohne TÜV, mit Motorschaden oder nach Unfall.")
+    regionen = ", ".join(REGIONEN[:-1]) + " oder " + REGIONEN[-1]
+    meta = ("Autoverwertung in NRW: kostenlose Abholung, Kaufvertrag bei Übergabe, Verwertungsnachweis vom "
+            "anerkannten Demontagebetrieb und kostenlose Abmeldung. Auch ohne TÜV oder mit Motorschaden.")
     return kopf("Autoverwertung in NRW: Abholung, Papiere, Verwertungsnachweis | NRW-Autoverwertung.de", meta) + f'''
 <section class="buehne">
-  <div class="innen zweispaltig">
+  <div class="innen buehne-raster">
     <div>
-      <p class="ober">Autoverwertung in Nordrhein-Westfalen</p>
-      <h1>Dein altes Auto ordentlich verwertet. Mit allen Papieren.</h1>
-      <p class="lead">Wir holen dein Auto kostenlos bei dir ab, überall in NRW. Du bekommst den Kaufvertrag, dein Geld bei der Übergabe und, wenn das Auto verwertet wird, den Verwertungsnachweis.</p>
-      <div class="knoepfe">
-        <a class="knopf" href="{TEL_LINK}">{HOERER} Jetzt anrufen: {TEL}</a>
-        <a class="knopf hell" href="{WA_FOTO}">Foto per WhatsApp schicken</a>
-      </div>
-      <ul class="haken">
-        <li>Abholung kostenlos, auch wenn das Auto nicht mehr rollt</li>
-        <li>Erst wird bezahlt, dann laden wir auf</li>
-        <li>Wir melden dein Auto kostenlos für dich ab</li>
-      </ul>
+      <h1>Autoverwertung in NRW</h1>
+      <p class="lead">Wir holen dein altes Auto kostenlos ab, überall in Nordrhein-Westfalen und auch, wenn es nicht mehr fährt. Als anerkannter Demontagebetrieb stellen wir den Verwertungsnachweis selbst aus und melden das Auto kostenlos für dich ab.</p>
+      {ruf_gross()}
     </div>
     {formular()}
   </div>
 </section>
 
-{siegel_html()}
-
 {teile_html()}
 
 <section id="ablauf" class="abschnitt">
-  <div class="innen">
-    <p class="ober">Ablauf</p>
-    <h2>Vom Anruf bis zum Nachweis in fünf Schritten</h2>
-    {ablauf_html()}
+  <div class="innen spalte">
+    <h2>So läuft es ab</h2>
+    {schritte_html()}
   </div>
 </section>
 
-<section id="verwertung" class="abschnitt dunkel">
-  <div class="innen">
-    <p class="ober">Was passiert mit dem Auto</p>
-    <h2>So wird ein Altfahrzeug verwertet</h2>
-    <p class="einleitung">Ein Auto landet nicht einfach in der Presse. Es wird Schritt für Schritt zerlegt, damit Schadstoffe sicher entsorgt und Rohstoffe wiederverwendet werden.</p>
-    <div class="stationen">{verwertung_html()}</div>
+<section id="verwertung" class="abschnitt grau">
+  <div class="innen spalte">
+    <h2>Was mit deinem Auto passiert</h2>
+    <p>Zuerst lassen wir alles ab, was nicht in die Umwelt darf: Öl, Kraftstoff, Kühl- und Bremsflüssigkeit. Batterie und Airbags werden gesichert ausgebaut. Danach bauen wir aus, was noch gut ist. Diese Teile gehen als Gebrauchtteile an andere Autofahrer.</p>
+    <p>Reifen, Glas, Kunststoffe und Katalysator werden getrennt, weil jedes Material anders verwertet wird. Die leere Karosse wird am Ende gepresst und als Stahlschrott eingeschmolzen.</p>
+    <p>Wer den Verwertungsnachweis ausstellen darf und was bei der Abmeldung passiert, steht im <a href="ratgeber/verwertungsnachweis/">Ratgeber zum Verwertungsnachweis</a>.</p>
   </div>
 </section>
 
-<section id="papiere" class="abschnitt">
-  <div class="innen">
-    <p class="ober">Papiere</p>
-    <h2>Drei Unterlagen, die dich absichern</h2>
-    <div class="belege">{papiere_html()}</div>
-    <p class="hinweis"><strong>Gut zu wissen:</strong> Wird ein Auto verwertet, zieht die Zulassungsstelle Fahrzeugschein und Fahrzeugbrief ein. Dafür legst du dort den Verwertungsnachweis vor. Wie das genau läuft, steht im <a href="ratgeber/verwertungsnachweis/">Ratgeber zum Verwertungsnachweis</a>.</p>
+<section id="kosten" class="abschnitt">
+  <div class="innen spalte">
+    <h2>Kosten</h2>
+    {tabelle(KOSTEN, "Was", "Was es dich kostet")}
+    <h2 id="papiere">Diese Papiere bekommst du</h2>
+    {tabelle(PAPIERE, "Papier", "Wozu es gut ist")}
   </div>
 </section>
 
-{kosten_html()}
-
-<section id="orte" class="abschnitt">
-  <div class="innen">
-    <p class="ober">Orte</p>
-    <h2>Wir holen in ganz NRW ab</h2>
-    <p class="einleitung">{regionen}: Wir kommen zu dir, egal ob Großstadt oder Dorf. Die Abmeldung übernehmen wir. Für diese Orte haben wir außerdem zusammengetragen, wie sie vor Ort läuft, falls du sie selbst machen möchtest.</p>
-    <ul class="orte">{orte_links}</ul>
+<section id="orte" class="abschnitt grau">
+  <div class="innen spalte">
+    <h2>Hier holen wir ab</h2>
+    <p>Überall in Nordrhein-Westfalen, ob im {regionen}, in der Großstadt oder auf dem Dorf. Für diese Orte haben wir aufgeschrieben, wie die Abmeldung vor Ort läuft, falls du sie selbst machen möchtest:</p>
+    <ul class="ortliste">{orte_links}</ul>
   </div>
 </section>
 
 <section id="fragen" class="abschnitt">
-  <div class="innen schmal">
-    <p class="ober">Fragen</p>
-    <h2>Das wollen die meisten vorher wissen</h2>
+  <div class="innen spalte">
+    <h2>Häufige Fragen</h2>
     {fragen_html(FRAGEN)}
-  </div>
-</section>
-
-<section class="abschnitt ruf-block">
-  <div class="innen">
-    <h2>Auto loswerden? Ein Anruf genügt.</h2>
-    <div class="knoepfe mitte">
-      <a class="knopf" href="{TEL_LINK}">{HOERER} {TEL}</a>
-      <a class="knopf hell" href="{WA_LINK}">WhatsApp schreiben</a>
-    </div>
   </div>
 </section>
 ''' + fuss()
 
 
 def stadtseite(o):
-    name, kreis, im, kz, nachbarn = o["name"], o["kreis"], o["im"], o["kz"], o["nachbarn"]
+    name, kreis, im, nachbarn = o["name"], o["kreis"], o["im"], o["nachbarn"]
     im_ganzen = im.replace("im ", "im ganzen ", 1)
     nachbar_text = ", ".join(nachbarn[:-1]) + " und " + nachbarn[-1]
     fragen = [
@@ -381,22 +340,14 @@ def stadtseite(o):
     ]
     meta = (f"Autoverwertung {name}: kostenlose Abholung {im}, Verwertungsnachweis vom anerkannten "
             f"Demontagebetrieb, Abmeldung kostenlos durch uns.")
-    return kopf(f"Autoverwertung {name}: Abholung, Nachweis und Abmeldung | NRW-Autoverwertung.de", meta, 1) + f'''
+    return kopf(f"Autoverwertung {name}: Abholung, Nachweis und Abmeldung | NRW-Autoverwertung.de", meta, 1, "#teile") + f'''
 <section class="buehne">
-  <div class="innen zweispaltig">
+  <div class="innen buehne-raster">
     <div>
-      <p class="ober"><a href="../#orte">NRW</a> · {kreis} · Kennzeichen {kz}</p>
-      <h1>Autoverwertung in {name}. Wir holen ab, du bekommst die Papiere.</h1>
-      <p class="lead">Dein Auto steht in {name} oder im Umland und soll weg? Wir holen es kostenlos bei dir ab, zahlen bei der Übergabe und kümmern uns um Kaufvertrag und Verwertungsnachweis.</p>
-      <div class="knoepfe">
-        <a class="knopf" href="{TEL_LINK}">{HOERER} Jetzt anrufen: {TEL}</a>
-        <a class="knopf hell" href="{WA_FOTO}">Foto per WhatsApp schicken</a>
-      </div>
-      <ul class="haken">
-        <li>Abholung in {name} und {im_ganzen}</li>
-        <li>Auch ohne TÜV, mit Motorschaden oder nach Unfall</li>
-        <li>Abmeldung kostenlos durch uns</li>
-      </ul>
+      <p class="pfad"><a href="../">NRW-Autoverwertung</a> / {name}</p>
+      <h1>Autoverwertung in {name}</h1>
+      <p class="lead">Wir holen dein Auto in {name} und {im_ganzen} kostenlos ab, auch wenn es nicht mehr fährt. Den Verwertungsnachweis stellen wir selbst aus, die Abmeldung machen wir kostenlos für dich.</p>
+      {ruf_gross()}
     </div>
     {formular(name)}
   </div>
@@ -405,43 +356,33 @@ def stadtseite(o):
 {teile_html()}
 
 <section id="abmeldung" class="abschnitt">
-  <div class="innen">
-    <p class="ober">Abmeldung</p>
-    <h2>Abmeldung in {name}: Wir erledigen das für dich</h2>
-    <p class="einleitung">Wir melden dein Auto kostenlos ab, du musst dafür nirgends hin. Wenn du es lieber selbst machst, findest du hier alles zur Zulassungsstelle {im}.</p>
-    <div class="amt">
-      <address>
-        <b>{o["stelle"]}</b>
-        {o["adresse"]}<br>
-        Telefon {o["tel"]}
-      </address>
-      <dl>
-        <dt>Termin</dt><dd>{o["termin"]}</dd>
-        <dt>Online</dt><dd>{o["online"]}</dd>
-        <dt>Gut zu wissen</dt><dd>{o["extra"]}</dd>
-        <dt>Mitbringen</dt><dd>Fahrzeugschein, Fahrzeugbrief, die Kennzeichen und den Verwertungsnachweis, den du von uns bekommst.</dd>
-      </dl>
-    </div>
+  <div class="innen spalte">
+    <h2>Abmeldung in {name}</h2>
+    <p>Die Abmeldung übernehmen wir kostenlos, du musst dafür nirgends hin. Wenn du sie lieber selbst machst, ist {o["stelle"]} zuständig.</p>
+    <dl class="amt">
+      <dt>Adresse</dt><dd>{o["adresse"]}</dd>
+      <dt>Telefon</dt><dd>{o["tel"]}</dd>
+      <dt>Termin</dt><dd>{o["termin"]}</dd>
+      <dt>Online</dt><dd>{o["online"]}</dd>
+      <dt>Außerdem</dt><dd>{o["extra"]}</dd>
+      <dt>Mitbringen</dt><dd>Fahrzeugschein, Fahrzeugbrief, die Kennzeichen und den Verwertungsnachweis, den du von uns bekommst.</dd>
+    </dl>
     <p class="klein">Angaben von der Website des Kreises (<a href="{o["quelle"]}" rel="noopener">{o["quelle_name"]}</a>), Stand Dezember 2026. Termine und Gebühren können sich ändern, verbindlich ist die Auskunft der Zulassungsstelle.</p>
   </div>
 </section>
 
-<section class="abschnitt hell">
-  <div class="innen">
-    <p class="ober">Abholgebiet</p>
-    <h2>{name} und Umgebung</h2>
-    <p class="einleitung">Wir holen in {name} ab und genauso in {nachbar_text}. Der Abschleppwagen kommt zu dir nach Hause, auf den Firmenhof oder zur Werkstatt, in der das Auto gerade steht.</p>
-    <ul class="orte">{"".join(f"<li>{n}</li>" for n in [name] + nachbarn)}</ul>
-    <p class="klein">Den ganzen Ablauf in fünf Schritten findest du auf der <a href="../#ablauf">Übersicht für NRW</a>, alles zum Nachweis im <a href="../ratgeber/verwertungsnachweis/">Ratgeber zum Verwertungsnachweis</a>.</p>
+<section class="abschnitt grau">
+  <div class="innen spalte">
+    <h2>Abholung rund um {name}</h2>
+    <p>Wir holen in {name} ab und genauso in {nachbar_text}. Der Abschleppwagen kommt zu dir nach Hause, auf den Firmenhof oder zur Werkstatt, in der das Auto gerade steht.</p>
+    <p>Wie es nach deinem Anruf weitergeht, steht auf der <a href="../#ablauf">Übersichtsseite für NRW</a>. Alles zum Nachweis findest du im <a href="../ratgeber/verwertungsnachweis/">Ratgeber zum Verwertungsnachweis</a>.</p>
   </div>
 </section>
 
 <section id="fragen" class="abschnitt">
-  <div class="innen schmal">
-    <p class="ober">Fragen aus {name}</p>
-    <h2>Kurz beantwortet</h2>
+  <div class="innen spalte">
+    <h2>Häufige Fragen</h2>
     {fragen_html(fragen, "../")}
-    <p class="klein"><a href="../">Zur Übersicht: Autoverwertung in NRW</a></p>
   </div>
 </section>
 ''' + fuss(1)
@@ -451,16 +392,16 @@ def ratgeber_verwertungsnachweis():
     meta = ("Verwertungsnachweis einfach erklärt: wer ihn ausstellen darf, wozu du ihn bei der Abmeldung "
             "brauchst und was mit Fahrzeugschein und Fahrzeugbrief passiert.")
     return kopf("Verwertungsnachweis: was er ist und wozu du ihn brauchst | NRW-Autoverwertung.de", meta, 2) + f'''
-<section class="abschnitt">
-  <div class="innen text">
-    <p class="ober"><a href="../../">NRW-Autoverwertung</a> · Ratgeber</p>
+<section class="buehne schmal-buehne">
+  <div class="innen spalte">
+    <p class="pfad"><a href="../../">NRW-Autoverwertung</a> / Ratgeber</p>
     <h1>Der Verwertungsnachweis: was er ist und wozu du ihn brauchst</h1>
     <p class="lead">Wenn ein Auto endgültig von der Straße verschwindet, will der Staat wissen, wo es geblieben ist. Der Verwertungsnachweis ist das Papier, das genau das belegt.</p>
-
-    <div class="merke">
-      <h2>Das Wichtigste in drei Sätzen</h2>
-      <p>Der Verwertungsnachweis bestätigt, dass dein Auto in einem anerkannten Demontagebetrieb gelandet ist. Du legst ihn bei der Abmeldung in der Zulassungsstelle vor. Ohne ihn musst du dort schriftlich erklären, wo das Auto geblieben ist.</p>
-    </div>
+  </div>
+</section>
+<section class="abschnitt">
+  <div class="innen spalte text">
+    <p>Kurz gesagt: Der Verwertungsnachweis bestätigt, dass dein Auto in einem anerkannten Demontagebetrieb gelandet ist. Er wird bei der Abmeldung in der Zulassungsstelle vorgelegt. Ohne ihn musst du dort schriftlich erklären, wo das Auto geblieben ist.</p>
 
     <h2>Wer darf den Nachweis ausstellen?</h2>
     <p>Nur ein anerkannter Demontagebetrieb. So steht es in der Altfahrzeug-Verordnung. Ein Händler, eine Werkstatt oder ein Schrottsammler ohne diese Anerkennung darf das nicht. Frag deshalb immer nach, bevor du dein Auto abgibst, ob du am Ende wirklich einen Verwertungsnachweis bekommst.</p>
@@ -470,21 +411,18 @@ def ratgeber_verwertungsnachweis():
 
     <h2>Was passiert bei der Abmeldung?</h2>
     <ol>
-      <li>Du gehst mit dem Verwertungsnachweis zur Zulassungsstelle deines Kreises oder deiner Stadt. Vielerorts geht das inzwischen auch online.</li>
+      <li>Der Verwertungsnachweis wird bei der Zulassungsstelle vorgelegt. Vielerorts geht das inzwischen auch online.</li>
       <li>Die Behörde prüft die Angaben auf dem Nachweis und setzt das Auto außer Betrieb.</li>
       <li>Fahrzeugschein und Fahrzeugbrief werden eingezogen und vernichtet.</li>
       <li>Mit der Abmeldung enden Kfz-Steuer und Versicherungspflicht.</li>
     </ol>
 
     <h2>Und wenn das Auto gar nicht verwertet wird?</h2>
-    <p>Nicht jedes alte Auto wird zerlegt. Manche sind zu schade dafür und werden weiterverkauft. Dann gibt es keinen Verwertungsnachweis, sondern einen Kaufvertrag, und du meldest das Auto ganz normal ab. Wir sagen dir vor der Abholung, welcher Weg für dein Auto der richtige ist.</p>
+    <p>Nicht jedes alte Auto wird zerlegt. Manche sind zu schade dafür und werden weiterverkauft. Dann gibt es keinen Verwertungsnachweis, sondern einen Kaufvertrag, und das Auto wird ganz normal abgemeldet. Wir sagen dir vor der Abholung, welcher Weg für dein Auto der richtige ist.</p>
 
     <h2>So läuft es bei uns</h2>
     <p>Wir holen dein Auto in NRW kostenlos ab. Wird es verwertet, bekommst du von uns den Verwertungsnachweis. Die Abmeldung übernehmen wir kostenlos für dich.</p>
-    <div class="knoepfe">
-      <a class="knopf" href="{TEL_LINK}">{HOERER} {TEL}</a>
-      <a class="knopf hell" href="../../#anfrage">Zum Formular</a>
-    </div>
+    <p class="knoepfe"><a class="knopf" href="{TEL_LINK}">{HOERER} {TEL} anrufen</a> <a class="knopf rand" href="../../#anfrage">Zum Formular</a></p>
     <p class="klein">Stand: Dezember 2026. Diese Seite erklärt den üblichen Ablauf und ersetzt keine Rechtsberatung. Verbindlich ist, was deine Zulassungsstelle sagt.</p>
   </div>
 </section>
@@ -494,7 +432,7 @@ def ratgeber_verwertungsnachweis():
 def impressum():
     return kopf("Impressum | NRW-Autoverwertung.de", "Impressum von NRW-Autoverwertung.de.", 1) + f'''
 <section class="abschnitt">
-  <div class="innen schmal recht">
+  <div class="innen spalte text">
     <h1>Impressum</h1>
     <p>Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG)</p>
     <p>Bochumer Autohandel<br>Inhaber: Adam El Lahib<br>Dieselstraße 33<br>44805 Bochum<br>Deutschland</p>
@@ -510,150 +448,122 @@ def impressum():
 ''' + fuss(1)
 
 
-CSS = '''@font-face{font-family:"Zilla";src:url(fonts/zilla-slab-700.woff2) format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:"Zilla";src:url(fonts/zilla-slab-600.woff2) format("woff2");font-weight:600;font-display:swap}
-@font-face{font-family:"Figtree";src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
-:root{--nacht:#1c2230;--nacht-2:#262e40;--papier:#f7f2ea;--karton:#efe7da;--weiss:#fffdf9;--text:#3a3f4b;--leise:#6b7080;--linie:#d9cfbf;--ziegel:#c2401f;--ziegel-tief:#a23318;--breite:1120px}
+CSS = '''@font-face{font-family:"Barlow";src:url(fonts/barlow-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Barlow";src:url(fonts/barlow-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url(fonts/barlow-condensed-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url(fonts/barlow-condensed-800.woff2) format("woff2");font-weight:800;font-display:swap}
+:root{--gruen:#1f4a3a;--gruen-tief:#163829;--gruen-hell:#d5e3dc;--stahl:#edf0ef;--linie:#cbd4d0;--tinte:#1c2622;--grau:#4d5b56;--gelb:#f3c623}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;font:400 17.5px/1.6 "Figtree",system-ui,sans-serif;color:var(--text);background:var(--papier);-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:"Zilla",Georgia,serif;color:var(--nacht);line-height:1.1;margin:0}
-h1{font-size:clamp(34px,5vw,58px);font-weight:700;letter-spacing:-.01em}
-h2{font-size:clamp(27px,3.4vw,40px);font-weight:700}
-h3{font-size:22px;font-weight:600}
-p{margin:0}
-a{color:var(--ziegel-tief)}
-.innen{max-width:var(--breite);margin:0 auto;padding:0 24px}
-.innen.schmal{max-width:780px}
-.vorschau{background:#ffe08a;color:#3d2f00;text-align:center;font-size:14px;font-weight:600;padding:7px 14px}
-.oben{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:28px;padding:14px max(24px,calc((100vw - var(--breite))/2 + 24px));background:rgba(247,242,234,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--linie)}
-.marke{display:inline-flex;align-items:center;gap:10px;font:700 21px/1 "Zilla",serif;color:var(--nacht);text-decoration:none;margin:0}
-.schild{background:var(--nacht);color:var(--papier);font:800 14px/1 "Figtree",sans-serif;letter-spacing:.08em;padding:7px 8px 6px;border-radius:5px;border:2px solid var(--nacht);box-shadow:inset 0 0 0 1.5px var(--papier)}
-.oben nav{display:flex;gap:22px;margin-left:auto}
-.oben nav a{color:var(--text);text-decoration:none;font-weight:600;font-size:15.5px}
-.oben nav a:hover{color:var(--ziegel-tief)}
-.ruf{display:inline-flex;align-items:center;gap:9px;background:var(--ziegel);color:#fff;text-decoration:none;font-weight:800;padding:11px 18px;border-radius:999px;white-space:nowrap}
-.ruf:hover{background:var(--ziegel-tief)}
-.ruf svg,.knopf svg,.leiste svg{width:19px;height:19px;flex:none}
-.buehne{padding:64px 0 76px;background:linear-gradient(180deg,var(--papier),var(--karton))}
-.zweispaltig{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start}
-.ober{font-size:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ziegel-tief);margin-bottom:14px}
-.ober a{color:inherit}
-.lead{font-size:20px;line-height:1.55;margin-top:22px;max-width:36em}
-.knoepfe{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.knoepfe.mitte{justify-content:center}
-.knopf{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 26px;border:0;border-radius:12px;background:var(--ziegel);color:#fff;font:800 18.5px/1 "Figtree",sans-serif;text-decoration:none;cursor:pointer}
-.knopf:hover{background:var(--ziegel-tief)}
-.knopf.hell{background:transparent;color:var(--nacht);box-shadow:inset 0 0 0 2px var(--nacht)}
-.knopf.hell:hover{background:var(--nacht);color:var(--papier)}
-.haken{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:10px}
-.haken li{position:relative;padding-left:30px;font-weight:600;color:var(--nacht)}
-.haken li::before{content:"";position:absolute;left:2px;top:.35em;width:14px;height:8px;border-left:3px solid var(--ziegel);border-bottom:3px solid var(--ziegel);transform:rotate(-45deg)}
-.karte{position:relative;background:var(--weiss);border:1.5px solid var(--nacht);border-radius:6px;padding:30px 28px 26px;box-shadow:8px 8px 0 var(--nacht)}
-.karte h2{font-size:27px}
-.karte .sub{margin:8px 0 18px;color:var(--leise)}
-.stempel{position:absolute;top:-15px;right:22px;transform:rotate(4deg);background:var(--weiss);border:2.5px solid var(--ziegel);color:var(--ziegel);font:800 13px/1 "Figtree",sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:7px 12px;border-radius:4px}
-.feld{display:grid;gap:5px;margin-bottom:13px}
-.feld label{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--nacht)}
-.feld input,.feld select{width:100%;min-height:50px;padding:0 13px;border:0;border-bottom:2px solid var(--nacht);border-radius:4px 4px 0 0;background:var(--karton);font:500 17px "Figtree",sans-serif;color:var(--nacht)}
-.feld input:focus,.feld select:focus{outline:3px solid rgba(194,64,31,.35);outline-offset:1px}
-.zwei{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.karte .knopf{width:100%;margin-top:6px}
-.status{min-height:1.2em;margin-top:10px;font-weight:700;color:var(--ziegel-tief)}
-.klein{font-size:14.5px;color:var(--leise);margin-top:10px}
-.teile{background:var(--nacht);color:#cfd3dc;padding:44px 0 30px}
-.teile-kopf{display:grid;grid-template-columns:1.25fr auto;gap:40px;align-items:center}
-.teile .ober{color:#ff9a7a}
-.teile h2{color:var(--papier);font-size:34px;margin:0}
-.teile-kopf p:not(.ober){margin-top:12px;max-width:36em}
-.teile-ruf{display:grid;gap:12px}
-.teile-ruf .knopf{justify-content:center;font-size:19px;padding:17px 26px}
-.teile .knopf.hell{color:var(--papier);box-shadow:inset 0 0 0 2px var(--papier)}
-.teile .knopf.hell:hover{background:var(--papier);color:var(--nacht)}
-.teile details{border:0;margin:22px 0 0;border-top:1px solid #3b455c}
-.teile summary{padding:14px 0;font:600 16px/1.4 "Figtree",sans-serif;color:var(--papier)}
-.teile .haken{margin:4px 0 14px;grid-template-columns:1fr 1fr;gap:10px 40px}.teile .haken li{color:var(--papier);font-weight:500}
-.teile .haken li::before{border-color:#ff9a7a}
-.nav-teile{font-weight:800;color:var(--ziegel) !important}
-.abschnitt{padding:84px 0}
-.abschnitt.hell{background:var(--karton)}
-.abschnitt.dunkel{background:var(--nacht);color:#cfd3dc}
-.abschnitt.dunkel h2,.abschnitt.dunkel h3{color:var(--papier)}
-.abschnitt.dunkel .ober{color:#ff9a7a}
-.einleitung{font-size:19px;max-width:44em;margin-top:16px}
-.ablauf{list-style:none;padding:0;margin:44px 0 0;display:grid;gap:0;border-left:3px solid var(--nacht);margin-left:22px}
-.ablauf li{position:relative;display:flex;gap:22px;padding:0 0 34px 40px}
-.ablauf li:last-child{padding-bottom:0}
-.ablauf .nr{position:absolute;left:-24px;top:-4px;width:45px;height:45px;display:grid;place-items:center;background:var(--nacht);color:var(--papier);font:700 21px/1 "Zilla",serif;border-radius:50%;border:4px solid var(--papier)}
-.abschnitt.hell .ablauf .nr{border-color:var(--karton)}
-.ablauf li:last-child .nr{background:var(--ziegel)}
-.ablauf p{margin-top:6px;max-width:40em}
-.stationen{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#3b455c;border:1px solid #3b455c;margin-top:44px}
-.stationen article{background:var(--nacht-2);padding:28px 24px 30px}
-.stationen .nr{display:block;font:700 15px/1 "Figtree",sans-serif;letter-spacing:.14em;color:#ff9a7a;margin-bottom:18px}
-.stationen p{margin-top:10px;font-size:16.5px}
-.belege{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
-.beleg{background:var(--weiss);border:1.5px solid var(--nacht);border-radius:6px;padding:26px 24px;border-top:9px solid var(--nacht)}
-.beleg:nth-child(2){border-top-color:var(--ziegel)}
-.beleg p{margin-top:10px}
-.hinweis{margin-top:28px;padding:18px 22px;background:var(--karton);border-left:5px solid var(--ziegel);border-radius:0 6px 6px 0;max-width:52em}
-.orte{list-style:none;padding:0;margin:32px 0 0;display:flex;flex-wrap:wrap;gap:10px}
-.orte li{background:var(--weiss);border:1.5px solid var(--linie);border-radius:999px;padding:8px 18px;font-weight:600;color:var(--nacht)}
-.orte li:has(a){border-color:var(--nacht);background:var(--nacht)}
-.orte a{color:var(--papier);text-decoration:none}
-details{border-bottom:1.5px solid var(--linie)}
-details:first-of-type{margin-top:30px;border-top:1.5px solid var(--linie)}
-summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;position:relative;font:600 21px/1.25 "Zilla",serif;color:var(--nacht)}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";position:absolute;right:4px;top:14px;font:400 30px/1 "Figtree",sans-serif;color:var(--ziegel)}
-details[open] summary::after{content:"\\2212"}
-details p{padding:0 0 22px;max-width:44em}
-.ruf-block{background:var(--karton);text-align:center;border-top:1px solid var(--linie)}
-.recht h1{margin-bottom:22px}.recht h2{font-size:23px;margin:30px 0 8px}.recht p{margin-top:8px}
-.unten{background:var(--nacht);color:#b9bfcc;padding:46px 0 90px;font-size:16px}
-.unten .marke{color:var(--papier);margin-bottom:12px}
-.unten .schild{background:var(--papier);color:var(--nacht);border-color:var(--papier);box-shadow:inset 0 0 0 1.5px var(--nacht)}
-.unten p{margin-top:6px}.unten a{color:var(--papier)}
-.schwestern{margin-top:18px!important;padding-top:16px;border-top:1px solid #3b455c;font-size:14.5px}
-.text{max-width:46em}.text h2{font-size:28px;margin:44px 0 12px}.text p{margin-top:14px}.text ul,.text ol{margin:14px 0 0;padding-left:22px}.text li{margin-top:8px}
-.merke{margin-top:26px;padding:20px 24px;background:var(--weiss);border:1.5px solid var(--nacht);border-top:9px solid var(--ziegel);border-radius:6px}
-.merke h2{margin:0 0 6px!important;font-size:23px!important}
-.kurz{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
-.kurz div{border-top:3px solid var(--nacht);padding-top:14px}.kurz b{display:block;font:600 21px/1.2 "Zilla",serif;color:var(--nacht);margin-bottom:6px}
-.siegel{background:var(--nacht);color:var(--papier);padding:26px 0}
-.siegel .innen{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
-.siegel b{display:block;font:600 19px/1.2 "Zilla",serif;color:#fff;margin-bottom:4px;padding-left:16px;border-left:4px solid var(--ziegel)}
-.siegel span{display:block;font-size:15px;opacity:.85;padding-left:20px}
-.amt{display:grid;grid-template-columns:minmax(260px,1fr) 2fr;gap:34px;margin-top:34px;align-items:start}
-.amt address{font-style:normal;background:var(--nacht);color:var(--papier);padding:26px;border-radius:8px;line-height:1.6}
-.amt address b{display:block;font:600 22px/1.25 "Zilla",serif;color:#fff;margin-bottom:10px}
-.amt dl{margin:0;display:grid;grid-template-columns:9em 1fr;gap:0}
-.amt dt{font-weight:800;color:var(--nacht);padding:14px 0;border-top:1.5px solid var(--linie)}
-.amt dd{margin:0;padding:14px 0;border-top:1.5px solid var(--linie)}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 1.125rem/1.6 "Barlow",system-ui,sans-serif;color:var(--tinte);background:#fff}
+h1,h2{font-family:"Barlow Condensed","Barlow",sans-serif;font-weight:700;line-height:1.08;margin:0}
+h1{font-size:clamp(2.6rem,5.4vw,4rem)}
+h2{font-size:clamp(1.9rem,3.2vw,2.5rem);margin-bottom:.9rem}
+h3{font-size:1.15rem;font-weight:600;line-height:1.35;margin:0}
+p{margin:0 0 1rem}
+a{color:var(--gruen);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--tinte);outline-offset:2px}
+.innen{max-width:72rem;margin:0 auto;padding:0 1.5rem}
+.spalte>*{max-width:44rem}
+.vorschau{margin:0;background:#fff4c2;color:#463900;text-align:center;font-size:.9rem;padding:.45rem 1rem}
+.kopf{background:var(--gruen);color:#fff}
+.kopf .innen{display:flex;align-items:center;gap:2rem;padding-top:1.1rem;padding-bottom:1.1rem;border-bottom:1px solid rgba(255,255,255,.18)}
+.marke{font:700 1.65rem/1 "Barlow Condensed",sans-serif;color:#fff;text-decoration:none;margin:0}
+.kopf nav{display:flex;gap:1.5rem;margin-left:auto}
+.kopf nav a{color:#fff;text-decoration:none;font-weight:600}
+.kopf nav a:hover{text-decoration:underline}
+.kopf-tel{color:var(--gelb);font:700 1.4rem/1 "Barlow Condensed",sans-serif;text-decoration:none;white-space:nowrap}
+.kopf a:focus-visible,.buehne a:focus-visible,.fuss a:focus-visible{outline-color:var(--gelb)}
+.buehne{background:var(--gruen);color:#fff;padding:2.8rem 0 4.5rem}
+.buehne-raster{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:4rem;align-items:start}
+.buehne h1{color:#fff}
+.lead{font-size:1.25rem;line-height:1.55;max-width:32em;margin:1.1rem 0 0;color:var(--gruen-hell)}
+.pfad{margin:0 0 .9rem;font-size:.98rem;color:var(--gruen-hell)}
+.pfad a{color:#fff}
+.ruf-gross{margin:2.4rem 0 0}
+.ruf-gross span{display:block;font-weight:600;color:var(--gruen-hell)}
+.ruf-gross a{display:inline-block;font:800 clamp(3.1rem,7.6vw,5.8rem)/1 "Barlow Condensed",sans-serif;color:var(--gelb);text-decoration:none;margin-top:.15rem}
+.ruf-gross a:hover{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:8px}
+.ruf-zusatz{margin:.9rem 0 0;color:var(--gruen-hell)}
+.ruf-zusatz a{color:#fff;font-weight:600}
+.schmal-buehne{padding:2.4rem 0 3rem}
+.anfrage{background:#fff;color:var(--tinte);padding:1.7rem 1.6rem 1.3rem;border-radius:4px}
+.anfrage h2{font-size:2rem;margin:0}
+.sub{margin:.35rem 0 1.2rem;color:var(--grau)}
+.feld{margin-bottom:.9rem}
+.feld label{display:block;font-weight:600;font-size:.95rem;margin-bottom:.25rem}
+.feld input,.feld select{width:100%;font:inherit;font-size:1rem;padding:.65rem .7rem;border:1.5px solid var(--linie);border-radius:3px;background:#fff;color:var(--tinte)}
+.feld input:focus,.feld select:focus{outline:3px solid var(--gelb);outline-offset:0;border-color:var(--gruen)}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.knopf{display:inline-flex;align-items:center;gap:.55rem;font:600 1.05rem/1.2 "Barlow",sans-serif;padding:.95rem 1.3rem;border:0;border-radius:4px;background:var(--gruen);color:#fff;text-decoration:none;cursor:pointer}
+.knopf:hover{background:var(--gruen-tief)}
+.knopf svg{width:1.1em;height:1.1em;flex:none}
+.knopf.rand{background:transparent;color:var(--gruen);box-shadow:inset 0 0 0 2px var(--gruen)}
+.knopf.rand:hover{background:var(--gruen);color:#fff}
+.anfrage .knopf{width:100%;justify-content:center;margin-top:.3rem}
+.status{margin:.6rem 0 0;font-weight:600;color:var(--gruen)}
+.status:empty{display:none}
+.klein{font-size:.93rem;line-height:1.5;color:var(--grau)}
+.anfrage .klein{margin:.7rem 0 0}
+.teile{background:var(--stahl);border-bottom:1px solid var(--linie);padding:2.3rem 0}
+.teile-raster{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3rem;align-items:center}
+.teile h2{font-size:2rem;margin-bottom:.4rem}
+.teile p{max-width:40em}
+.teile .klein{margin:0}
+.teile-knoepfe{display:grid;gap:.7rem}
+.teile-knoepfe .knopf{justify-content:center;font-size:1.1rem}
+.abschnitt{padding:4.5rem 0}
+.abschnitt.grau{background:var(--stahl)}
+.schritte{list-style:none;counter-reset:schritt;padding:0;margin:.4rem 0 0}
+.schritte li{counter-increment:schritt;display:grid;grid-template-columns:3.2rem minmax(0,1fr);gap:.8rem;padding:1.1rem 0;border-top:1px solid var(--linie)}
+.schritte li:last-child{border-bottom:1px solid var(--linie)}
+.schritte li::before{content:counter(schritt);font:800 2.6rem/.95 "Barlow Condensed",sans-serif;color:var(--gruen)}
+.schritte h3{margin-bottom:.15rem}
+.schritte p{margin:0}
+.liste{width:100%;border-collapse:collapse;margin:0 0 3rem;font-size:1.05rem}
+.liste thead th{font-size:.95rem;font-weight:600;color:var(--grau);border-bottom:2px solid var(--tinte)}
+.liste th,.liste td{text-align:left;vertical-align:top;padding:.8rem .9rem .8rem 0;border-bottom:1px solid var(--linie)}
+.liste tbody th{width:38%;font-weight:600}
+.liste:last-child{margin-bottom:0}
+.ortliste{list-style:none;padding:0;margin:1.2rem 0 0;columns:2;column-gap:2rem}
+.ortliste li{padding:.35rem 0;font-size:1.2rem;font-weight:600}
+.frage{margin:0 0 1.7rem}
+.frage h3{margin-bottom:.25rem}
+.frage p{margin:0}
+.amt{display:grid;grid-template-columns:9rem minmax(0,1fr);margin:1.4rem 0 1rem}
+.amt dt{font-weight:600;padding:.75rem 0;border-top:1px solid var(--linie)}
+.amt dd{margin:0;padding:.75rem 0;border-top:1px solid var(--linie)}
+.text h2{margin-top:2.6rem}
+.text ol{padding-left:1.3rem;margin:0 0 1rem}
+.text li{margin-bottom:.5rem}
+.knoepfe{display:flex;flex-wrap:wrap;gap:.7rem}
+.fuss{background:var(--gruen);color:var(--gruen-hell);padding:3rem 0 3.5rem;font-size:1rem}
+.fuss a{color:#fff}
+.fuss .klein{color:var(--gruen-hell)}
+.fuss-raster{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2.5rem}
+.fuss .marke{margin-bottom:.6rem}
 .leiste{display:none}
 @media (max-width:900px){
-  body{font-size:17px}
-  .oben nav{display:none}
-  .oben{gap:12px;padding:10px 16px}
-  .ruf{margin-left:auto;padding:10px 14px;font-size:15px}
-  .marke{font-size:18px}
-  .zweispaltig{grid-template-columns:1fr;gap:44px}
-  .buehne{padding:38px 0 56px}
-  .abschnitt{padding:60px 0}
-  .teile-kopf{grid-template-columns:1fr;gap:22px}.teile .haken{grid-template-columns:1fr}.teile h2{font-size:28px}
-  .stationen{grid-template-columns:1fr 1fr}
-  .belege,.kurz,.amt{grid-template-columns:1fr}
-  .siegel .innen{grid-template-columns:1fr 1fr}
-  .amt dl{grid-template-columns:1fr}.amt dt{padding-bottom:0}.amt dd{border-top:0;padding-top:4px}
-  .karte{box-shadow:5px 5px 0 var(--nacht);padding:28px 20px 22px}
-  .knoepfe .knopf{width:100%}
-  .leiste{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1.2fr 1fr 1fr;background:var(--nacht);padding:8px;gap:8px}
-  .leiste a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:10px;background:var(--ziegel);color:#fff;font-weight:800;text-decoration:none}
-  .leiste a.wa{background:transparent;box-shadow:inset 0 0 0 2px var(--papier);color:var(--papier)}
+  body{font-size:1.06rem;padding-bottom:4.6rem}
+  .kopf nav{display:none}
+  .kopf .innen{justify-content:space-between}
+  .kopf-tel{font-size:1.2rem}
+  .buehne{padding:2rem 0 3rem}
+  .buehne-raster,.teile-raster,.fuss-raster{grid-template-columns:1fr;gap:2.2rem}
+  .abschnitt{padding:3.2rem 0}
+  .ortliste{columns:1}
+  .amt{grid-template-columns:1fr}
+  .amt dt{padding-bottom:0}
+  .amt dd{border-top:0;padding-top:.2rem}
+  .leiste{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:6px;padding:7px;background:var(--gruen)}
+  .leiste a{display:flex;align-items:center;justify-content:center;gap:.4rem;min-height:3.1rem;border-radius:4px;color:#fff;font-weight:600;text-decoration:none;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
+  .leiste a.gelb{background:var(--gelb);color:var(--tinte);box-shadow:none}
+  .leiste svg{width:1.1em;height:1.1em}
 }
-@media (max-width:520px){.stationen{grid-template-columns:1fr}.zwei{grid-template-columns:1fr}}
+@media (max-width:420px){.zwei{grid-template-columns:1fr;gap:0}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 '''
+
 
 JS = '''// Entwurf: Das Formular öffnet WhatsApp mit den Angaben. Fertige Seite: Netlify-Formular mit Mail an Adam.
 (function () {
