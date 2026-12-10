@@ -110,6 +110,16 @@ details p{padding:0 0 22px;max-width:44em}
 .merke h2{margin:0 0 6px!important;font-size:23px!important}
 .kurz{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
 .kurz div{border-top:3px solid var(--nacht);padding-top:14px}.kurz b{display:block;font:600 21px/1.2 "Zilla",serif;color:var(--nacht);margin-bottom:6px}
+.siegel{background:var(--nacht);color:var(--papier);padding:26px 0}
+.siegel .innen{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.siegel b{display:block;font:600 19px/1.2 "Zilla",serif;color:#fff;margin-bottom:4px;padding-left:16px;border-left:4px solid var(--ziegel)}
+.siegel span{display:block;font-size:15px;opacity:.85;padding-left:20px}
+.amt{display:grid;grid-template-columns:minmax(260px,1fr) 2fr;gap:34px;margin-top:34px;align-items:start}
+.amt address{font-style:normal;background:var(--nacht);color:var(--papier);padding:26px;border-radius:8px;line-height:1.6}
+.amt address b{display:block;font:600 22px/1.25 "Zilla",serif;color:#fff;margin-bottom:10px}
+.amt dl{margin:0;display:grid;grid-template-columns:9em 1fr;gap:0}
+.amt dt{font-weight:800;color:var(--nacht);padding:14px 0;border-top:1.5px solid var(--linie)}
+.amt dd{margin:0;padding:14px 0;border-top:1.5px solid var(--linie)}
 .leiste{display:none}
 @media (max-width:900px){
   body{font-size:17px}
@@ -123,7 +133,9 @@ details p{padding:0 0 22px;max-width:44em}
   .teile summary{flex-direction:column;align-items:flex-start;gap:12px}
   .teile-innen{grid-template-columns:1fr;gap:26px}
   .stationen{grid-template-columns:1fr 1fr}
-  .belege,.kurz{grid-template-columns:1fr}
+  .belege,.kurz,.amt{grid-template-columns:1fr}
+  .siegel .innen{grid-template-columns:1fr 1fr}
+  .amt dl{grid-template-columns:1fr}.amt dt{padding-bottom:0}.amt dd{border-top:0;padding-top:4px}
   .karte{box-shadow:5px 5px 0 var(--nacht);padding:28px 20px 22px}
   .knoepfe .knopf{width:100%}
   .leiste{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1fr;background:var(--nacht);padding:8px;gap:8px}

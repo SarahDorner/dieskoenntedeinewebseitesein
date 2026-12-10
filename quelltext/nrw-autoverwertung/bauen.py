@@ -24,6 +24,7 @@ TEL = "0152 313 444 44"
 TEL_LINK = "tel:+4915231344444"
 WA_NR = "4915231344444"
 WA_LINK = f"https://wa.me/{WA_NR}?text=Hallo%2C%20ich%20m%C3%B6chte%20ein%20Auto%20verwerten%20lassen."
+WA_FOTO = f"https://wa.me/{WA_NR}?text=Hallo%2C%20ich%20schicke%20euch%20ein%20Foto%20von%20meinem%20Auto."
 MAIL = "info@auto-schrottplatz.de"   # von Sarah bestätigt am 10.12.2026: bleibt so
 # Autoteile macht Adams Bruder Jusef über eine eigene Nummer, wie auf den beiden anderen Seiten
 # (dort bestätigt am 07.12.2026: alle Marken, je nach Bestand, Abholen oder Versand, 9 bis 18 Uhr).
@@ -33,15 +34,76 @@ TEILE_TEL_LINK = "tel:+491737000334"
 TEILE_WA = "https://wa.me/491737000334?text=Hallo%2C%20ich%20suche%20ein%20Autoteil."
 
 # Stadtseiten: nur Orte, die auto-schrottplatz.de nicht als eigene Seite hat.
-# (slug, Name, Kreis oder kreisfrei, Kennzeichen, Nachbarorte)
-STAEDTE = [
-    ("siegen", "Siegen", "Kreis Siegen-Wittgenstein", "SI",
-     ["Kreuztal", "Netphen", "Freudenberg", "Wilnsdorf", "Hilchenbach", "Neunkirchen", "Burbach"]),
-]
 # Bewusst wenige Orte (Sarah, 10.12.2026): lieber 8 Seiten mit echtem Ortsinhalt als viele fast gleiche.
-# Viele ähnliche Stadtseiten wertet Google als Brückenseiten. Vor dem Livegang je Ort von der Website
-# des Kreises ergänzen: Zulassungsstelle (Adresse, Termin, Online-Abmeldung) und Besonderheiten vor Ort.
-GEPLANT = ["Gütersloh", "Minden", "Düren", "Kleve", "Lüdenscheid", "Euskirchen", "Detmold"]
+# Viele ähnliche Stadtseiten wertet Google als Brückenseiten.
+# Die Angaben zur Zulassungsstelle stammen von den Websites der Kreise, abgerufen am 10.12.2026.
+# Vor dem Livegang und danach etwa halbjährlich gegen die Quelle prüfen (Termine und Gebühren ändern sich).
+STAEDTE = [
+    dict(slug="siegen", name="Siegen", kreis="Kreis Siegen-Wittgenstein", im="im Kreis Siegen-Wittgenstein", kz="SI",
+         nachbarn=["Kreuztal", "Netphen", "Freudenberg", "Wilnsdorf", "Hilchenbach", "Neunkirchen", "Burbach"],
+         stelle="Kfz-Zulassungsstelle des Kreises", adresse="St.-Johann-Straße 23, 57074 Siegen", tel="0271 333 1040",
+         termin="Termine für die Zulassungsstelle in Siegen buchst du online über die Website des Kreises.",
+         online="Der Kreis bietet die Abmeldung auch online an.",
+         extra="In der Zulassungsstelle kannst du nur mit Karte zahlen. Wer bar zahlen möchte, geht zur Servicestelle im Kreishaus an der Koblenzer Straße 73.",
+         kurz="Termin online buchen, vor Ort nur Kartenzahlung",
+         quelle="https://www.siegen-wittgenstein.de/termine", quelle_name="siegen-wittgenstein.de"),
+    dict(slug="guetersloh", name="Gütersloh", kreis="Kreis Gütersloh", im="im Kreis Gütersloh", kz="GT",
+         nachbarn=["Rheda-Wiedenbrück", "Verl", "Harsewinkel", "Rietberg", "Halle (Westfalen)", "Steinhagen", "Schloß Holte-Stukenbrock"],
+         stelle="Kfz-Zulassung im Kreishaus Gütersloh, Bauteil 7", adresse="Herzebrocker Straße 140, 33334 Gütersloh", tel="05241 85 1200",
+         termin="Der Kreis empfiehlt, vorher einen Termin zu reservieren. Du kannst aber auch ohne Termin kommen und eine Wartemarke ziehen.",
+         online="Abmelden geht im Kreis Gütersloh auch online über das Portal i-Kfz.",
+         extra="Für die Abmeldung brauchst du keine Vollmacht. Es kann also auch jemand anderes für dich hingehen.",
+         kurz="Termin empfohlen, Wartemarke geht auch",
+         quelle="https://www.kreis-guetersloh.de/themen/auto-verkehr-mobilitaet/kfz-und-fuehrerschein/kfz-zulassung/", quelle_name="kreis-guetersloh.de"),
+    dict(slug="minden", name="Minden", kreis="Kreis Minden-Lübbecke", im="im Kreis Minden-Lübbecke", kz="MI",
+         nachbarn=["Porta Westfalica", "Bad Oeynhausen", "Petershagen", "Hille", "Lübbecke", "Espelkamp", "Rahden"],
+         stelle="Straßenverkehrsamt Minden", adresse="Portastraße 21, 32423 Minden", tel="0571 807 29000",
+         termin="Einen Termin kannst du online buchen, nötig ist er aber nicht. Du kannst während der Öffnungszeiten einfach hingehen.",
+         online="Die Abmeldung bietet der Kreis auch online an.",
+         extra="Wohnst du im Altkreis Lübbecke, ist die zweite Zulassungsstelle an der Westerbachstraße 31 in Lübbecke oft der kürzere Weg.",
+         kurz="Ohne Termin möglich, zweite Stelle in Lübbecke",
+         quelle="https://www.minden-luebbecke.de/unsere-aemter/strassenverkehrsamt/zulassungstelle/", quelle_name="minden-luebbecke.de"),
+    dict(slug="dueren", name="Düren", kreis="Kreis Düren", im="im Kreis Düren", kz="DN",
+         nachbarn=["Jülich", "Kreuzau", "Niederzier", "Langerwehe", "Merzenich", "Nörvenich", "Linnich"],
+         stelle="Straßenverkehrsamt Düren", adresse="Kölner Landstraße 271, 52351 Düren", tel="02421 22 1036900",
+         termin="Für einen Besuch im Straßenverkehrsamt brauchst du vorher einen Termin. Den reservierst du online beim Kreis.",
+         online="Einige Abmeldungen kannst du über das i-Kfz-Portal des Kreises online erledigen.",
+         extra="Der Kreis Düren arbeitet mit der Städteregion Aachen zusammen. Du kannst deshalb wahlweise das Straßenverkehrsamt in Düren oder das in Aachen nutzen.",
+         kurz="Nur mit Termin, Aachen geht auch",
+         quelle="https://www.kreis-dueren.de/zulassung", quelle_name="kreis-dueren.de"),
+    dict(slug="kleve", name="Kleve", kreis="Kreis Kleve", im="im Kreis Kleve", kz="KLE",
+         nachbarn=["Goch", "Emmerich am Rhein", "Kalkar", "Bedburg-Hau", "Kevelaer", "Geldern", "Rees"],
+         stelle="Zulassungsstelle Kleve", adresse="Fleischhauerstraße 10, 47533 Kleve", tel="02821 85 521",
+         termin="Die Zulassungsstellen arbeiten grundsätzlich mit Terminen. Für Abmeldungen gibt es montags bis freitags aber durchgehend Tickets ohne Termin.",
+         online="Über i-Kfz kannst du dein Auto im Kreis Kleve auch online abmelden.",
+         extra="Im Südkreis liegt die Nebenstelle am Boeckelter Weg 2 in Geldern meist näher.",
+         kurz="Abmelden ohne Termin, Nebenstelle in Geldern",
+         quelle="https://www.kreis-kleve.de/aufgaben/auto-mobilitaet-strassenverkehr/kfz-zulassung", quelle_name="kreis-kleve.de"),
+    dict(slug="luedenscheid", name="Lüdenscheid", kreis="Märkischer Kreis", im="im Märkischen Kreis", kz="MK",
+         nachbarn=["Altena", "Werdohl", "Halver", "Kierspe", "Meinerzhagen", "Plettenberg", "Schalksmühle"],
+         stelle="Bürgerbüro Lüdenscheid des Märkischen Kreises", adresse="Heedfelder Straße 45, 58509 Lüdenscheid", tel="02351 966 60",
+         termin="Im Bürgerbüro geht es nur mit Termin. Den buchst du online beim Märkischen Kreis.",
+         online="Online ist die Abmeldung deutlich günstiger: Der Kreis nennt 3,30 Euro statt 17,40 Euro vor Ort.",
+         extra="Der Märkische Kreis nimmt Abmeldungen nach eigenen Angaben auch per Post an. Das Antragsformular steht auf seiner Website.",
+         kurz="Nur mit Termin, online günstiger, auch per Post",
+         quelle="https://www.maerkischer-kreis.de/service/dienstleistungen-a-z/dienstleistung/show/kfz-abmeldung", quelle_name="maerkischer-kreis.de"),
+    dict(slug="euskirchen", name="Euskirchen", kreis="Kreis Euskirchen", im="im Kreis Euskirchen", kz="EU",
+         nachbarn=["Mechernich", "Zülpich", "Weilerswist", "Bad Münstereifel", "Kall", "Schleiden", "Blankenheim"],
+         stelle="Kfz-Zulassungsstelle im Kreishaus", adresse="Jülicher Ring 32, 53879 Euskirchen", tel="02251 15 850",
+         termin="Für eine reine Abmeldung brauchst du in Euskirchen keinen Termin, außer samstags. Du meldest dich am Infoschalter Zulassung.",
+         online="Der Kreis bietet die Abmeldung auch online an.",
+         extra="Für die Eifel gibt es eine Nebenstelle im Rathaus Schleiden an der Blankenheimer Straße 2.",
+         kurz="Abmelden ohne Termin, Nebenstelle in Schleiden",
+         quelle="https://www.kreis-euskirchen.de/serviceportal/dienstleistungen/detail/ausserbetriebsetzung-abmeldung-eines-fahrzeuges-264/", quelle_name="kreis-euskirchen.de"),
+    dict(slug="detmold", name="Detmold", kreis="Kreis Lippe", im="im Kreis Lippe", kz="LIP",
+         nachbarn=["Lage", "Lemgo", "Horn-Bad Meinberg", "Blomberg", "Bad Salzuflen", "Barntrup", "Oerlinghausen"],
+         stelle="Zulassungsstelle Detmold im Kreishaus", adresse="Felix-Fechenbach-Straße 5, 32756 Detmold", tel="05231 62 1800",
+         termin="An den Schalter kommst du nur mit einem online gebuchten Termin. Der Kreis rät, mehrmals am Tag nachzusehen, weil abgesagte Termine wieder frei werden.",
+         online="Die Online-Zulassungsbehörde des Kreises Lippe ist rund um die Uhr erreichbar.",
+         extra="Im Straßenverkehrsamt steht ein Service-Terminal, an dem du dein Auto ohne Termin selbst abmeldest. Laut Kreis kostet das 2,60 Euro Grundgebühr statt 15,90 Euro am Schalter.",
+         kurz="Schalter nur mit Termin, Terminal ohne",
+         quelle="https://www.kreis-lippe.de/ikfz", quelle_name="kreis-lippe.de"),
+]
 SCHWESTERN = [("auto-schrottplatz.de", "https://auto-schrottplatz.de/", "Auto verschrotten und abholen lassen, deutschlandweit"),
               ("autoverwertung.de.com", "https://autoverwertung.de.com/", "Ankauf von PKW, LKW, Bussen und Baumaschinen")]
 REGIONEN = ["Ruhrgebiet", "Rheinland", "Niederrhein", "Münsterland", "Ostwestfalen-Lippe",
@@ -179,6 +241,28 @@ def teile_html():
 </section>'''
 
 
+def siegel_html():
+    punkte = [("Anerkannter Demontagebetrieb", "Den Verwertungsnachweis stellen wir selbst aus."),
+              ("Abholung kostenlos", "Überall in NRW, auch wenn das Auto nicht mehr rollt."),
+              ("Geld bei Übergabe", "Erst wird bezahlt, dann laden wir auf."),
+              ("Kaufvertrag vor Ort", "Du behältst dein Exemplar.")]
+    return '<section class="siegel"><div class="innen">' + "".join(f"<div><b>{t}</b><span>{x}</span></div>" for t, x in punkte) + "</div></section>"
+
+
+def kosten_html():
+    return '''<section id="kosten" class="abschnitt hell">
+  <div class="innen">
+    <p class="ober">Kosten</p>
+    <h2>Was kostet das, und wann gibt es Geld?</h2>
+    <div class="kurz">
+      <div><b>Abholung: 0 Euro</b>Der Abschleppwagen kommt auf unsere Kosten. Das gilt für jeden Ort in NRW.</div>
+      <div><b>Geld für dein Auto</b>Ob und wie viel wir zahlen, hängt von Modell, Zustand und Gewicht ab. Du erfährst es vor dem Termin, nicht erst auf dem Hof.</div>
+      <div><b>Gebühr der Zulassungsstelle</b>Für die Abmeldung nimmt die Zulassungsstelle eine kleine Gebühr. Online ist sie oft günstiger als am Schalter.</div>
+    </div>
+  </div>
+</section>'''
+
+
 def ablauf_html():
     teile = "".join(f'<li><span class="nr">{i}</span><div><h3>{t}</h3><p>{x}</p></div></li>' for i, (t, x) in enumerate(ABLAUF, 1))
     return f'<ol class="ablauf">{teile}</ol>'
@@ -197,8 +281,7 @@ def fragen_html(fragen, wurzel=""):
 
 
 def startseite():
-    orte_links = "".join(f'<li><a href="{s}/">{n}</a></li>' for s, n, *_ in STAEDTE)
-    orte_plan = "".join(f"<li>{n}</li>" for n in GEPLANT)
+    orte_links = "".join(f'<li><a href="{o["slug"]}/">{o["name"]}</a></li>' for o in STAEDTE)
     regionen = ", ".join(REGIONEN[:-1]) + " und " + REGIONEN[-1]
     meta = ("Autoverwertung in NRW: kostenlose Abholung, Geld bei Übergabe, Kaufvertrag und "
             "Verwertungsnachweis. Auch ohne TÜV, mit Motorschaden oder nach Unfall.")
@@ -211,7 +294,7 @@ def startseite():
       <p class="lead">Wir holen dein Auto kostenlos bei dir ab, überall in NRW. Du bekommst den Kaufvertrag, dein Geld bei der Übergabe und, wenn das Auto verwertet wird, den Verwertungsnachweis.</p>
       <div class="knoepfe">
         <a class="knopf" href="{TEL_LINK}">{HOERER} Jetzt anrufen: {TEL}</a>
-        <a class="knopf hell" href="{WA_LINK}">WhatsApp schreiben</a>
+        <a class="knopf hell" href="{WA_FOTO}">Foto per WhatsApp schicken</a>
       </div>
       <ul class="haken">
         <li>Abholung kostenlos, auch wenn das Auto nicht mehr rollt</li>
@@ -222,6 +305,8 @@ def startseite():
     {formular()}
   </div>
 </section>
+
+{siegel_html()}
 
 {teile_html()}
 
@@ -251,13 +336,14 @@ def startseite():
   </div>
 </section>
 
-<section id="orte" class="abschnitt hell">
+{kosten_html()}
+
+<section id="orte" class="abschnitt">
   <div class="innen">
     <p class="ober">Orte</p>
     <h2>Wir holen in ganz NRW ab</h2>
-    <p class="einleitung">{regionen}: Wir kommen zu dir, egal ob Großstadt oder Dorf. Für diese Orte gibt es eine eigene Seite mit allen Infos.</p>
-    <ul class="orte">{orte_links}{orte_plan}</ul>
-    <p class="klein">Im Entwurf ist nur Siegen als Musterseite verlinkt. Die anderen sieben Orte folgen nach der Freigabe, jede mit eigenen Angaben zum Ort.</p>
+    <p class="einleitung">{regionen}: Wir kommen zu dir, egal ob Großstadt oder Dorf. Für diese Orte haben wir zusammengetragen, wie die Abmeldung bei der Zulassungsstelle vor Ort läuft.</p>
+    <ul class="orte">{orte_links}</ul>
   </div>
 </section>
 
@@ -281,16 +367,19 @@ def startseite():
 ''' + fuss()
 
 
-def stadtseite(slug, name, kreis, kz, nachbarn):
+def stadtseite(o):
+    name, kreis, im, kz, nachbarn = o["name"], o["kreis"], o["im"], o["kz"], o["nachbarn"]
+    im_ganzen = im.replace("im ", "im ganzen ", 1)
     nachbar_text = ", ".join(nachbarn[:-1]) + " und " + nachbarn[-1]
     fragen = [
-        (f"Holt ihr auch in den Orten rund um {name} ab?", f"Ja. Wir kommen auch nach {nachbar_text} und in die anderen Orte im {kreis}."),
-        (f"Wo melde ich mein Auto in {name} ab?", f"Zuständig ist die Zulassungsstelle im {kreis}. Wird das Auto verwertet, legst du dort den Verwertungsnachweis vor. Wir sagen dir vorab, was du mitnehmen musst."),
+        (f"Wo melde ich mein Auto in {name} ab?", f"Zuständig ist die Zulassungsstelle {im}: {o['stelle']}, {o['adresse']}. {o['termin']}"),
+        (f"Muss ich zur Abmeldung selbst nach {name} fahren?", f"Nicht unbedingt. {o['online']} Frag bei einem Auto, das verwertet wird, vorher kurz bei der Zulassungsstelle nach, ob der Online-Weg dafür passt. Den Verwertungsnachweis bekommst du in jedem Fall von uns."),
+        (f"Holt ihr auch in den Orten rund um {name} ab?", f"Ja. Wir kommen auch nach {nachbar_text} und in die anderen Orte {im}."),
         (f"Mein Auto steht in {name} in einer Tiefgarage oder im Hinterhof. Kommt ihr da ran?", "In den meisten Fällen ja. Schick uns am besten ein Foto vom Stellplatz und von der Zufahrt, dann wissen wir vorher, welches Fahrzeug wir mitbringen."),
     ]
-    meta = (f"Autoverwertung {name}: kostenlose Abholung im {kreis}, Geld bei Übergabe, "
-            "Kaufvertrag und Verwertungsnachweis. Auch ohne TÜV oder mit Motorschaden.")
-    return kopf(f"Autoverwertung {name}: Abholung und Verwertungsnachweis | NRW-Autoverwertung.de", meta, 1) + f'''
+    meta = (f"Autoverwertung {name}: kostenlose Abholung {im}, Verwertungsnachweis vom anerkannten "
+            f"Demontagebetrieb. Dazu: So meldest du dein Auto in {name} ab.")
+    return kopf(f"Autoverwertung {name}: Abholung, Nachweis und Abmeldung | NRW-Autoverwertung.de", meta, 1) + f'''
 <section class="buehne">
   <div class="innen zweispaltig">
     <div>
@@ -299,38 +388,47 @@ def stadtseite(slug, name, kreis, kz, nachbarn):
       <p class="lead">Dein Auto steht in {name} oder im Umland und soll weg? Wir holen es kostenlos bei dir ab, zahlen bei der Übergabe und kümmern uns um Kaufvertrag und Verwertungsnachweis.</p>
       <div class="knoepfe">
         <a class="knopf" href="{TEL_LINK}">{HOERER} Jetzt anrufen: {TEL}</a>
-        <a class="knopf hell" href="{WA_LINK}">WhatsApp schreiben</a>
+        <a class="knopf hell" href="{WA_FOTO}">Foto per WhatsApp schicken</a>
       </div>
       <ul class="haken">
-        <li>Abholung in {name} und im ganzen {kreis}</li>
+        <li>Abholung in {name} und {im_ganzen}</li>
         <li>Auch ohne TÜV, mit Motorschaden oder nach Unfall</li>
-        <li>Erst wird bezahlt, dann laden wir auf</li>
+        <li>Abmeldung: {o["kurz"]}</li>
       </ul>
     </div>
     {formular(name)}
   </div>
 </section>
 
+<section id="abmeldung" class="abschnitt">
+  <div class="innen">
+    <p class="ober">Abmeldung</p>
+    <h2>So meldest du dein Auto in {name} ab</h2>
+    <div class="amt">
+      <address>
+        <b>{o["stelle"]}</b>
+        {o["adresse"]}<br>
+        Telefon {o["tel"]}
+      </address>
+      <dl>
+        <dt>Termin</dt><dd>{o["termin"]}</dd>
+        <dt>Online</dt><dd>{o["online"]}</dd>
+        <dt>Gut zu wissen</dt><dd>{o["extra"]}</dd>
+        <dt>Mitbringen</dt><dd>Fahrzeugschein, Fahrzeugbrief, die Kennzeichen und den Verwertungsnachweis, den du von uns bekommst.</dd>
+      </dl>
+    </div>
+    <p class="klein">Angaben von der Website des Kreises (<a href="{o["quelle"]}" rel="noopener">{o["quelle_name"]}</a>), Stand Dezember 2026. Termine und Gebühren können sich ändern, verbindlich ist die Auskunft der Zulassungsstelle.</p>
+  </div>
+</section>
+
 {teile_html()}
 
-<section class="abschnitt">
+<section class="abschnitt hell">
   <div class="innen">
     <p class="ober">Abholgebiet</p>
     <h2>{name} und Umgebung</h2>
     <p class="einleitung">Wir holen in {name} ab und genauso in {nachbar_text}. Der Abschleppwagen kommt zu dir nach Hause, auf den Firmenhof oder zur Werkstatt, in der das Auto gerade steht.</p>
     <ul class="orte">{"".join(f"<li>{n}</li>" for n in [name] + nachbarn)}</ul>
-  </div>
-</section>
-
-<section class="abschnitt hell">
-  <div class="innen">
-    <p class="ober">Kurz erklärt</p>
-    <h2>Was in {name} auf dich zukommt</h2>
-    <div class="kurz">
-      <div><b>Ein Termin, kein Weg</b>Du musst das Auto nirgends hinbringen. Wir kommen nach {name} und laden vor deiner Tür auf.</div>
-      <div><b>Geld und Vertrag vor Ort</b>Bezahlt wird bei der Übergabe, den Kaufvertrag unterschreibst du gleich mit.</div>
-      <div><b>Abmeldung im {kreis}</b>Die Abmeldung läuft über die Zulassungsstelle des Kreises. Wir sagen dir, welche Papiere du dafür brauchst.</div>
-    </div>
     <p class="klein">Den ganzen Ablauf in fünf Schritten findest du auf der <a href="../#ablauf">Übersicht für NRW</a>, alles zum Nachweis im <a href="../ratgeber/verwertungsnachweis/">Ratgeber zum Verwertungsnachweis</a>.</p>
   </div>
 </section>
@@ -521,6 +619,16 @@ details p{padding:0 0 22px;max-width:44em}
 .merke h2{margin:0 0 6px!important;font-size:23px!important}
 .kurz{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
 .kurz div{border-top:3px solid var(--nacht);padding-top:14px}.kurz b{display:block;font:600 21px/1.2 "Zilla",serif;color:var(--nacht);margin-bottom:6px}
+.siegel{background:var(--nacht);color:var(--papier);padding:26px 0}
+.siegel .innen{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.siegel b{display:block;font:600 19px/1.2 "Zilla",serif;color:#fff;margin-bottom:4px;padding-left:16px;border-left:4px solid var(--ziegel)}
+.siegel span{display:block;font-size:15px;opacity:.85;padding-left:20px}
+.amt{display:grid;grid-template-columns:minmax(260px,1fr) 2fr;gap:34px;margin-top:34px;align-items:start}
+.amt address{font-style:normal;background:var(--nacht);color:var(--papier);padding:26px;border-radius:8px;line-height:1.6}
+.amt address b{display:block;font:600 22px/1.25 "Zilla",serif;color:#fff;margin-bottom:10px}
+.amt dl{margin:0;display:grid;grid-template-columns:9em 1fr;gap:0}
+.amt dt{font-weight:800;color:var(--nacht);padding:14px 0;border-top:1.5px solid var(--linie)}
+.amt dd{margin:0;padding:14px 0;border-top:1.5px solid var(--linie)}
 .leiste{display:none}
 @media (max-width:900px){
   body{font-size:17px}
@@ -534,7 +642,9 @@ details p{padding:0 0 22px;max-width:44em}
   .teile summary{flex-direction:column;align-items:flex-start;gap:12px}
   .teile-innen{grid-template-columns:1fr;gap:26px}
   .stationen{grid-template-columns:1fr 1fr}
-  .belege,.kurz{grid-template-columns:1fr}
+  .belege,.kurz,.amt{grid-template-columns:1fr}
+  .siegel .innen{grid-template-columns:1fr 1fr}
+  .amt dl{grid-template-columns:1fr}.amt dt{padding-bottom:0}.amt dd{border-top:0;padding-top:4px}
   .karte{box-shadow:5px 5px 0 var(--nacht);padding:28px 20px 22px}
   .knoepfe .knopf{width:100%}
   .leiste{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1fr;background:var(--nacht);padding:8px;gap:8px}
@@ -567,9 +677,9 @@ def main():
     (ZIEL / "style.css").write_text(CSS, encoding="utf-8")
     (ZIEL / "app.js").write_text(JS, encoding="utf-8")
     (ZIEL / "index.html").write_text(startseite(), encoding="utf-8")
-    for slug, name, kreis, kz, nachbarn in STAEDTE:
-        (ZIEL / slug).mkdir(exist_ok=True)
-        (ZIEL / slug / "index.html").write_text(stadtseite(slug, name, kreis, kz, nachbarn), encoding="utf-8")
+    for o in STAEDTE:
+        (ZIEL / o["slug"]).mkdir(exist_ok=True)
+        (ZIEL / o["slug"] / "index.html").write_text(stadtseite(o), encoding="utf-8")
     (ZIEL / "impressum").mkdir(exist_ok=True)
     (ZIEL / "impressum" / "index.html").write_text(impressum(), encoding="utf-8")
     (ZIEL / "ratgeber" / "verwertungsnachweis").mkdir(parents=True, exist_ok=True)
