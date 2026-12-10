@@ -49,6 +49,22 @@ a{color:var(--ziegel-tief)}
 .karte .knopf{width:100%;margin-top:6px}
 .status{min-height:1.2em;margin-top:10px;font-weight:700;color:var(--ziegel-tief)}
 .klein{font-size:14.5px;color:var(--leise);margin-top:10px}
+.teile{background:var(--nacht);color:#cfd3dc}
+.teile details{border:0;margin:0}
+.teile details:first-of-type{margin-top:0;border-top:0}
+.teile summary{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 0;font:500 17.5px/1.4 "Figtree",sans-serif;color:#cfd3dc}
+.teile summary b{color:var(--papier)}
+.teile summary::after,.teile details[open] summary::after{content:none}
+.teile .auf{flex:none;border:2px solid var(--papier);color:var(--papier);font-weight:800;padding:9px 18px;border-radius:999px}
+.teile details[open] .auf{background:var(--papier);color:var(--nacht)}
+.teile-innen{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;padding:26px 0 46px;border-top:1px solid #3b455c}
+.teile-innen h2{color:var(--papier);font-size:30px}
+.teile-innen p{padding:0;margin-top:12px;max-width:34em}
+.teile .knopf.hell{color:var(--papier);box-shadow:inset 0 0 0 2px var(--papier)}
+.teile .knopf.hell:hover{background:var(--papier);color:var(--nacht)}
+.teile .haken{margin-top:6px}.teile .haken li{color:var(--papier);font-weight:500}
+.teile .haken li::before{border-color:#ff9a7a}
+.teile .klein{color:#9aa1b2}
 .abschnitt{padding:84px 0}
 .abschnitt.hell{background:var(--karton)}
 .abschnitt.dunkel{background:var(--nacht);color:#cfd3dc}
@@ -88,6 +104,12 @@ details p{padding:0 0 22px;max-width:44em}
 .unten .marke{color:var(--papier);margin-bottom:12px}
 .unten .schild{background:var(--papier);color:var(--nacht);border-color:var(--papier);box-shadow:inset 0 0 0 1.5px var(--nacht)}
 .unten p{margin-top:6px}.unten a{color:var(--papier)}
+.schwestern{margin-top:18px!important;padding-top:16px;border-top:1px solid #3b455c;font-size:14.5px}
+.text{max-width:46em}.text h2{font-size:28px;margin:44px 0 12px}.text p{margin-top:14px}.text ul,.text ol{margin:14px 0 0;padding-left:22px}.text li{margin-top:8px}
+.merke{margin-top:26px;padding:20px 24px;background:var(--weiss);border:1.5px solid var(--nacht);border-top:9px solid var(--ziegel);border-radius:6px}
+.merke h2{margin:0 0 6px!important;font-size:23px!important}
+.kurz{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
+.kurz div{border-top:3px solid var(--nacht);padding-top:14px}.kurz b{display:block;font:600 21px/1.2 "Zilla",serif;color:var(--nacht);margin-bottom:6px}
 .leiste{display:none}
 @media (max-width:900px){
   body{font-size:17px}
@@ -98,8 +120,10 @@ details p{padding:0 0 22px;max-width:44em}
   .zweispaltig{grid-template-columns:1fr;gap:44px}
   .buehne{padding:38px 0 56px}
   .abschnitt{padding:60px 0}
+  .teile summary{flex-direction:column;align-items:flex-start;gap:12px}
+  .teile-innen{grid-template-columns:1fr;gap:26px}
   .stationen{grid-template-columns:1fr 1fr}
-  .belege{grid-template-columns:1fr}
+  .belege,.kurz{grid-template-columns:1fr}
   .karte{box-shadow:5px 5px 0 var(--nacht);padding:28px 20px 22px}
   .knoepfe .knopf{width:100%}
   .leiste{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1fr;background:var(--nacht);padding:8px;gap:8px}

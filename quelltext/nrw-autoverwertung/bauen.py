@@ -24,7 +24,13 @@ TEL = "0152 313 444 44"
 TEL_LINK = "tel:+4915231344444"
 WA_NR = "4915231344444"
 WA_LINK = f"https://wa.me/{WA_NR}?text=Hallo%2C%20ich%20m%C3%B6chte%20ein%20Auto%20verwerten%20lassen."
-MAIL = "info@auto-schrottplatz.de"   # eigene Adresse für die Domain mit Adam klären
+MAIL = "info@auto-schrottplatz.de"   # von Sarah bestätigt am 10.12.2026: bleibt so
+# Autoteile macht Adams Bruder Jusef über eine eigene Nummer, wie auf den beiden anderen Seiten
+# (dort bestätigt am 07.12.2026: alle Marken, je nach Bestand, Abholen oder Versand, 9 bis 18 Uhr).
+# Sarah am 10.12.2026: auf jeder Seite übernehmen. Texte hier bewusst neu formuliert, Fakten gleich.
+TEILE_TEL = "0173 7000334"
+TEILE_TEL_LINK = "tel:+491737000334"
+TEILE_WA = "https://wa.me/491737000334?text=Hallo%2C%20ich%20suche%20ein%20Autoteil."
 
 # Stadtseiten: nur Orte, die auto-schrottplatz.de nicht als eigene Seite hat.
 # (slug, Name, Kreis oder kreisfrei, Kennzeichen, Nachbarorte)
@@ -32,8 +38,12 @@ STAEDTE = [
     ("siegen", "Siegen", "Kreis Siegen-Wittgenstein", "SI",
      ["Kreuztal", "Netphen", "Freudenberg", "Wilnsdorf", "Hilchenbach", "Neunkirchen", "Burbach"]),
 ]
-GEPLANT = ["Bottrop", "Witten", "Moers", "Gütersloh", "Iserlohn", "Düren", "Ratingen", "Lünen",
-           "Marl", "Velbert", "Minden", "Arnsberg", "Lüdenscheid", "Detmold", "Kleve", "Euskirchen"]
+# Bewusst wenige Orte (Sarah, 10.12.2026): lieber 8 Seiten mit echtem Ortsinhalt als viele fast gleiche.
+# Viele ähnliche Stadtseiten wertet Google als Brückenseiten. Vor dem Livegang je Ort von der Website
+# des Kreises ergänzen: Zulassungsstelle (Adresse, Termin, Online-Abmeldung) und Besonderheiten vor Ort.
+GEPLANT = ["Gütersloh", "Minden", "Düren", "Kleve", "Lüdenscheid", "Euskirchen", "Detmold"]
+SCHWESTERN = [("auto-schrottplatz.de", "https://auto-schrottplatz.de/", "Auto verschrotten und abholen lassen, deutschlandweit"),
+              ("autoverwertung.de.com", "https://autoverwertung.de.com/", "Ankauf von PKW, LKW, Bussen und Baumaschinen")]
 REGIONEN = ["Ruhrgebiet", "Rheinland", "Niederrhein", "Münsterland", "Ostwestfalen-Lippe",
             "Sauerland", "Siegerland", "Bergisches Land"]
 
@@ -53,18 +63,19 @@ VERWERTUNG = [
 ]
 
 PAPIERE = [
-    ("Kaufvertrag", "Schwarz auf weiß, wer das Auto ab wann besitzt. Den bekommst du bei der Übergabe."),
+    ("Kaufvertrag", "Schwarz auf weiß, wem das Auto ab der Übergabe gehört. Du unterschreibst vor Ort und behältst dein Exemplar."),
     ("Verwertungsnachweis", "Der Beleg, dass dein Auto ordnungsgemäß verwertet wurde. Ausgestellt wird er vom anerkannten Demontagebetrieb."),
-    ("Abmeldung", "Wir helfen dir bei der Abmeldung, damit Steuer und Versicherung nicht weiterlaufen."),
+    ("Abmeldung", "Erst mit der Abmeldung enden Kfz-Steuer und Versicherung. Wir sagen dir, was du dafür brauchst, und helfen dir dabei."),
 ]
 
 FRAGEN = [
-    ("Was kostet die Abholung?", "Nichts. Wir holen dein Auto kostenlos ab, in ganz NRW."),
+    ("Muss ich für die Abholung etwas bezahlen?", "Nein. Der Abschleppwagen kommt auf unsere Kosten, egal wo in NRW dein Auto steht."),
     ("Bekomme ich noch Geld für mein Auto?", "Das hängt von Modell, Zustand und Gewicht ab. Ruf an oder schick uns die Eckdaten, dann sagen wir dir vorab, womit du rechnen kannst."),
-    ("Wozu brauche ich den Verwertungsnachweis?", "Wenn dein Auto verwertet wird, legst du den Nachweis bei der Abmeldung in der Zulassungsstelle vor. Er zeigt, dass das Auto fachgerecht entsorgt wurde."),
-    ("Mein Auto fährt nicht mehr. Ist das ein Problem?", "Nein. Motorschaden, Unfall, kein TÜV oder seit Jahren abgestellt: Wir kommen mit dem passenden Fahrzeug und laden auf."),
-    ("Welche Unterlagen brauche ich?", "Fahrzeugschein und Fahrzeugbrief, dazu deinen Ausweis. Fehlt etwas, ruf kurz an, dann klären wir das vorher."),
-    ("Wie schnell geht das?", "Meist finden wir kurzfristig einen Termin. Sag uns, wann es dir passt, wir richten uns danach."),
+    ("Wozu brauche ich den Verwertungsnachweis?", "Er ist dein Beleg, dass das Auto fachgerecht verwertet wurde. Bei der Abmeldung legst du ihn in der Zulassungsstelle vor. Mehr dazu steht im <a href=\"{W}ratgeber/verwertungsnachweis/\">Ratgeber zum Verwertungsnachweis</a>."),
+    ("Mein Auto springt nicht mehr an. Könnt ihr es trotzdem holen?", "Ja, dafür ist der Abschleppwagen da. Ob der Motor kaputt ist, der TÜV lange abgelaufen oder das Auto seit Jahren im Hof steht, spielt keine Rolle."),
+    ("Was muss ich bereitlegen?", "Den Fahrzeugschein, den Fahrzeugbrief und deinen Ausweis. Ist ein Papier nicht mehr auffindbar, sag es uns am Telefon, dann besprechen wir, wie es trotzdem geht."),
+    ("Kann ich bei euch auch gebrauchte Teile kaufen?", f"Ja. Um die Autoteile kümmert sich Jusef. Du erreichst ihn von 9 bis 18 Uhr unter {TEILE_TEL}, per Anruf oder WhatsApp."),
+    ("Wie schnell bekomme ich einen Termin?", "Oft schon in den nächsten Tagen. Nenn uns deinen Wunschtag, wir richten uns nach dir."),
 ]
 
 HOERER = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>'
@@ -107,7 +118,8 @@ def fuss(tiefe=0):
   <div class="innen">
     <p class="marke"><span class="schild">NRW</span><span>Autoverwertung</span></p>
     <p>Autoverwertung mit kostenloser Abholung in ganz Nordrhein-Westfalen.</p>
-    <p><a href="{TEL_LINK}">{TEL}</a> · <a href="{WA_LINK}">WhatsApp</a> · <a href="{wurzel}impressum/">Impressum</a></p>
+    <p><a href="{TEL_LINK}">{TEL}</a> · <a href="{WA_LINK}">WhatsApp</a> · <a href="{wurzel}ratgeber/verwertungsnachweis/">Ratgeber</a> · <a href="{wurzel}impressum/">Impressum</a></p>
+    <p class="schwestern">Vom selben Betrieb: {" · ".join(f'<a href="{u}">{n}</a> ({t})' for n, u, t in SCHWESTERN)}</p>
   </div>
 </footer>
 <div class="leiste"><a href="{TEL_LINK}">{HOERER} Anrufen</a><a class="wa" href="{WA_LINK}">WhatsApp</a></div>
@@ -139,6 +151,34 @@ def formular(ort=""):
     </form>'''
 
 
+def teile_html():
+    """Weiche zu den Autoteilen: steht auf jeder Seite direkt unter dem Kopfbereich."""
+    return f'''<section class="teile" id="teile">
+  <div class="innen">
+    <details>
+      <summary><span><b>Du brauchst ein Ersatzteil?</b> Für Gebrauchtteile ist Jusef zuständig, mit eigener Nummer.</span><span class="auf">Autoteile anfragen</span></summary>
+      <div class="teile-innen">
+        <div>
+          <h2>Gebrauchte Autoteile: frag Jusef</h2>
+          <p>Bei der Verwertung bauen wir aus, was noch gut ist. Jusef weiß, was gerade im Regal liegt, und nennt dir gleich den Preis.</p>
+          <div class="knoepfe">
+            <a class="knopf" href="{TEILE_TEL_LINK}" data-klick="teile">{HOERER} Teile: {TEILE_TEL}</a>
+            <a class="knopf hell" href="{TEILE_WA}" data-klick="teile">WhatsApp an Jusef</a>
+          </div>
+          <p class="klein">Erreichbar von 9 bis 18 Uhr.</p>
+        </div>
+        <ul class="haken">
+          <li>Teile für alle Automarken, je nachdem, was da ist</li>
+          <li>Du holst ab oder wir verschicken</li>
+          <li>Rücknahme nach Absprache</li>
+          <li>Am schnellsten geht es mit Marke, Modell, Baujahr und einem Foto oder der Teilenummer per WhatsApp</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</section>'''
+
+
 def ablauf_html():
     teile = "".join(f'<li><span class="nr">{i}</span><div><h3>{t}</h3><p>{x}</p></div></li>' for i, (t, x) in enumerate(ABLAUF, 1))
     return f'<ol class="ablauf">{teile}</ol>'
@@ -152,8 +192,8 @@ def papiere_html():
     return "".join(f'<article class="beleg"><h3>{t}</h3><p>{x}</p></article>' for t, x in PAPIERE)
 
 
-def fragen_html(fragen):
-    return "".join(f'<details><summary>{f}</summary><p>{a}</p></details>' for f, a in fragen)
+def fragen_html(fragen, wurzel=""):
+    return "".join(f'<details><summary>{f}</summary><p>{a.replace("{W}", wurzel)}</p></details>' for f, a in fragen)
 
 
 def startseite():
@@ -183,6 +223,8 @@ def startseite():
   </div>
 </section>
 
+{teile_html()}
+
 <section id="ablauf" class="abschnitt">
   <div class="innen">
     <p class="ober">Ablauf</p>
@@ -205,7 +247,7 @@ def startseite():
     <p class="ober">Papiere</p>
     <h2>Drei Unterlagen, die dich absichern</h2>
     <div class="belege">{papiere_html()}</div>
-    <p class="hinweis"><strong>Gut zu wissen:</strong> Für die Abmeldung in der Zulassungsstelle brauchst du die Kennzeichen und den Fahrzeugschein. Wird das Auto verwertet, legst du dort auch den Verwertungsnachweis vor.</p>
+    <p class="hinweis"><strong>Gut zu wissen:</strong> Wird ein Auto verwertet, zieht die Zulassungsstelle Fahrzeugschein und Fahrzeugbrief ein. Dafür legst du dort den Verwertungsnachweis vor. Wie das genau läuft, steht im <a href="ratgeber/verwertungsnachweis/">Ratgeber zum Verwertungsnachweis</a>.</p>
   </div>
 </section>
 
@@ -215,7 +257,7 @@ def startseite():
     <h2>Wir holen in ganz NRW ab</h2>
     <p class="einleitung">{regionen}: Wir kommen zu dir, egal ob Großstadt oder Dorf. Für diese Orte gibt es eine eigene Seite mit allen Infos.</p>
     <ul class="orte">{orte_links}{orte_plan}</ul>
-    <p class="klein">Im Entwurf ist nur Siegen als Musterseite verlinkt. Die anderen Orte folgen nach der Freigabe.</p>
+    <p class="klein">Im Entwurf ist nur Siegen als Musterseite verlinkt. Die anderen sieben Orte folgen nach der Freigabe, jede mit eigenen Angaben zum Ort.</p>
   </div>
 </section>
 
@@ -243,8 +285,9 @@ def stadtseite(slug, name, kreis, kz, nachbarn):
     nachbar_text = ", ".join(nachbarn[:-1]) + " und " + nachbarn[-1]
     fragen = [
         (f"Holt ihr auch in den Orten rund um {name} ab?", f"Ja. Wir kommen auch nach {nachbar_text} und in die anderen Orte im {kreis}."),
-        (f"Wo melde ich mein Auto in {name} ab?", f"Bei der Zulassungsstelle im {kreis}. Du brauchst die Kennzeichen und den Fahrzeugschein. Wird das Auto verwertet, legst du auch den Verwertungsnachweis vor. Wir helfen dir bei der Abmeldung."),
-    ] + FRAGEN[:4]
+        (f"Wo melde ich mein Auto in {name} ab?", f"Zuständig ist die Zulassungsstelle im {kreis}. Wird das Auto verwertet, legst du dort den Verwertungsnachweis vor. Wir sagen dir vorab, was du mitnehmen musst."),
+        (f"Mein Auto steht in {name} in einer Tiefgarage oder im Hinterhof. Kommt ihr da ran?", "In den meisten Fällen ja. Schick uns am besten ein Foto vom Stellplatz und von der Zufahrt, dann wissen wir vorher, welches Fahrzeug wir mitbringen."),
+    ]
     meta = (f"Autoverwertung {name}: kostenlose Abholung im {kreis}, Geld bei Übergabe, "
             "Kaufvertrag und Verwertungsnachweis. Auch ohne TÜV oder mit Motorschaden.")
     return kopf(f"Autoverwertung {name}: Abholung und Verwertungsnachweis | NRW-Autoverwertung.de", meta, 1) + f'''
@@ -268,6 +311,8 @@ def stadtseite(slug, name, kreis, kz, nachbarn):
   </div>
 </section>
 
+{teile_html()}
+
 <section class="abschnitt">
   <div class="innen">
     <p class="ober">Abholgebiet</p>
@@ -277,19 +322,16 @@ def stadtseite(slug, name, kreis, kz, nachbarn):
   </div>
 </section>
 
-<section id="ablauf" class="abschnitt hell">
+<section class="abschnitt hell">
   <div class="innen">
-    <p class="ober">Ablauf</p>
-    <h2>So läuft die Verwertung in {name} ab</h2>
-    {ablauf_html()}
-  </div>
-</section>
-
-<section id="papiere" class="abschnitt">
-  <div class="innen">
-    <p class="ober">Papiere</p>
-    <h2>Das bekommst du von uns</h2>
-    <div class="belege">{papiere_html()}</div>
+    <p class="ober">Kurz erklärt</p>
+    <h2>Was in {name} auf dich zukommt</h2>
+    <div class="kurz">
+      <div><b>Ein Termin, kein Weg</b>Du musst das Auto nirgends hinbringen. Wir kommen nach {name} und laden vor deiner Tür auf.</div>
+      <div><b>Geld und Vertrag vor Ort</b>Bezahlt wird bei der Übergabe, den Kaufvertrag unterschreibst du gleich mit.</div>
+      <div><b>Abmeldung im {kreis}</b>Die Abmeldung läuft über die Zulassungsstelle des Kreises. Wir sagen dir, welche Papiere du dafür brauchst.</div>
+    </div>
+    <p class="klein">Den ganzen Ablauf in fünf Schritten findest du auf der <a href="../#ablauf">Übersicht für NRW</a>, alles zum Nachweis im <a href="../ratgeber/verwertungsnachweis/">Ratgeber zum Verwertungsnachweis</a>.</p>
   </div>
 </section>
 
@@ -297,11 +339,55 @@ def stadtseite(slug, name, kreis, kz, nachbarn):
   <div class="innen schmal">
     <p class="ober">Fragen aus {name}</p>
     <h2>Kurz beantwortet</h2>
-    {fragen_html(fragen)}
+    {fragen_html(fragen, "../")}
     <p class="klein"><a href="../">Zur Übersicht: Autoverwertung in NRW</a></p>
   </div>
 </section>
 ''' + fuss(1)
+
+
+def ratgeber_verwertungsnachweis():
+    meta = ("Verwertungsnachweis einfach erklärt: wer ihn ausstellen darf, wozu du ihn bei der Abmeldung "
+            "brauchst und was mit Fahrzeugschein und Fahrzeugbrief passiert.")
+    return kopf("Verwertungsnachweis: was er ist und wozu du ihn brauchst | NRW-Autoverwertung.de", meta, 2) + f'''
+<section class="abschnitt">
+  <div class="innen text">
+    <p class="ober"><a href="../../">NRW-Autoverwertung</a> · Ratgeber</p>
+    <h1>Der Verwertungsnachweis: was er ist und wozu du ihn brauchst</h1>
+    <p class="lead">Wenn ein Auto endgültig von der Straße verschwindet, will der Staat wissen, wo es geblieben ist. Der Verwertungsnachweis ist das Papier, das genau das belegt.</p>
+
+    <div class="merke">
+      <h2>Das Wichtigste in drei Sätzen</h2>
+      <p>Der Verwertungsnachweis bestätigt, dass dein Auto in einem anerkannten Demontagebetrieb gelandet ist. Du legst ihn bei der Abmeldung in der Zulassungsstelle vor. Ohne ihn musst du dort schriftlich erklären, wo das Auto geblieben ist.</p>
+    </div>
+
+    <h2>Wer darf den Nachweis ausstellen?</h2>
+    <p>Nur ein anerkannter Demontagebetrieb. So steht es in der Altfahrzeug-Verordnung. Ein Händler, eine Werkstatt oder ein Schrottsammler ohne diese Anerkennung darf das nicht. Frag deshalb immer nach, bevor du dein Auto abgibst, ob du am Ende wirklich einen Verwertungsnachweis bekommst.</p>
+
+    <h2>Für welche Fahrzeuge gilt das?</h2>
+    <p>Für PKW und für leichte Nutzfahrzeuge wie Transporter. Bei schweren LKW, Bussen oder Anhängern läuft die Abmeldung ohne Verwertungsnachweis.</p>
+
+    <h2>Was passiert bei der Abmeldung?</h2>
+    <ol>
+      <li>Du gehst mit dem Verwertungsnachweis zur Zulassungsstelle deines Kreises oder deiner Stadt. Vielerorts geht das inzwischen auch online.</li>
+      <li>Die Behörde prüft die Angaben auf dem Nachweis und setzt das Auto außer Betrieb.</li>
+      <li>Fahrzeugschein und Fahrzeugbrief werden eingezogen und vernichtet.</li>
+      <li>Mit der Abmeldung enden Kfz-Steuer und Versicherungspflicht.</li>
+    </ol>
+
+    <h2>Und wenn das Auto gar nicht verwertet wird?</h2>
+    <p>Nicht jedes alte Auto wird zerlegt. Manche sind zu schade dafür und werden weiterverkauft. Dann gibt es keinen Verwertungsnachweis, sondern einen Kaufvertrag, und du meldest das Auto ganz normal ab. Wir sagen dir vor der Abholung, welcher Weg für dein Auto der richtige ist.</p>
+
+    <h2>So läuft es bei uns</h2>
+    <p>Wir holen dein Auto in NRW kostenlos ab. Wird es verwertet, bekommst du von uns den Verwertungsnachweis. Bei der Abmeldung helfen wir dir.</p>
+    <div class="knoepfe">
+      <a class="knopf" href="{TEL_LINK}">{HOERER} {TEL}</a>
+      <a class="knopf hell" href="../../#anfrage">Zum Formular</a>
+    </div>
+    <p class="klein">Stand: Dezember 2026. Diese Seite erklärt den üblichen Ablauf und ersetzt keine Rechtsberatung. Verbindlich ist, was deine Zulassungsstelle sagt.</p>
+  </div>
+</section>
+''' + fuss(2)
 
 
 def impressum():
@@ -374,6 +460,22 @@ a{color:var(--ziegel-tief)}
 .karte .knopf{width:100%;margin-top:6px}
 .status{min-height:1.2em;margin-top:10px;font-weight:700;color:var(--ziegel-tief)}
 .klein{font-size:14.5px;color:var(--leise);margin-top:10px}
+.teile{background:var(--nacht);color:#cfd3dc}
+.teile details{border:0;margin:0}
+.teile details:first-of-type{margin-top:0;border-top:0}
+.teile summary{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 0;font:500 17.5px/1.4 "Figtree",sans-serif;color:#cfd3dc}
+.teile summary b{color:var(--papier)}
+.teile summary::after,.teile details[open] summary::after{content:none}
+.teile .auf{flex:none;border:2px solid var(--papier);color:var(--papier);font-weight:800;padding:9px 18px;border-radius:999px}
+.teile details[open] .auf{background:var(--papier);color:var(--nacht)}
+.teile-innen{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;padding:26px 0 46px;border-top:1px solid #3b455c}
+.teile-innen h2{color:var(--papier);font-size:30px}
+.teile-innen p{padding:0;margin-top:12px;max-width:34em}
+.teile .knopf.hell{color:var(--papier);box-shadow:inset 0 0 0 2px var(--papier)}
+.teile .knopf.hell:hover{background:var(--papier);color:var(--nacht)}
+.teile .haken{margin-top:6px}.teile .haken li{color:var(--papier);font-weight:500}
+.teile .haken li::before{border-color:#ff9a7a}
+.teile .klein{color:#9aa1b2}
 .abschnitt{padding:84px 0}
 .abschnitt.hell{background:var(--karton)}
 .abschnitt.dunkel{background:var(--nacht);color:#cfd3dc}
@@ -413,6 +515,12 @@ details p{padding:0 0 22px;max-width:44em}
 .unten .marke{color:var(--papier);margin-bottom:12px}
 .unten .schild{background:var(--papier);color:var(--nacht);border-color:var(--papier);box-shadow:inset 0 0 0 1.5px var(--nacht)}
 .unten p{margin-top:6px}.unten a{color:var(--papier)}
+.schwestern{margin-top:18px!important;padding-top:16px;border-top:1px solid #3b455c;font-size:14.5px}
+.text{max-width:46em}.text h2{font-size:28px;margin:44px 0 12px}.text p{margin-top:14px}.text ul,.text ol{margin:14px 0 0;padding-left:22px}.text li{margin-top:8px}
+.merke{margin-top:26px;padding:20px 24px;background:var(--weiss);border:1.5px solid var(--nacht);border-top:9px solid var(--ziegel);border-radius:6px}
+.merke h2{margin:0 0 6px!important;font-size:23px!important}
+.kurz{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
+.kurz div{border-top:3px solid var(--nacht);padding-top:14px}.kurz b{display:block;font:600 21px/1.2 "Zilla",serif;color:var(--nacht);margin-bottom:6px}
 .leiste{display:none}
 @media (max-width:900px){
   body{font-size:17px}
@@ -423,8 +531,10 @@ details p{padding:0 0 22px;max-width:44em}
   .zweispaltig{grid-template-columns:1fr;gap:44px}
   .buehne{padding:38px 0 56px}
   .abschnitt{padding:60px 0}
+  .teile summary{flex-direction:column;align-items:flex-start;gap:12px}
+  .teile-innen{grid-template-columns:1fr;gap:26px}
   .stationen{grid-template-columns:1fr 1fr}
-  .belege{grid-template-columns:1fr}
+  .belege,.kurz{grid-template-columns:1fr}
   .karte{box-shadow:5px 5px 0 var(--nacht);padding:28px 20px 22px}
   .knoepfe .knopf{width:100%}
   .leiste{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1fr;background:var(--nacht);padding:8px;gap:8px}
@@ -462,7 +572,9 @@ def main():
         (ZIEL / slug / "index.html").write_text(stadtseite(slug, name, kreis, kz, nachbarn), encoding="utf-8")
     (ZIEL / "impressum").mkdir(exist_ok=True)
     (ZIEL / "impressum" / "index.html").write_text(impressum(), encoding="utf-8")
-    print("nrw-autoverwertung geschrieben (Entwurf, noindex):", 2 + len(STAEDTE), "Seiten")
+    (ZIEL / "ratgeber" / "verwertungsnachweis").mkdir(parents=True, exist_ok=True)
+    (ZIEL / "ratgeber" / "verwertungsnachweis" / "index.html").write_text(ratgeber_verwertungsnachweis(), encoding="utf-8")
+    print("nrw-autoverwertung geschrieben (Entwurf, noindex):", 3 + len(STAEDTE), "Seiten")
 
 
 if __name__ == "__main__":
