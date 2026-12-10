@@ -402,6 +402,8 @@ def stadtseite(o):
   </div>
 </section>
 
+{teile_html()}
+
 <section id="abmeldung" class="abschnitt">
   <div class="innen">
     <p class="ober">Abmeldung</p>
@@ -423,8 +425,6 @@ def stadtseite(o):
     <p class="klein">Angaben von der Website des Kreises (<a href="{o["quelle"]}" rel="noopener">{o["quelle_name"]}</a>), Stand Dezember 2026. Termine und Gebühren können sich ändern, verbindlich ist die Auskunft der Zulassungsstelle.</p>
   </div>
 </section>
-
-{teile_html()}
 
 <section class="abschnitt hell">
   <div class="innen">
