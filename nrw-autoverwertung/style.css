@@ -61,7 +61,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--tinte);outline-offs
 .klein{font-size:.93rem;line-height:1.5;color:var(--grau)}
 .anfrage .klein{margin:.7rem 0 0}
 .teile{background:var(--stahl);border-bottom:1px solid var(--linie);padding:2.3rem 0}
-.teile-raster{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3rem;align-items:center}
+.teile-raster{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2.4rem;align-items:center}
 .teile h2{font-size:2rem;margin-bottom:.4rem}
 .teile p{max-width:40em}
 .teile .klein{margin:0}
@@ -80,6 +80,16 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--tinte);outline-offs
 .liste th,.liste td{text-align:left;vertical-align:top;padding:.8rem .9rem .8rem 0;border-bottom:1px solid var(--linie)}
 .liste tbody th{width:38%;font-weight:600}
 .liste:last-child{margin-bottom:0}
+.mit-foto{display:grid;grid-template-columns:minmax(0,38rem) minmax(0,1fr);gap:3.5rem;align-items:start}
+.mit-foto .mit-text>*{max-width:44rem}
+.foto{margin:0}
+.foto img{display:block;width:100%;height:auto;border-radius:2px;background:var(--linie)}
+.foto figcaption{margin-top:.55rem;font-size:.9rem;line-height:1.4;color:var(--grau)}
+.mit-foto .foto{margin-top:.6rem}
+.foto.hoch{max-width:22.5rem}
+.foto.breit{margin-top:2.8rem}
+.teile-raster .teile-foto{width:14rem}
+.teile-foto figcaption{display:none}
 .ortliste{list-style:none;padding:0;margin:1.2rem 0 0;columns:2;column-gap:2rem}
 .ortliste li{padding:.35rem 0;font-size:1.2rem;font-weight:600}
 .frage{margin:0 0 1.7rem}
@@ -105,7 +115,10 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--tinte);outline-offs
   .kopf-tel{font-size:1.2rem}
   .kopf .marke{font-size:1.4rem}
   .buehne{padding:2rem 0 3rem}
-  .buehne-raster,.teile-raster,.fuss-raster{grid-template-columns:1fr;gap:2.2rem}
+  .buehne-raster,.teile-raster,.fuss-raster,.mit-foto{grid-template-columns:1fr;gap:2.2rem}
+  .teile-raster .teile-foto{display:none}
+  .foto.hoch{max-width:none}
+  .foto.hoch img{aspect-ratio:4/3;object-fit:cover;object-position:50% 70%}
   .abschnitt{padding:3.2rem 0}
   .ortliste{columns:1}
   .amt{grid-template-columns:1fr}

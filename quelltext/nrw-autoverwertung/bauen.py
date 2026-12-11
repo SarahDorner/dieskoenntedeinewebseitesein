@@ -261,11 +261,12 @@ def formular(ort="", tiefe=0):
     </form>'''
 
 
-def teile_html():
+def teile_html(wurzel=""):
     """Autoteile: auf jeder Seite direkt unter dem Kopfbereich, Nummer und Knöpfe sofort sichtbar
     (Sarah, 10.12.2026: soll präsent sein)."""
     return f'''<section class="teile" id="teile">
   <div class="innen teile-raster">
+    {foto("reifen", wurzel, "teile-foto", "14rem")}
     <div>
       <h2>Gebrauchte Autoteile</h2>
       <p>Für Ersatzteile ist Jusef zuständig, er hat eine eigene Nummer. Er sagt dir gleich, ob dein Teil da ist und was es kostet. Du erreichst ihn von 9 bis 18 Uhr.</p>
@@ -277,6 +278,29 @@ def teile_html():
     </div>
   </div>
 </section>'''
+
+
+# Fotos von Adam (Drive-Ordner, aufgenommen am 10.12.2026 auf seinem Hof). Zugeschnitten, Metadaten entfernt,
+# auf dem Stapel-Foto der Schriftzug einer fremden Pizzeria verwischt, beim Reifenlager der Mitarbeiter
+# im Hintergrund herausgeschnitten. Bewusst ohne Filter, Schatten oder runde Ecken: echte Betriebsfotos.
+FOTOS = {
+    "hof": ("hof-altautos", (700, 467), (1200, 800), "Gestapelte Altautos auf dem Hof vor einer Betonwand, oben ein gelbes Auto",
+            "Altautos auf unserem Hof, bevor sie zerlegt werden."),
+    "bagger": ("bagger-hof", (900, 397), (1600, 706), "Ein gelber Umschlagbagger hebt ein dunkelblaues Auto über einen Berg aus Autoschrott",
+               "Auf dem Hof bewegt der Umschlagbagger die Fahrzeuge."),
+    "oel": ("trockenlegen", (500, 625), (800, 1000), "Altes Öl läuft aus einem Auto auf der Hebebühne in einen Auffangtrichter",
+            "Trockenlegen: Das Öl läuft in den Auffangtrichter, nicht in den Boden."),
+    "reifen": ("teilelager-reifen", (500, 375), (800, 600), "Gestapelte gebrauchte Reifen und Felgen in einer Halle",
+               "Aus dem Teilelager: Reifen und Felgen."),
+}
+
+
+def foto(schluessel, wurzel="", klasse="", sizes="(max-width: 900px) 100vw, 440px"):
+    datei, (kb, kh), (gb, gh), alt, unterschrift = FOTOS[schluessel]
+    return (f'<figure class="foto {klasse}"><img src="{wurzel}bilder/{datei}-{kb}.jpg" '
+            f'srcset="{wurzel}bilder/{datei}-{kb}.jpg {kb}w, {wurzel}bilder/{datei}-{gb}.jpg {gb}w" sizes="{sizes}" '
+            f'width="{kb}" height="{kh}" alt="{alt}" loading="lazy" decoding="async">'
+            f'<figcaption>{unterschrift}</figcaption></figure>')
 
 
 def schritte_html():
@@ -312,18 +336,27 @@ def startseite():
 {teile_html()}
 
 <section id="ablauf" class="abschnitt">
-  <div class="innen spalte">
-    <h2>So läuft es ab</h2>
-    {schritte_html()}
+  <div class="innen mit-foto">
+    <div class="mit-text">
+      <h2>So läuft es ab</h2>
+      {schritte_html()}
+    </div>
+    {foto("hof")}
   </div>
 </section>
 
 <section id="verwertung" class="abschnitt grau">
-  <div class="innen spalte">
+  <div class="innen mit-foto">
+    <div class="mit-text">
     <h2>Was mit deinem Auto passiert</h2>
     <p>Zuerst lassen wir alles ab, was nicht in die Umwelt darf: Öl, Kraftstoff, Kühl- und Bremsflüssigkeit. Batterie und Airbags werden gesichert ausgebaut. Danach bauen wir aus, was noch gut ist. Diese Teile gehen als Gebrauchtteile an andere Autofahrer.</p>
     <p>Reifen, Glas, Kunststoffe und Katalysator werden getrennt, weil jedes Material anders verwertet wird. Die leere Karosse wird am Ende gepresst und als Stahlschrott eingeschmolzen.</p>
     <p>Wer den Verwertungsnachweis ausstellen darf und was bei der Abmeldung passiert, steht im <a href="ratgeber/verwertungsnachweis/">Ratgeber zum Verwertungsnachweis</a>.</p>
+    </div>
+    {foto("oel", "", "hoch", "(max-width: 900px) 100vw, 360px")}
+  </div>
+  <div class="innen">
+    {foto("bagger", "", "breit", "(max-width: 1150px) 100vw, 1104px")}
   </div>
 </section>
 
@@ -378,7 +411,7 @@ def stadtseite(o):
   </div>
 </section>
 
-{teile_html()}
+{teile_html("../")}
 
 <section id="abmeldung" class="abschnitt">
   <div class="innen spalte">
@@ -398,10 +431,13 @@ def stadtseite(o):
 </section>
 
 <section class="abschnitt grau">
-  <div class="innen spalte">
+  <div class="innen mit-foto">
+    <div class="mit-text">
     <h2>Abholung rund um {name}</h2>
     <p>Wir holen in {name} ab und genauso in {nachbar_text}. Der Abschleppwagen kommt zu dir nach Hause, auf den Firmenhof oder zur Werkstatt, in der das Auto gerade steht.</p>
     <p>Wie es nach deinem Anruf weitergeht, steht auf der <a href="../#ablauf">Übersichtsseite für NRW</a>. Alles zum Nachweis findest du im <a href="../ratgeber/verwertungsnachweis/">Ratgeber zum Verwertungsnachweis</a>.</p>
+    </div>
+    {foto("hof", "../")}
   </div>
 </section>
 
@@ -670,7 +706,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--tinte);outline-offs
 .klein{font-size:.93rem;line-height:1.5;color:var(--grau)}
 .anfrage .klein{margin:.7rem 0 0}
 .teile{background:var(--stahl);border-bottom:1px solid var(--linie);padding:2.3rem 0}
-.teile-raster{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3rem;align-items:center}
+.teile-raster{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2.4rem;align-items:center}
 .teile h2{font-size:2rem;margin-bottom:.4rem}
 .teile p{max-width:40em}
 .teile .klein{margin:0}
@@ -689,6 +725,16 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--tinte);outline-offs
 .liste th,.liste td{text-align:left;vertical-align:top;padding:.8rem .9rem .8rem 0;border-bottom:1px solid var(--linie)}
 .liste tbody th{width:38%;font-weight:600}
 .liste:last-child{margin-bottom:0}
+.mit-foto{display:grid;grid-template-columns:minmax(0,38rem) minmax(0,1fr);gap:3.5rem;align-items:start}
+.mit-foto .mit-text>*{max-width:44rem}
+.foto{margin:0}
+.foto img{display:block;width:100%;height:auto;border-radius:2px;background:var(--linie)}
+.foto figcaption{margin-top:.55rem;font-size:.9rem;line-height:1.4;color:var(--grau)}
+.mit-foto .foto{margin-top:.6rem}
+.foto.hoch{max-width:22.5rem}
+.foto.breit{margin-top:2.8rem}
+.teile-raster .teile-foto{width:14rem}
+.teile-foto figcaption{display:none}
 .ortliste{list-style:none;padding:0;margin:1.2rem 0 0;columns:2;column-gap:2rem}
 .ortliste li{padding:.35rem 0;font-size:1.2rem;font-weight:600}
 .frage{margin:0 0 1.7rem}
@@ -714,7 +760,10 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--tinte);outline-offs
   .kopf-tel{font-size:1.2rem}
   .kopf .marke{font-size:1.4rem}
   .buehne{padding:2rem 0 3rem}
-  .buehne-raster,.teile-raster,.fuss-raster{grid-template-columns:1fr;gap:2.2rem}
+  .buehne-raster,.teile-raster,.fuss-raster,.mit-foto{grid-template-columns:1fr;gap:2.2rem}
+  .teile-raster .teile-foto{display:none}
+  .foto.hoch{max-width:none}
+  .foto.hoch img{aspect-ratio:4/3;object-fit:cover;object-position:50% 70%}
   .abschnitt{padding:3.2rem 0}
   .ortliste{columns:1}
   .amt{grid-template-columns:1fr}
@@ -747,6 +796,9 @@ def main():
     (ZIEL / "_redirects").write_text(WEITERLEITUNGEN, encoding="utf-8")
     (ZIEL / "netlify.toml").write_text(NETLIFY_TOML, encoding="utf-8")
     (ZIEL / "favicon.svg").write_text(FAVICON, encoding="utf-8")
+    (ZIEL / "bilder").mkdir(exist_ok=True)
+    for bild in sorted((HIER / "bilder").glob("*.jpg")):
+        shutil.copyfile(bild, ZIEL / "bilder" / bild.name)
     bilder()
     (ZIEL / "netlify" / "functions").mkdir(parents=True, exist_ok=True)
     for funktion in ("submission-created.js", "klick.js"):
