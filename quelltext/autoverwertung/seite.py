@@ -18,6 +18,7 @@ import pathlib
 import re
 import shutil
 import sys
+import urllib.parse
 
 HIER = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HIER))
@@ -305,7 +306,57 @@ def nicht_gefunden():
 '''
 
 
-WEITERLEITUNGEN = '''# Weiterleitungen der alten Adressen von autoverwertung.de.com (Netlify).
+# Alte Ortsseiten der früheren autoverwertung.de.com, deren Stadt auf auto-schrottplatz.de eine eigene
+# Stadtseite hat, leiten dorthin weiter (Sarahs Freigabe vom 14.12.2026). Schreibweise wie auf der alten Seite:
+# Leerzeichen als Unterstrich, Umlaute im Klartext (so stehen sie in der Search Console, z. B.
+# /Autoverwertung-Ludwigshafen_am_Rhein/, /Autoverschrottung-Lübeck/). Alle drei alten Muster werden abgedeckt.
+# Schlüssel = Ordner der Stadtseite auf auto-schrottplatz.de, Wert = Schreibweisen der Stadt auf der alten Seite.
+ALTE_PRAEFIXE = ("Autoverwertung", "Autoverschrottung", "Autoentsorgung")
+STADTSEITEN_SCHROTTPLATZ = {
+    "aachen": ["Aachen"], "augsburg": ["Augsburg"], "bergisch-gladbach": ["Bergisch_Gladbach"],
+    "berlin": ["Berlin"], "bielefeld": ["Bielefeld"], "bochum": ["Bochum"], "bonn": ["Bonn"],
+    "braunschweig": ["Braunschweig"], "bremen": ["Bremen"], "chemnitz": ["Chemnitz"],
+    "darmstadt": ["Darmstadt"], "dortmund": ["Dortmund"], "dresden": ["Dresden"],
+    "duesseldorf": ["Düsseldorf"], "duisburg": ["Duisburg"], "erfurt": ["Erfurt"], "essen": ["Essen"],
+    "frankfurt-am-main": ["Frankfurt_am_Main", "Frankfurt"],
+    "freiburg-im-breisgau": ["Freiburg_im_Breisgau", "Freiburg"],
+    "gelsenkirchen": ["Gelsenkirchen"], "hagen": ["Hagen"],
+    "halle-saale": ["Halle_Saale", "Halle_(Saale)", "Halle"],
+    "hamburg": ["Hamburg"], "hamm": ["Hamm"], "hanau": ["Hanau"], "hannover": ["Hannover"],
+    "heidelberg": ["Heidelberg"], "herne": ["Herne"], "kaiserslautern": ["Kaiserslautern"],
+    "karlsruhe": ["Karlsruhe"], "kassel": ["Kassel"], "kiel": ["Kiel"], "koeln": ["Köln"],
+    "krefeld": ["Krefeld"], "leipzig": ["Leipzig"], "leverkusen": ["Leverkusen"],
+    "ludwigshafen-am-rhein": ["Ludwigshafen_am_Rhein", "Ludwigshafen"], "luebeck": ["Lübeck"],
+    "magdeburg": ["Magdeburg"], "mainz": ["Mainz"], "mannheim": ["Mannheim"],
+    "moenchengladbach": ["Mönchengladbach"], "muenchen": ["München"], "muenster": ["Münster"],
+    "neuss": ["Neuss"], "nuernberg": ["Nürnberg"], "oberhausen": ["Oberhausen"],
+    "offenbach-am-main": ["Offenbach_am_Main", "Offenbach"], "oldenburg": ["Oldenburg"],
+    "osnabrueck": ["Osnabrück"], "paderborn": ["Paderborn"], "recklinghausen": ["Recklinghausen"],
+    "regensburg": ["Regensburg"], "rostock": ["Rostock"], "saarbruecken": ["Saarbrücken"],
+    "solingen": ["Solingen"], "stuttgart": ["Stuttgart"], "ulm": ["Ulm"], "wiesbaden": ["Wiesbaden"],
+    "wuppertal": ["Wuppertal"],
+}
+
+
+def orts_weiterleitungen():
+    """Regeln alte Ortsseite -> Stadtseite auf auto-schrottplatz.de. Bei Umlauten zusätzlich die
+    prozentkodierte Form, damit die Regel unabhängig davon greift, wie Netlify den Pfad vergleicht."""
+    zeilen = []
+    for slug, namen in STADTSEITEN_SCHROTTPLATZ.items():
+        if not (REPO / "auto-schrottplatz" / slug / "index.html").exists():
+            raise SystemExit(f"Stadtseite auto-schrottplatz/{slug}/ fehlt, Weiterleitung wäre kaputt")
+        ziel = f"https://auto-schrottplatz.de/{slug}/"
+        for name in namen:
+            for praefix in ALTE_PRAEFIXE:
+                pfad = f"/{praefix}-{name}/"
+                zeilen.append(f"{pfad:<50} {ziel:<55} 301")
+                kodiert = urllib.parse.quote(pfad, safe="/_-().")
+                if kodiert != pfad:
+                    zeilen.append(f"{kodiert:<50} {ziel:<55} 301")
+    return "\n".join(zeilen)
+
+
+WEITERLEITUNGEN_KOPF = '''# Weiterleitungen der alten Adressen von autoverwertung.de.com (Netlify).
 # Erzeugt von quelltext/autoverwertung/seite.py. Nicht von Hand ändern.
 
 /kontakt.php        /#anfrage        301
@@ -315,6 +366,12 @@ WEITERLEITUNGEN = '''# Weiterleitungen der alten Adressen von autoverwertung.de.
 /kontakt            /#anfrage        301
 /kontakt/           /#anfrage        301
 
+# Alte Ortsseiten mit Gegenstück auf auto-schrottplatz.de (Freigabe Sarah 14.12.2026).
+# Müssen vor den Platzhalter-Regeln stehen, Netlify nimmt die erste passende Regel.
+'''
+
+WEITERLEITUNGEN_ENDE = '''
+
 # Alle übrigen alten Adressen der früheren Seite (rund 2.000 Ortsseiten nach dem Muster /Autoverschrottung-Ort/
 # und alles andere, was es nicht mehr gibt) landen auf der Startseite. Sarahs Freigabe vom 10.12.2026.
 # Die Regeln greifen nur, wenn es unter der Adresse keine Datei gibt. Müssen die letzten Zeilen bleiben.
@@ -322,6 +379,8 @@ WEITERLEITUNGEN = '''# Weiterleitungen der alten Adressen von autoverwertung.de.
 /:eins          /   301
 /:eins/:zwei    /   301
 '''
+
+WEITERLEITUNGEN = WEITERLEITUNGEN_KOPF + orts_weiterleitungen() + WEITERLEITUNGEN_ENDE
 
 NETLIFY_TOML = '''# Netlify-Einstellungen für autoverwertung.de.com.
 # Im Netlify-Projekt als Basisordner "autoverwertung-de-com" eintragen. Kein Build-Befehl nötig.
