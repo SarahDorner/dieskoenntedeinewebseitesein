@@ -1404,6 +1404,13 @@ STAEDTE = [
 # Fakten, die in allen Fassungen gleich bleiben müssen: Abholung kostenlos, oft innerhalb von 6 Stunden
 # oder Wunschtermin, Festpreis vorab, Restwert bei Übergabe (bar oder Echtzeitüberweisung), Abmeldung
 # kostenlos, Einzelfälle 2.500 bis 3.000 Euro, Partnerbetriebe und Hotline.
+# Test seit 14.12.2026 (Freigabe Sarah): Auf diesen fünf Stadtseiten steht "Schrottplatz + Stadt" vorn im Titel.
+# Grund: In der Search Console kommen dort Suchen wie "schrottplatz nürnberg" oder "offenbach schrottplatz" an,
+# die Seiten stehen damit auf Platz 80 bis 100. Die Frageform verspricht keinen Platz vor Ort.
+# Vergleich: Mainz (eigener Titel seit 07.12.) und die übrigen 54 Seiten mit dem Standardtitel.
+TITEL_TEST_SCHROTTPLATZ = {"nuernberg", "offenbach-am-main", "ulm", "karlsruhe", "mannheim"}
+
+
 def wahl(slug, salz, liste):
     return liste[int(hashlib.md5(f"{slug}:{salz}".encode()).hexdigest(), 16) % len(liste)]
 
@@ -1497,6 +1504,8 @@ def ergaenze(s):
             f"{s['von_bis']}: Dein Auto holen wir kostenlos ab. Den Restwert zahlen wir bei der Übergabe, und die Abmeldung übernehmen wir ohne Kosten für dich.",
             f"{s['von_bis']}: Wir kommen zu dir, laden dein Fahrzeug kostenlos auf, zahlen den Restwert direkt bei der Übergabe und melden es kostenlos ab.",
         ])
+    if "titel" not in s and s["slug"] in TITEL_TEST_SCHROTTPLATZ:
+        s["titel"] = f"Schrottplatz {n} gesucht? Autoverwertung holt kostenlos ab"
     if "titel" not in s:
         s["titel"] = f"Autoverwertung {n}: Autoschrottplatz mit kostenloser Abholung"
     if "meta" not in s:

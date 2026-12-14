@@ -1,6 +1,7 @@
 # Weiterleitungen der alten Adressen von auto-schrottplatz.de (Netlify).
 # Erzeugt aus quelltext/auto-schrottplatz/weiterleitungen.csv. Nicht von Hand ändern, sondern die CSV pflegen.
 
+/wp-content/uploads/2025/06/Logo_Autoschrottplatz.png /bilder/logo-auto-schrottplatz.png 301
 /presse/                                      /ratgeber/                   301
 /anfrage/                                     /#anfrage                    301
 /autoschrottplatz-kontakt/                    /#anfrage                    301
