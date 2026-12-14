@@ -129,6 +129,10 @@ input:focus-visible,select:focus-visible{outline:3px solid var(--bernstein);outl
   .leiste a:last-child{background:var(--gruen-hell);color:var(--gruen)}
 }
 
+.nur-vorleser{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.sterne{margin-top:16px;font-weight:600;color:var(--tinte)}
+.sterne span{color:#b07d00;margin-right:3px}
+.sterne small{display:block;font-weight:500;font-size:14.5px;color:var(--text);margin-top:2px}
 .falle{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
 .feld input[type=file]{padding:10px;font-size:15px;height:auto}
 .knopf.zweit{background:transparent;border:1.5px solid var(--gruen);color:var(--gruen);margin-top:10px;min-height:50px;font-size:16.5px}

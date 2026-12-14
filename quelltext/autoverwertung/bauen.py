@@ -5,7 +5,7 @@ Aufruf im Repo-Hauptordner:  python3 quelltext/autoverwertung/bauen.py
 Schreibt nach autoverwertung/a/index.html, autoverwertung/b/index.html und autoverwertung/index.html.
 
 Beide Varianten teilen sich Texte, Formular und Skript, nur Aufbau und Aussehen sind verschieden.
-Anrede Du (Wunsch Adam für seine Kunden). Keine Stadtseiten, keine Sterne, keine erfundenen Zahlen.
+Anrede Du (Wunsch Adam für seine Kunden). Keine Stadtseiten, keine erfundenen Sterne oder Zahlen (echte Google-Bewertung seit 14.12.2026 in seite.py).
 Von Adam bestätigt (06.12.2026): erst Variante A (gelb), dann endgültig Variante B (grün), Telefonnummer, Anrede Du, Impressum wie auf auto-schrottplatz.de,
 Ankauf von allem, was auf Rädern steht. Ersatzteile: ja, über eigene Nummer (08.12.2026). Offen: E-Mail-Adresse, Fotos.
 """

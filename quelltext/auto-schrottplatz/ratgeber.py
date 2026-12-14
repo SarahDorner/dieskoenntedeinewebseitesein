@@ -20,12 +20,14 @@ BEITRAEGE = [
     {
         "slug": "auto-verschrotten-ohne-papiere",
         "titel": "Auto verschrotten ohne Papiere: Was tun, wenn Brief oder Schein fehlen?",
+        "seitentitel": "Auto verschrotten ohne Papiere: Was tun ohne Brief oder Schein?",
         "kurz": "Welche Unterlagen du für die Verwertung brauchst und wie du Ersatz bekommst, wenn Fahrzeugbrief oder Fahrzeugschein fehlen.",
         "datum": "2026-11-23",
     },
     {
         "slug": "roter-aufkleber-am-auto",
         "titel": "Roter Aufkleber am Auto: Was er bedeutet und was du jetzt tun solltest",
+        "seitentitel": "Roter Aufkleber am Auto: Bedeutung, Frist und was du tun kannst",
         "kurz": "Der rote Punkt vom Ordnungsamt setzt eine Frist. So vermeidest du Abschleppkosten und wirst dein Auto schnell los.",
         "datum": "2026-11-23",
     },
@@ -38,12 +40,14 @@ BEITRAEGE = [
     {
         "slug": "der-weckruf-von-2026-warum-millionenstrafen-gegen-autohersteller-die-autoverwertung-revolutionieren",
         "titel": "Der „Weckruf“ von 2026: Warum Millionenstrafen gegen Autohersteller die Autoverwertung verändern",
+        "seitentitel": "Weckruf 2026: Was die EU-Strafen für Fahrzeughalter bedeuten",
         "kurz": "Was die Strafen der EU-Kommission für dich als Fahrzeughalter bedeuten und worauf du bei der Verwertung achten solltest.",
         "datum": "2026-02-19",
     },
     {
         "slug": "zwischen-export-markt-und-nachhaltiger-kreislaufwirtschaft",
         "titel": "Zwischen Export-Markt und Kreislaufwirtschaft: So wird dein Altauto sauber verwertet",
+        "seitentitel": "Zwischen Export und Kreislaufwirtschaft: Altauto sauber verwerten",
         "kurz": "Warum ein Verwertungsnachweis dich schützt, was im Demontagebetrieb passiert und wie die Abholung abläuft.",
         "datum": "2026-02-18",
     },
@@ -151,7 +155,8 @@ def beitrag(b):
   </div>
 </article>
 """
-    return rahmen(f"{b['titel']} | Auto-Schrottplatz.de", b["kurz"], inhalt, ld)
+    # "seitentitel": kürzerer Titel für Google (Website-Check 14.12.2026), die Überschrift auf der Seite bleibt
+    return rahmen(b.get("seitentitel", f"{b['titel']} | Auto-Schrottplatz.de"), b["kurz"], inhalt, ld)
 
 
 def uebersicht():
@@ -172,7 +177,7 @@ def uebersicht():
   </div>
 </section>
 """
-    return rahmen("Ratgeber: Auto verschrotten, Tipps und Hintergründe | Auto-Schrottplatz.de",
+    return rahmen("Ratgeber: Auto verschrotten, Tipps und Hintergründe",
                   "Ratgeber rund ums alte Auto: Ablauf der Abholung, Verwertungsnachweis und Tipps, worauf du bei der Verwertung achten solltest.",
                   inhalt, ld)
 
@@ -277,7 +282,9 @@ def datenschutz():
 
 
 if __name__ == "__main__":
-    seiten = {"ratgeber": uebersicht(), "danke": danke(), "impressum": impressum(), "datenschutz": datenschutz()}
+    # danke/ und datenschutz/ werden seit 05.12.2026 direkt im HTML gepflegt (Anruf-Knopf, WhatsApp, Netlify Analytics,
+    # Klick-Zähler). Die Fassungen hier sind älter und würden das überschreiben, deshalb schreibt das Skript sie nicht mehr.
+    seiten = {"ratgeber": uebersicht(), "impressum": impressum()}
     seiten.update({b["slug"]: beitrag(b) for b in BEITRAEGE})
     for slug, text in seiten.items():
         ziel = ZIEL / slug / "index.html"

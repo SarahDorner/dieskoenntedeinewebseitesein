@@ -319,9 +319,9 @@ def fragen_html(fragen, wurzel=""):
 def startseite():
     orte_links = "".join(f'<li><a href="{o["slug"]}/">{o["name"]}</a></li>' for o in STAEDTE)
     regionen = ", ".join(REGIONEN[:-1]) + " oder " + REGIONEN[-1]
-    meta = ("Autoverwertung in NRW: kostenlose Abholung, Kaufvertrag bei Übergabe, Verwertungsnachweis vom "
-            "anerkannten Demontagebetrieb und kostenlose Abmeldung. Auch ohne TÜV oder mit Motorschaden.")
-    return kopf("Autoverwertung in NRW: Abholung, Papiere, Verwertungsnachweis | NRW-Autoverwertung.de", meta) + f'''
+    meta = ("Autoverwertung in NRW: kostenlose Abholung, Verwertungsnachweis vom anerkannten Demontagebetrieb, "
+            "Abmeldung kostenlos. Auch ohne TÜV oder mit Motorschaden.")
+    return kopf("Autoverwertung in NRW: Abholung, Papiere, Verwertungsnachweis", meta) + f'''
 <section class="buehne">
   <div class="innen buehne-raster">
     <div>
@@ -398,7 +398,7 @@ def stadtseite(o):
     ]
     meta = (f"Autoverwertung {name}: kostenlose Abholung {im}, Verwertungsnachweis vom anerkannten "
             f"Demontagebetrieb, Abmeldung kostenlos durch uns.")
-    return kopf(f"Autoverwertung {name}: Abholung, Nachweis und Abmeldung | NRW-Autoverwertung.de", meta, 1, "#teile", f"{o['slug']}/") + f'''
+    return kopf(f"Autoverwertung {name}: Abholung, Nachweis und Abmeldung", meta, 1, "#teile", f"{o['slug']}/") + f'''
 <section class="buehne">
   <div class="innen buehne-raster">
     <div>
@@ -453,7 +453,7 @@ def stadtseite(o):
 def ratgeber_verwertungsnachweis():
     meta = ("Verwertungsnachweis einfach erklärt: wer ihn ausstellen darf, wozu du ihn bei der Abmeldung "
             "brauchst und was mit Fahrzeugschein und Fahrzeugbrief passiert.")
-    return kopf("Verwertungsnachweis: was er ist und wozu du ihn brauchst | NRW-Autoverwertung.de", meta, 2, pfad="ratgeber/verwertungsnachweis/") + f'''
+    return kopf("Verwertungsnachweis: was er ist und wozu du ihn brauchst", meta, 2, pfad="ratgeber/verwertungsnachweis/") + f'''
 <section class="buehne schmal-buehne">
   <div class="innen spalte">
     <p class="pfad"><a href="../../">NRW-Autoverwertung</a> / Ratgeber</p>

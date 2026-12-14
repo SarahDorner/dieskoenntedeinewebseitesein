@@ -30,9 +30,18 @@ DOMAIN = "https://autoverwertung.de.com"
 LIVE = (HIER / "LIVE").exists()
 FARBE = "#15402f"
 STAND = "Dezember 2026"
+# Echte Google-Bewertung von Adams Betrieb (gleiches Profil wie auf auto-schrottplatz.de). Freigabe Sarah 14.12.2026.
+# Werte bei jeder Monatsübersicht mit dem Profil abgleichen, nie schätzen.
+STERNE = ('<p class="sterne"><span aria-hidden="true">★</span> 4,6 von 5 Sternen bei '
+          '<a href="https://www.google.com/maps/place/?q=place_id:ChIJBVyOATIfuUcR5EKjoBRwzWU" target="_blank" '
+          'rel="noopener">213 Google-Bewertungen</a> <small>Stand: Dezember 2026</small></p>')
 WA_LINK = f"https://wa.me/{b.WA_NR}?text=Hallo%2C%20ich%20m%C3%B6chte%20ein%20Fahrzeug%20verkaufen."
 
 CSS_ZUSATZ = '''
+.nur-vorleser{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.sterne{margin-top:16px;font-weight:600;color:var(--tinte)}
+.sterne span{color:#b07d00;margin-right:3px}
+.sterne small{display:block;font-weight:500;font-size:14.5px;color:var(--text);margin-top:2px}
 .falle{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
 .feld input[type=file]{padding:10px;font-size:15px;height:auto}
 .knopf.zweit{background:transparent;border:1.5px solid var(--gruen);color:var(--gruen);margin-top:10px;min-height:50px;font-size:16.5px}
@@ -179,7 +188,8 @@ def startseite():
     # Anrufen hervorheben: großer Knopf unter der Einleitung und eine Karte neben dem Formular
     lead = re.search(r'<p class="lead">.*?</p>', haupt, re.S).group(0)
     haupt = haupt.replace(lead, lead + f'''
-    <p class="anruf"><a href="{b.TEL_LINK}">Jetzt anrufen: {b.TEL}</a><a class="wa" href="{WA_LINK}">WhatsApp schreiben</a><small>Am schnellsten geht es per Anruf oder WhatsApp. Wir sind jeden Tag erreichbar, auch am Wochenende.</small></p>''', 1)
+    <p class="anruf"><a href="{b.TEL_LINK}">Jetzt anrufen: {b.TEL}</a><a class="wa" href="{WA_LINK}">WhatsApp schreiben</a><small>Am schnellsten geht es per Anruf oder WhatsApp. Wir sind jeden Tag erreichbar, auch am Wochenende.</small></p>
+    {STERNE}''', 1)
     # Weiche für Autoteile: eigene Karte unter den Auswahlkacheln, klappt die Teile-Nummer auf
     wahl = re.search(r'<ul class="wahl">.*?</ul>', haupt, re.S).group(0)
     haupt = haupt.replace(wahl, wahl + f'''
@@ -199,7 +209,9 @@ def startseite():
       </ul>
     </div>''', 1)
     liste = re.search(r'<ul class="zusagen">.*?</ul>', haupt, re.S).group(0)
+    # Überschrift nur für Vorleser: sonst folgt auf die h1 direkt eine h3 (Lighthouse, Website-Check 14.12.2026)
     haupt = haupt.replace(liste, f'''<div>
+    <h2 class="nur-vorleser">Was wir dir zusagen</h2>
     {liste}
     <div class="telkarte">
       <h3>Ruf an oder schreib per WhatsApp</h3>
@@ -207,7 +219,8 @@ def startseite():
       <p class="anruf"><a href="{b.TEL_LINK}">{b.TEL}</a><a class="wa" href="{WA_LINK}">WhatsApp</a><small>Jeden Tag erreichbar, auch am Wochenende.</small></p>
     </div>
     </div>''', 1)
-    titel = re.search(r"<title>(.*?)</title>", roh, re.S).group(1)
+    # Website-Check 14.12.2026: Titel war 88 Zeichen lang, der Markenzusatz fällt auf der Startseite weg
+    titel = re.search(r"<title>(.*?)</title>", roh, re.S).group(1).replace(" | Autoverwertung.de.com", "")
     fragen = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": f, "acceptedAnswer": {"@type": "Answer", "text": a}} for f, a in b.FRAGEN]}
     firma = {"@context": "https://schema.org", "@type": "AutomotiveBusiness", "name": "Autoverwertung.de.com",
