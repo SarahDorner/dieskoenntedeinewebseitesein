@@ -71,10 +71,18 @@ nav .wide{display:none}
 .js .voucher.rv.on{transform:rotate(-3deg)}
 @media (min-width:820px){.gift{grid-template-columns:1.2fr .8fr;gap:60px}}
 .hero .go.links{margin-top:18px;gap:10px 26px}
-.qa{display:grid;gap:30px 56px;margin-top:34px}
-.qa h3{font-size:1.15rem}
-.qa p{margin-top:6px;color:var(--soft)}
-.todo{border-left:3px dashed var(--sun);padding-left:12px;font-style:italic}
+.qa{display:grid;gap:12px;margin:34px auto 0;max-width:760px;text-align:left}
+.qa details{background:var(--white);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.qa summary{list-style:none;cursor:pointer;padding:18px 54px 18px 22px;font-weight:800;font-size:1.08rem;position:relative}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"";position:absolute;right:22px;top:50%;width:10px;height:10px;border-right:2.5px solid var(--green);border-bottom:2.5px solid var(--green);transform:translateY(-70%) rotate(45deg);transition:transform .3s}
+.qa details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+.qa summary:hover{background:#f3f6f1}
+.qa details p{margin:0;padding:4px 22px 20px;color:var(--soft)}
+.qa details[open] p{animation:qa .35s ease}
+@keyframes qa{from{opacity:0;transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.qa details[open] p{animation:none}}
+.qa details p.todo{font-style:italic;border-left:3px dashed var(--sun);margin:14px 22px 20px;padding:0 0 0 12px}
 .voices{display:grid;gap:22px;margin-top:32px}
 .voices blockquote{margin:0;border:1.5px dashed #c5cfc3;border-radius:10px;padding:26px 24px;color:var(--soft);font-style:italic;background:rgba(255,255,255,.5)}
 .voices blockquote footer{font-style:normal;font-size:.9rem;margin-top:12px;border:0;padding:0}
@@ -83,7 +91,7 @@ nav .wide{display:none}
 .places h3{font-size:1.1rem}
 .places p{margin-top:6px;color:var(--soft)}
 .places a{display:inline-block;margin-top:10px;font-weight:700;text-underline-offset:4px}
-@media (min-width:760px){.qa{grid-template-columns:1fr 1fr}.voices{grid-template-columns:1fr 1fr}.places{grid-template-columns:1fr 1fr}}
+@media (min-width:760px){.voices{grid-template-columns:1fr 1fr}.places{grid-template-columns:1fr 1fr}}
 .center{text-align:center}.center .sub{margin-left:auto;margin-right:auto}
 .preview{background:var(--sun);color:#2a2105;font-size:.9rem;padding:8px 22px;text-align:center}
 header .wrap{display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:18px;padding-bottom:14px}
@@ -308,16 +316,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-betw
   </div>
 </div></section>
 
-<section id="fragen"><div class="wrap">
+<section id="fragen"><div class="wrap center">
   <h2>Gut zu wissen</h2>
   <div class="qa">
-    <div><h3>Für wen sind die Kurse geeignet?</h3><p>Mein Unterricht ist achtsam, herzlich und für jeden Körper geeignet.</p></div>
-    <div><h3>Kann ich erst einmal reinschnuppern?</h3><p>Ja. Eine Probestunde kostet 15 € Wohlfühlpauschale. <a href="#anmelden" data-pick="probe">Probestunde anfragen</a></p></div>
-    <div><h3>Wie groß sind die Gruppen?</h3><p>Maximal 15 Teilnehmende pro Termin.</p></div>
-    <div><h3>Was, wenn ich einen Termin nicht schaffe?</h3><p>Sag bitte kurz über das Formular ab. Dort kannst du auch eine Ersatzstunde zusagen.</p></div>
-    <div><h3>Wie funktioniert die 10er-Karte?</h3><p>Du kommst montags zum Hatha Yoga, wann es für dich passt. Die Karte kostet 180 € und gilt im ersten Halbjahr 2027.</p></div>
-    <div><h3>Was bringe ich mit?</h3><p class="todo">Antwort ergänzt Nancy noch (Matte, Decke, Kleidung).</p></div>
-    <div><h3>Wo kann ich parken?</h3><p class="todo">Antwort ergänzt Nancy noch, für beide Kursorte.</p></div>
+    <details open><summary>Für wen sind die Kurse geeignet?</summary><p>Mein Unterricht ist achtsam, herzlich und für jeden Körper geeignet.</p></details>
+    <details><summary>Kann ich erst einmal reinschnuppern?</summary><p>Ja. Eine Probestunde kostet 15 € Wohlfühlpauschale. <a href="#anmelden" data-pick="probe">Probestunde anfragen</a></p></details>
+    <details><summary>Wie groß sind die Gruppen?</summary><p>Maximal 15 Teilnehmende pro Termin.</p></details>
+    <details><summary>Was, wenn ich einen Termin nicht schaffe?</summary><p>Sag bitte kurz über das Formular ab. Dort kannst du auch eine Ersatzstunde zusagen.</p></details>
+    <details><summary>Wie funktioniert die 10er-Karte?</summary><p>Du kommst montags zum Hatha Yoga, wann es für dich passt. Die Karte kostet 180 € und gilt im ersten Halbjahr 2027.</p></details>
+    <details><summary>Was bringe ich mit?</summary><p class="todo">Antwort ergänzt Nancy noch (Matte, Decke, Kleidung).</p></details>
+    <details><summary>Wo kann ich parken?</summary><p class="todo">Antwort ergänzt Nancy noch, für beide Kursorte.</p></details>
   </div>
 </div></section>
 
@@ -380,7 +388,7 @@ slots();show();
 if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
  document.documentElement.classList.add("js");
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}})},{threshold:.12,rootMargin:"0px 0px -6% 0px"});
- document.querySelectorAll("section h2, section .sub, .course, .kids dl, .steps, #f, .ph, .voucher, .gift .lead, .gift ul, .qa > div, .voices blockquote, .places > div, .about .text, .contact .tel, .note").forEach(function(el,i){
+ document.querySelectorAll("section h2, section .sub, .course, .kids dl, .steps, #f, .ph, .voucher, .gift .lead, .gift ul, .qa details, .voices blockquote, .places > div, .about .text, .contact .tel, .note").forEach(function(el,i){
   el.classList.add("rv");
   if(el.classList.contains("course"))el.style.transitionDelay=(el.previousElementSibling?".18s":"0s");
   io.observe(el);
