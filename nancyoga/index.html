@@ -10,7 +10,7 @@
 <meta property="og:description" content="Yogakurse für Erwachsene und Kinder in Taucha. Probestunde, 10er-Karte und Gutscheine.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LocalBusiness","name":"NANCYOGA","description":"Yoga in Taucha mit Niranjana Nancy Hayner: Hatha, Yin, Nidra und Dance Flow, Kinderyoga, Probestunde und Gutscheine.","telephone":"+4915771464875","founder":{"@type":"Person","name":"Niranjana Nancy Hayner","jobTitle":"Yogalehrerin (BVY)"},"areaServed":{"@type":"City","name":"Taucha"},"address":{"@type":"PostalAddress","addressLocality":"Taucha","postalCode":"04425","addressCountry":"DE"},"makesOffer":[{"@type":"Offer","name":"Yoga Feeling in Taucha, 12 Einheiten je 90 Minuten","price":"200","priceCurrency":"EUR"},{"@type":"Offer","name":"Hatha Yoga am Montag, 10er-Karte","price":"180","priceCurrency":"EUR"},{"@type":"Offer","name":"Probestunde","price":"15","priceCurrency":"EUR"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Für wen sind die Yogakurse in Taucha geeignet?","acceptedAnswer":{"@type":"Answer","text":"Der Unterricht ist achtsam, herzlich und für jeden Körper geeignet."}},{"@type":"Question","name":"Kann ich erst einmal reinschnuppern?","acceptedAnswer":{"@type":"Answer","text":"Ja. Eine Probestunde kostet 15 € Wohlfühlpauschale."}},{"@type":"Question","name":"Wie groß sind die Gruppen?","acceptedAnswer":{"@type":"Answer","text":"Maximal 15 Teilnehmende pro Termin."}},{"@type":"Question","name":"Wie funktioniert die 10er-Karte?","acceptedAnswer":{"@type":"Answer","text":"Du kommst montags zum Hatha Yoga, wann es für dich passt. Die Karte kostet 180 € und gilt im ersten Halbjahr 2027."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LocalBusiness","name":"NANCYOGA","description":"Yoga in Taucha mit Niranjana Nancy Hayner: Hatha, Yin, Nidra und Dance Flow, Kinderyoga, Probestunde und Gutscheine.","telephone":"+4915771464875","founder":{"@type":"Person","name":"Niranjana Nancy Hayner","jobTitle":"Yogalehrerin (BVY)"},"areaServed":{"@type":"City","name":"Taucha"},"address":{"@type":"PostalAddress","addressLocality":"Taucha","postalCode":"04425","addressCountry":"DE"},"makesOffer":[{"@type":"Offer","name":"Yoga Feeling in Taucha, 10 Einheiten je 90 Minuten","price":"200","priceCurrency":"EUR"},{"@type":"Offer","name":"Hatha Yoga am Montag, 10er-Karte","price":"180","priceCurrency":"EUR"},{"@type":"Offer","name":"Probestunde","price":"15","priceCurrency":"EUR"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Für wen sind die Yogakurse in Taucha geeignet?","acceptedAnswer":{"@type":"Answer","text":"Der Unterricht ist achtsam, herzlich und für jeden Körper geeignet."}},{"@type":"Question","name":"Kann ich erst einmal reinschnuppern?","acceptedAnswer":{"@type":"Answer","text":"Ja. Eine Probestunde kostet 15 € Wohlfühlpauschale."}},{"@type":"Question","name":"Wie groß sind die Gruppen?","acceptedAnswer":{"@type":"Answer","text":"Maximal 15 Teilnehmende pro Termin."}},{"@type":"Question","name":"Wie funktioniert die 10er-Karte?","acceptedAnswer":{"@type":"Answer","text":"Du kommst montags zum Hatha Yoga, wann es für dich passt. Die Karte kostet 180 € und gilt im ersten Halbjahr 2027."}}]}]}</script>
 <style>
 @font-face{font-family:"Nunito Sans";src:url(fonts/nunito-sans.woff2) format("woff2");font-weight:200 1000;font-display:swap}
 :root{--paper:#f5f7f2;--white:#fff;--ink:#1e2b24;--soft:#55645b;--green:#2e5a44;--deep:#1f3f30;--sun:#e9b63b;--line:#d5dcd2}
@@ -57,7 +57,7 @@ nav .wide{display:none}
 .gift{display:grid;gap:40px;align-items:center}
 .gift .lead{font-size:1.2rem;margin-top:14px;max-width:26em}
 .gift .sub{color:var(--ink)}
-.gift ul{margin:18px 0 26px;padding-left:1.2em}
+.gift ul{margin:18px 0 22px;padding-left:1.2em}
 .gift li{margin-bottom:6px}
 .voucher{justify-self:center;width:min(340px,100%);background:var(--white);border-radius:12px;padding:30px 28px 26px;text-align:center;transform:rotate(-3deg);box-shadow:0 18px 40px rgba(90,70,10,.16);border:1px solid #ead9a4;position:relative}
 .voucher::before{content:"";position:absolute;inset:9px;border:1.5px dashed var(--sun);border-radius:7px;pointer-events:none}
@@ -150,7 +150,13 @@ input,select{width:100%;font:inherit;padding:12px 13px;border:1.5px solid #b9c4b
 input:focus,select:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(46,90,68,.18)}
 .row{display:grid;gap:16px}
 .g[hidden]{display:none}
-#hint{color:#8a3b12;min-height:1.5em;font-size:.95rem}
+.hint{color:#8a3b12;min-height:1.2em;font-size:.95rem;margin:0}
+.paper{margin-top:24px;padding:16px 18px;border-left:3px solid var(--sun);background:#fbf6e4;max-width:440px}
+#probe{border-top:1px solid var(--line)}
+form.card{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:26px 24px;margin:34px auto 0;text-align:left}
+form.card h3{font-size:1.25rem}
+.gift form{margin-top:8px}
+.gift input{border-color:#d9c98f}
 .steps{margin:24px 0 0;padding-left:1.2em;max-width:420px}
 .steps li{margin-bottom:10px}
 @media (min-width:480px){.row{grid-template-columns:1fr 1fr}}
@@ -185,7 +191,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-betw
     <h1>Yoga in Taucha</h1>
     <p class="intro">Ankommen, atmen, auftanken. Yoga mit Niranjana Nancy Hayner: achtsam, herzlich und für jeden Körper geeignet.</p>
     <div class="go"><a class="btn" href="#anmelden">Platz zusagen oder absagen</a></div>
-    <div class="go links"><a class="more" href="#anmelden" data-pick="probe">Probestunde für 15 €</a><a class="more" href="#kurse">Kurse und Preise</a><a class="more" href="#gutschein">Gutschein verschenken</a></div>
+    <div class="go links"><a class="more" href="#probe">Probestunde für 15 €</a><a class="more" href="#kurse">Kurse und Preise</a><a class="more" href="#gutschein">Gutschein verschenken</a></div>
     <div class="breath" aria-label="Kleine Atempause: Die Lotusblüte öffnet sich beim Einatmen und schließt sich beim Ausatmen.">
       <svg viewBox="20 20 160 110" aria-hidden="true">
         <ellipse class="petal" style="--a:-64deg" cx="100" cy="78" rx="13" ry="40"/>
@@ -204,13 +210,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-betw
   <div class="courses" id="courses" tabindex="0" aria-label="Kurse, seitlich wischen">
     <article class="course">
       <h3>Yoga Feeling in Taucha</h3>
-      <p class="what">12 Einheiten je 90 Minuten. Eine abwechslungsreiche Reihe, um Körper und Geist zur Ruhe zu bringen.</p>
+      <p class="what">10 Einheiten je 90 Minuten. Eine abwechslungsreiche Reihe, um Körper und Geist zur Ruhe zu bringen.</p>
       <dl>
         <dt>Wann</dt><dd>Donnerstag 17:45 Uhr<br>Donnerstag 19:30 Uhr<br>Freitag 13:00 Uhr<br><span class="small">Neue Kurse ab 4. und 5. Februar 2027</span></dd>
         <dt>Wo</dt><dd>Rittergut Schloss Taucha</dd>
-        <dt>Preis</dt><dd><span class="price">200 €</span> <span class="small">Kursgebühr</span></dd>
+        <dt>Preis</dt><dd><span class="price">200 €</span> <span class="small">Kursgebühr für 10 Termine</span></dd>
+        <dt>Nachholen</dt><dd>Aktuell gibt es zwei Ersatztermine, falls du einmal nicht kannst.</dd>
       </dl>
-      <a class="more" href="#anmelden" data-pick="zusage">Platz im Kurs zusagen</a>
+      <a class="more" href="#anmelden">Platz im Kurs zusagen</a>
     </article>
     <article class="course">
       <h3>Hatha Yoga am Montag</h3>
@@ -220,11 +227,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-betw
         <dt>Wo</dt><dd>Jubisch Halle in Taucha</dd>
         <dt>Preis</dt><dd><span class="price">180 €</span> <span class="small">10er-Karte, gültig im ersten Halbjahr 2027</span></dd>
       </dl>
-      <a class="more" href="#anmelden" data-pick="zusage">Für Montag zusagen</a>
+      <a class="more" href="#anmelden">Für Montag zusagen</a>
     </article>
   </div>
   <div class="dots" aria-hidden="true"><i class="on"></i><i></i></div>
-  <p class="note" style="text-align:center">Neu dabei? Eine Probestunde kostet 15 € Wohlfühlpauschale. <a href="#anmelden" data-pick="probe">Probestunde anfragen</a></p>
+  <p class="note" style="text-align:center">Neu dabei? Eine Probestunde kostet 15 € Wohlfühlpauschale. <a href="#probe">Probestunde anfragen</a></p>
 </div></section>
 
 <section id="gutschein"><div class="wrap gift">
@@ -233,7 +240,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-betw
     <p class="lead">Verschenke eine Auszeit voller Entspannung und Wohlbefinden.</p>
     <p class="sub">Das ideale Weihnachtsgeschenk für einen besonderen Menschen. Gutscheine stelle ich gern individuell auf Wunsch und Anfrage aus:</p>
     <ul><li>für einen Kurs</li><li>für eine 10er-Karte</li><li>oder über deinen Wunschbetrag</li></ul>
-    <a class="btn" href="#anmelden" data-pick="gutschein">Gutschein bestellen</a>
+    <form class="wa" id="fg" data-kind="gutschein" novalidate>
+      <div class="row"><div><label for="gvn">Vorname</label><input id="gvn" autocomplete="given-name"></div><div><label for="gnn">Nachname</label><input id="gnn" autocomplete="family-name"></div></div>
+      <div class="row"><div><label for="gart">Gutschein für</label><input id="gart" placeholder="z. B. Kurs oder 10er-Karte"></div><div><label for="gwert">Wunschwert in €</label><input id="gwert" type="number" min="1" inputmode="numeric"></div></div>
+      <div><button class="btn" type="submit">Gutschein per WhatsApp anfragen</button></div>
+      <p class="hint" role="status"></p>
+    </form>
   </div>
   <div class="voucher" aria-hidden="true">
     <svg viewBox="20 20 160 110"><ellipse style="transform:rotate(-64deg)" cx="100" cy="78" rx="13" ry="40"/><ellipse style="transform:rotate(64deg)" cx="100" cy="78" rx="13" ry="40"/><ellipse style="transform:rotate(-33deg)" cx="100" cy="74" rx="14" ry="44"/><ellipse style="transform:rotate(33deg)" cx="100" cy="74" rx="14" ry="44"/><ellipse class="m" cx="100" cy="70" rx="15" ry="48"/></svg>
@@ -251,7 +263,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-betw
       <dt>Maxis</dt><dd>für Kinder von 8 bis 14 Jahren</dd>
       <dt>Mögliche Zeiten</dt><dd>Montag 17:30 Uhr, Donnerstag 16:30 Uhr oder Freitag 14:30 Uhr</dd>
     </dl>
-    <p class="note" style="text-align:center"><a class="more" href="#anmelden" data-pick="kind">Kind unverbindlich voranmelden</a></p>
+    <form class="wa card" id="fk" data-kind="kind" novalidate>
+      <h3>Kind unverbindlich voranmelden</h3>
+      <div class="row"><div><label for="kvn">Vorname (Elternteil)</label><input id="kvn" autocomplete="given-name"></div><div><label for="knn">Nachname</label><input id="knn" autocomplete="family-name"></div></div>
+      <div class="row"><div><label for="kkind">Name des Kindes</label><input id="kkind"></div><div><label for="kalter">Alter</label><input id="kalter" type="number" min="4" max="14" inputmode="numeric"></div></div>
+      <div><label for="ktag">Wunschtag</label><select id="ktag"><option>Montag 17:30 Uhr</option><option>Donnerstag 16:30 Uhr</option><option>Freitag 14:30 Uhr</option><option>egal</option></select></div>
+      <div><button class="btn" type="submit">Voranmeldung per WhatsApp senden</button></div>
+      <p class="hint" role="status"></p>
+    </form>
 </div></section>
 
 <div class="flow">
@@ -265,35 +284,35 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-betw
 
 <section id="anmelden" class="signup"><div class="wrap">
   <div>
-    <h2>Anmelden, absagen, verschenken</h2>
-    <p class="sub">Ein Formular für alles. Maximal 15 Teilnehmende pro Termin.</p>
+    <h2>Termin zusagen oder absagen</h2>
+    <p class="sub">Für Kurs, 10er-Karte oder Ersatzstunde. Maximal 15 Teilnehmende pro Termin.</p>
     <ol class="steps">
-      <li>Auswählen, worum es geht.</li>
-      <li>Kurz ausfüllen.</li>
+      <li>Zusage oder Absage wählen.</li>
+      <li>Termin auswählen und Namen eintragen.</li>
       <li>WhatsApp öffnet sich mit der fertigen Nachricht an mich. Dort nur noch absenden.</li>
     </ol>
+    <p class="paper"><strong>Neu im Kurs?</strong> Bitte bring das unterschriebene <a href="anmeldeformular/">Anmeldeformular mit den Teilnahmebedingungen</a> zum ersten Termin mit oder schick es mir vorher zu.</p>
   </div>
-  <form id="f" novalidate>
-    <div><label for="was">Worum geht es?</label>
-      <select id="was">
-        <option value="zusage">Termin zusagen</option>
-        <option value="absage">Termin absagen</option>
-        <option value="probe">Probestunde anfragen (15 €)</option>
-        <option value="kind">Kind für Kinderkurs voranmelden</option>
-        <option value="gutschein">Gutschein bestellen</option>
-      </select></div>
+  <form class="wa" id="f" data-kind="termin" novalidate>
+    <div class="row"><div><label for="aktion">Ich möchte</label><select id="aktion"><option value="Zusage">zusagen</option><option value="Absage">absagen</option></select></div>
+    <div><label for="art">Art der Teilnahme</label><select id="art"><option>Kurs</option><option>Einzelstunde (10er-Karte)</option><option>Ersatzstunde</option></select></div></div>
+    <div><label for="termin">Termin</label><select id="termin"></select></div>
     <div class="row"><div><label for="vn">Vorname</label><input id="vn" autocomplete="given-name"></div><div><label for="nn">Nachname</label><input id="nn" autocomplete="family-name"></div></div>
-    <div class="g" data-for="zusage absage"><label for="art">Art der Teilnahme</label>
-      <select id="art"><option>Kurs</option><option>Einzelstunde (10er-Karte)</option><option>Ersatzstunde</option></select></div>
-    <div class="g" data-for="zusage absage"><label for="termin">Termin</label><select id="termin"></select></div>
-    <div class="g" data-for="probe"><label for="wd">Wunschdatum</label><input id="wd" type="date"></div>
-    <div class="g row" data-for="kind"><div><label for="kkind">Name des Kindes</label><input id="kkind"></div><div><label for="kalter">Alter</label><input id="kalter" type="number" min="4" max="14" inputmode="numeric"></div></div>
-    <div class="g" data-for="kind"><label for="ktag">Wunschtag</label>
-      <select id="ktag"><option>Montag 17:30 Uhr</option><option>Donnerstag 16:30 Uhr</option><option>Freitag 14:30 Uhr</option><option>egal</option></select></div>
-    <div class="g row" data-for="gutschein"><div><label for="gart">Gutschein für</label><input id="gart" placeholder="z. B. Kurs oder 10er-Karte"></div><div><label for="gwert">Wunschwert in €</label><input id="gwert" type="number" min="1" inputmode="numeric"></div></div>
     <div><button class="btn" type="submit">Per WhatsApp senden</button></div>
-    <p id="hint" role="status"></p>
-    <p class="small">Gutscheine stelle ich gern individuell aus, zum Beispiel als Weihnachtsgeschenk.</p>
+    <p class="hint" role="status"></p>
+  </form>
+</div></section>
+
+<section id="probe" class="signup"><div class="wrap">
+  <div>
+    <h2>Probestunde</h2>
+    <p class="sub">Lerne meinen Unterricht ganz unverbindlich kennen. Eine Probestunde kostet 15 € Wohlfühlpauschale.</p>
+  </div>
+  <form class="wa" id="fp" data-kind="probe" novalidate>
+    <div class="row"><div><label for="pvn">Vorname</label><input id="pvn" autocomplete="given-name"></div><div><label for="pnn">Nachname</label><input id="pnn" autocomplete="family-name"></div></div>
+    <div><label for="wd">Wunschdatum</label><input id="wd" type="date"></div>
+    <div><button class="btn" type="submit">Probestunde per WhatsApp anfragen</button></div>
+    <p class="hint" role="status"></p>
   </form>
 </div></section>
 
@@ -320,9 +339,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-betw
   <h2>Gut zu wissen</h2>
   <div class="qa">
     <details open><summary>Für wen sind die Kurse geeignet?</summary><p>Mein Unterricht ist achtsam, herzlich und für jeden Körper geeignet.</p></details>
-    <details><summary>Kann ich erst einmal reinschnuppern?</summary><p>Ja. Eine Probestunde kostet 15 € Wohlfühlpauschale. <a href="#anmelden" data-pick="probe">Probestunde anfragen</a></p></details>
+    <details><summary>Kann ich erst einmal reinschnuppern?</summary><p>Ja. Eine Probestunde kostet 15 € Wohlfühlpauschale. <a href="#probe">Probestunde anfragen</a></p></details>
     <details><summary>Wie groß sind die Gruppen?</summary><p>Maximal 15 Teilnehmende pro Termin.</p></details>
-    <details><summary>Was, wenn ich einen Termin nicht schaffe?</summary><p>Sag bitte kurz über das Formular ab. Dort kannst du auch eine Ersatzstunde zusagen.</p></details>
+    <details><summary>Was, wenn ich einen Termin nicht schaffe?</summary><p>Sag bitte kurz über das Formular ab. Im Kurs Yoga Feeling gibt es aktuell zwei Ersatztermine zum Nachholen, die du dort ebenfalls zusagen kannst.</p></details>
     <details><summary>Wie funktioniert die 10er-Karte?</summary><p>Du kommst montags zum Hatha Yoga, wann es für dich passt. Die Karte kostet 180 € und gilt im ersten Halbjahr 2027.</p></details>
     <details><summary>Was bringe ich mit?</summary><p class="todo">Antwort ergänzt Nancy noch (Matte, Decke, Kleidung).</p></details>
     <details><summary>Wo kann ich parken?</summary><p class="todo">Antwort ergänzt Nancy noch, für beide Kursorte.</p></details>
@@ -359,36 +378,28 @@ function slots(){
   return '<option value="'+i+'">'+s.t+", "+s.o+extra+"</option>"}).join("");
  if(cur)$("termin").value=cur;
 }
-function show(){
- var w=$("was").value;
- document.querySelectorAll(".g").forEach(function(g){g.hidden=g.dataset.for.split(" ").indexOf(w)<0});
- $("hint").textContent="";
+function wa(t){window.open("https://wa.me/"+WA+"?text="+encodeURIComponent("Hallo Nancy,\n\n"+t+"\n\nViele Grüße"),"_blank","noopener")}
+function need(form,ids,msg){
+ for(var i=0;i<ids.length;i++){if(!$(ids[i]).value.trim()){form.querySelector(".hint").textContent=msg;$(ids[i]).focus();return false}}
+ form.querySelector(".hint").textContent="WhatsApp öffnet sich. Bitte sende die Nachricht dort ab.";return true;
 }
-function text(){
- var w=$("was").value,name=($("vn").value+" "+$("nn").value).trim(),s=SLOTS[+$("termin").value],t;
- if(w=="zusage"||w=="absage")t="ich möchte folgende "+(w=="zusage"?"Zusage":"Absage")+" vornehmen:\n\nArt: "+$("art").value+"\nTermin: "+s.t+" ("+s.o+")\nName: "+name;
- else if(w=="probe")t="ich möchte mich gern für eine Probestunde (15 € Wohlfühlpauschale) anmelden.\n\nName: "+name+"\nWunschdatum: "+$("wd").value;
- else if(w=="kind")t="ich möchte mein Kind gern für einen Kinderkurs voranmelden.\n\nElternteil: "+name+"\nKind: "+$("kkind").value+" ("+$("kalter").value+" Jahre)\nWunschtag: "+$("ktag").value;
- else t="ich möchte gern einen Gutschein bestellen.\n\nName: "+name+"\nGutschein für: "+$("gart").value+"\nWunschwert: "+$("gwert").value+" €";
- return "Hallo Nancy,\n\n"+t+"\n\nViele Grüße";
-}
-$("was").addEventListener("change",show);
-$("f").addEventListener("submit",function(e){
- e.preventDefault();
- var w=$("was").value,s=SLOTS[+$("termin").value];
- if(!$("vn").value.trim()||!$("nn").value.trim()){$("hint").textContent="Bitte gib Vor- und Nachnamen ein.";$("vn").focus();return}
- if(w=="kind"&&!$("kkind").value.trim()){$("hint").textContent="Bitte gib den Namen des Kindes ein.";$("kkind").focus();return}
- if(w=="zusage"&&s.n!==null&&s.n>=MAX){$("hint").textContent="Dieser Termin ist ausgebucht. Bitte wähle einen anderen Termin.";return}
- $("hint").textContent="WhatsApp öffnet sich. Bitte sende die Nachricht dort ab.";
- window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(text()),"_blank","noopener");
-});
-document.querySelectorAll("[data-pick]").forEach(function(a){a.addEventListener("click",function(){$("was").value=a.dataset.pick;show()})});
-slots();show();
+var SEND={
+ termin:function(f){
+  var s=SLOTS[+$("termin").value],ak=$("aktion").value;
+  if(ak=="Zusage"&&s.n!==null&&s.n>=MAX){f.querySelector(".hint").textContent="Dieser Termin ist ausgebucht. Bitte wähle einen anderen Termin.";return}
+  if(need(f,["vn","nn"],"Bitte gib Vor- und Nachnamen ein."))wa("ich möchte folgende "+ak+" vornehmen:\n\nArt: "+$("art").value+"\nTermin: "+s.t+" ("+s.o+")\nName: "+$("vn").value+" "+$("nn").value);
+ },
+ probe:function(f){if(need(f,["pvn","pnn"],"Bitte gib Vor- und Nachnamen ein."))wa("ich möchte mich gern für eine Probestunde (15 € Wohlfühlpauschale) anmelden.\n\nName: "+$("pvn").value+" "+$("pnn").value+"\nWunschdatum: "+$("wd").value)},
+ kind:function(f){if(need(f,["kvn","knn","kkind"],"Bitte gib deinen Namen und den Namen des Kindes ein."))wa("ich möchte mein Kind gern für einen Kinderkurs voranmelden.\n\nElternteil: "+$("kvn").value+" "+$("knn").value+"\nKind: "+$("kkind").value+" ("+$("kalter").value+" Jahre)\nWunschtag: "+$("ktag").value)},
+ gutschein:function(f){if(need(f,["gvn","gnn"],"Bitte gib Vor- und Nachnamen ein."))wa("ich möchte gern einen Gutschein bestellen.\n\nName: "+$("gvn").value+" "+$("gnn").value+"\nGutschein für: "+$("gart").value+"\nWunschwert: "+$("gwert").value+" €")}
+};
+document.querySelectorAll("form.wa").forEach(function(f){f.addEventListener("submit",function(e){e.preventDefault();SEND[f.dataset.kind](f)})});
+slots();
 /* Sanftes Einblenden beim Scrollen */
 if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
  document.documentElement.classList.add("js");
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}})},{threshold:.12,rootMargin:"0px 0px -6% 0px"});
- document.querySelectorAll("section h2, section .sub, .course, .kids dl, .steps, #f, .ph, .voucher, .gift .lead, .gift ul, .qa details, .voices blockquote, .places > div, .about .text, .contact .tel, .note").forEach(function(el,i){
+ document.querySelectorAll("section h2, section .sub, .course, .kids dl, .steps, #f, #fp, #fk, #fg, .ph, .voucher, .gift .lead, .gift ul, .qa details, .voices blockquote, .places > div, .about .text, .contact .tel, .note").forEach(function(el,i){
   el.classList.add("rv");
   if(el.classList.contains("course"))el.style.transitionDelay=(el.previousElementSibling?".18s":"0s");
   io.observe(el);
