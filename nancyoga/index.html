@@ -45,6 +45,26 @@ section+section{border-top:1px solid var(--line)}
 @keyframes drift2{to{transform:translateX(-640px)}}
 @keyframes drift3{to{transform:translateX(-800px)}}
 @media (prefers-reduced-motion:reduce){.flow path{animation:none}}
+nav .wide{display:none}
+@media (min-width:720px){nav .wide{display:inline}}
+#gutschein{background:#fbf0cf;border-top:0}
+#gutschein+section{border-top:0}
+.gift{display:grid;gap:40px;align-items:center}
+.gift .lead{font-size:1.2rem;margin-top:14px;max-width:26em}
+.gift .sub{color:var(--ink)}
+.gift ul{margin:18px 0 26px;padding-left:1.2em}
+.gift li{margin-bottom:6px}
+.voucher{justify-self:center;width:min(340px,100%);background:var(--white);border-radius:12px;padding:30px 28px 26px;text-align:center;transform:rotate(-3deg);box-shadow:0 18px 40px rgba(90,70,10,.16);border:1px solid #ead9a4;position:relative}
+.voucher::before{content:"";position:absolute;inset:9px;border:1.5px dashed var(--sun);border-radius:7px;pointer-events:none}
+.voucher svg{width:74px;height:auto;margin:0 auto 6px;display:block;overflow:visible}
+.voucher svg ellipse{fill:none;stroke:var(--green);stroke-width:2.4;transform-box:view-box;transform-origin:100px 118px}
+.voucher svg .m{stroke:var(--sun)}
+.voucher b{display:block;font-size:1.9rem;font-weight:800;letter-spacing:.02em;color:var(--deep)}
+.voucher span{display:block;color:var(--soft);margin-top:4px}
+.voucher i{display:block;font-style:normal;margin-top:18px;padding-top:14px;border-top:1px solid var(--line);letter-spacing:.2em;font-weight:800;font-size:.85rem;color:var(--deep)}
+.js .voucher.rv{transform:translateY(26px) rotate(4deg)}
+.js .voucher.rv.on{transform:rotate(-3deg)}
+@media (min-width:820px){.gift{grid-template-columns:1.2fr .8fr;gap:60px}}
 .center{text-align:center}.center .sub{margin-left:auto;margin-right:auto}
 .preview{background:var(--sun);color:#2a2105;font-size:.9rem;padding:8px 22px;text-align:center}
 header .wrap{display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:18px;padding-bottom:14px}
@@ -130,14 +150,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-betw
 <div class="preview">Vorschau von Snackable Ads für NANCYOGA. Diese Seite ist noch nicht online.</div>
 <header><div class="wrap">
   <a class="mark" href="#top">NANCYOGA</a>
-  <nav aria-label="Seitenbereiche"><a href="#kurse">Kurse</a><a href="#kinder">Kinder</a><a href="#anmelden">Anmelden</a><a href="#ueber">Über mich</a><a href="#kontakt">Kontakt</a></nav>
+  <nav aria-label="Seitenbereiche"><a href="#kurse">Kurse</a><a href="#kinder">Kinder</a><a class="wide" href="#gutschein">Gutscheine</a><a href="#anmelden">Anmelden</a><a href="#ueber">Über mich</a><a href="#kontakt">Kontakt</a></nav>
 </div></header>
 
 <main id="top">
 <div class="hero"><div class="wrap">
     <h1>Yoga in Taucha</h1>
     <p class="intro">Ankommen, atmen, auftanken. Yoga mit Niranjana Nancy Hayner: achtsam, herzlich und für jeden Körper geeignet.</p>
-    <div class="go"><a class="btn" href="#anmelden">Platz zusagen oder absagen</a><a class="more" href="#kurse">Kurse und Preise ansehen</a></div>
+    <div class="go"><a class="btn" href="#anmelden">Platz zusagen oder absagen</a><a class="more" href="#kurse">Kurse und Preise ansehen</a><a class="more" href="#gutschein">Gutschein verschenken</a></div>
     <div class="breath" aria-label="Kleine Atempause: Die Lotusblüte öffnet sich beim Einatmen und schließt sich beim Ausatmen.">
       <svg viewBox="20 20 160 110" aria-hidden="true">
         <ellipse class="petal" style="--a:-64deg" cx="100" cy="78" rx="13" ry="40"/>
@@ -177,6 +197,22 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-betw
   </div>
   <div class="dots" aria-hidden="true"><i class="on"></i><i></i></div>
   <p class="note" style="text-align:center">Neu dabei? Eine Probestunde kostet 15 € Wohlfühlpauschale. <a href="#anmelden" data-pick="probe">Probestunde anfragen</a></p>
+</div></section>
+
+<section id="gutschein"><div class="wrap gift">
+  <div>
+    <h2>Yoga verschenken</h2>
+    <p class="lead">Verschenke eine Auszeit voller Entspannung und Wohlbefinden.</p>
+    <p class="sub">Das ideale Weihnachtsgeschenk für einen besonderen Menschen. Gutscheine stelle ich gern individuell auf Wunsch und Anfrage aus:</p>
+    <ul><li>für einen Kurs</li><li>für eine 10er-Karte</li><li>oder über deinen Wunschbetrag</li></ul>
+    <a class="btn" href="#anmelden" data-pick="gutschein">Gutschein bestellen</a>
+  </div>
+  <div class="voucher" aria-hidden="true">
+    <svg viewBox="20 20 160 110"><ellipse style="transform:rotate(-64deg)" cx="100" cy="78" rx="13" ry="40"/><ellipse style="transform:rotate(64deg)" cx="100" cy="78" rx="13" ry="40"/><ellipse style="transform:rotate(-33deg)" cx="100" cy="74" rx="14" ry="44"/><ellipse style="transform:rotate(33deg)" cx="100" cy="74" rx="14" ry="44"/><ellipse class="m" cx="100" cy="70" rx="15" ry="48"/></svg>
+    <b>Gutschein</b>
+    <span>für eine Auszeit auf der Matte</span>
+    <i>NANCYOGA</i>
+  </div>
 </div></section>
 
 <section id="kinder"><div class="wrap kids center">
@@ -299,7 +335,7 @@ slots();show();
 if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
  document.documentElement.classList.add("js");
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}})},{threshold:.12,rootMargin:"0px 0px -6% 0px"});
- document.querySelectorAll("section h2, section .sub, .course, .kids dl, .steps, #f, .ph, .about .text, .contact .tel, .note").forEach(function(el,i){
+ document.querySelectorAll("section h2, section .sub, .course, .kids dl, .steps, #f, .ph, .voucher, .gift .lead, .gift ul, .about .text, .contact .tel, .note").forEach(function(el,i){
   el.classList.add("rv");
   if(el.classList.contains("course"))el.style.transitionDelay=(el.previousElementSibling?".18s":"0s");
   io.observe(el);
