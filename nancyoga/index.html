@@ -33,13 +33,18 @@ section+section{border-top:1px solid var(--line)}
 .ph img{filter:saturate(.8) contrast(.94) brightness(1.04) sepia(.1)}
 .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(245,247,242,.30),rgba(46,90,68,.16));mix-blend-mode:soft-light;pointer-events:none}
 .ph::before{content:"";position:absolute;inset:0;background:#dfe9dc;mix-blend-mode:multiply;opacity:.28;z-index:1;pointer-events:none}
-.sunpath{max-width:760px;margin:0 auto;padding:0 22px}
-.sunpath svg{display:block;width:100%;height:auto;overflow:visible}
-.sunpath path{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:2 7;stroke-linecap:round}
-.sunpath .halo{fill:var(--sun);opacity:.22}
-.sunpath .sun{fill:var(--sun)}
-.sunpath line{stroke:var(--line);stroke-width:1.5}
-#kurse{padding-top:44px}
+.flow{position:relative;overflow:hidden;padding:54px 0 0;text-align:center;border-top:1px solid var(--line)}
+.flow p{font-size:clamp(1.5rem,5vw,2.2rem);font-weight:800;color:var(--deep);letter-spacing:-.01em;margin:0 22px}
+.flow p span{color:var(--soft);font-weight:400;display:block;font-size:1rem;margin-top:8px;letter-spacing:0}
+.flow svg{display:block;width:3200px;height:150px;margin-top:10px}
+.flow path{fill:none;stroke-linecap:round;will-change:transform}
+.flow .w1{stroke:var(--green);stroke-width:2;animation:drift1 22s linear infinite}
+.flow .w2{stroke:var(--sun);stroke-width:2.5;animation:drift2 31s linear infinite}
+.flow .w3{stroke:#b7c7b6;stroke-width:1.5;animation:drift3 44s linear infinite}
+@keyframes drift1{to{transform:translateX(-480px)}}
+@keyframes drift2{to{transform:translateX(-640px)}}
+@keyframes drift3{to{transform:translateX(-800px)}}
+@media (prefers-reduced-motion:reduce){.flow path{animation:none}}
 .center{text-align:center}.center .sub{margin-left:auto;margin-right:auto}
 .preview{background:var(--sun);color:#2a2105;font-size:.9rem;padding:8px 22px;text-align:center}
 header .wrap{display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:18px;padding-bottom:14px}
@@ -51,13 +56,9 @@ nav{display:flex;gap:12px;flex-wrap:nowrap;white-space:nowrap;font-size:.86rem}
 nav a{color:var(--ink);text-decoration:none}
 nav a:hover{text-decoration:underline;text-underline-offset:5px}
 
-.hero{padding:34px 0 30px;text-align:center}
+.hero{padding:40px 0 70px;text-align:center}
 .hero p.intro{font-size:1.15rem;margin:18px auto 0;max-width:30em}
 .hero .go{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:center;margin-top:28px}
-.hero .wrap{position:relative}
-.hero figure{margin:34px auto 0;width:112px;border-radius:50%;box-shadow:0 0 0 5px var(--paper),0 0 0 6px var(--line)}
-.hero figure img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 88%}
-@media (min-width:900px){.hero figure{position:absolute;right:30px;top:4px;margin:0;width:148px}}
 .breath{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:34px;text-align:left}
 .breath svg{width:116px;height:auto;flex:none;overflow:visible}
 .petal{fill:none;stroke:var(--green);stroke-width:2.2;transform-box:view-box;transform-origin:100px 118px;animation:open 10s ease-in-out infinite}
@@ -147,17 +148,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-betw
       </svg>
       <div><div class="words"><span>Einatmen</span><span>Ausatmen</span></div><small>Eine kleine Atempause, bevor du weiterliest.</small></div>
     </div>
-  <figure class="ph"><img src="img/pose.jpg" alt="Nancy in einer Vorbeuge mit gegrätschten Beinen auf der Yogamatte, darüber die Sonne" width="1000" height="1160"></figure>
 </div></div>
-
-<div class="sunpath" aria-hidden="true">
-  <svg viewBox="0 0 600 120">
-    <path id="arc" d="M24 108 Q300 -70 576 108"/>
-    <line x1="0" y1="108" x2="600" y2="108"/>
-    <circle class="halo" id="halo" cx="300" cy="19" r="22"/>
-    <circle class="sun" id="sun" cx="300" cy="19" r="11"/>
-  </svg>
-</div>
 
 <section id="kurse"><div class="wrap center">
   <h2>Kurse für Erwachsene</h2>
@@ -198,6 +189,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-betw
     </dl>
     <p class="note" style="text-align:center"><a class="more" href="#anmelden" data-pick="kind">Kind unverbindlich voranmelden</a></p>
 </div></section>
+
+<div class="flow">
+  <p>Ankommen. Atmen. Auftanken.<span>Im eigenen Tempo, Atemzug für Atemzug.</span></p>
+  <svg viewBox="0 0 3200 150" aria-hidden="true">
+    <path class="w3" d="M0 70 Q200 36 400 70 T800 70 T1200 70 T1600 70 T2000 70 T2400 70 T2800 70 T3200 70"/>
+    <path class="w1" d="M0 78 Q120 52 240 78 T480 78 T720 78 T960 78 T1200 78 T1440 78 T1680 78 T1920 78 T2160 78 T2400 78 T2640 78 T2880 78 T3120 78 T3360 78"/>
+    <path class="w2" d="M0 84 Q160 66 320 84 T640 84 T960 84 T1280 84 T1600 84 T1920 84 T2240 84 T2560 84 T2880 84 T3200 84"/>
+  </svg>
+</div>
 
 <section id="anmelden" class="signup"><div class="wrap">
   <div>
@@ -304,22 +304,6 @@ if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion:reduce
   if(el.classList.contains("course"))el.style.transitionDelay=(el.previousElementSibling?".18s":"0s");
   io.observe(el);
  });
-}
-/* Sonnenbogen: die Sonne wandert beim Scrollen von links nach rechts über den Bogen */
-var arc=$("arc"),sun=$("sun"),halo=$("halo"),box=document.querySelector(".sunpath");
-if(arc.getTotalLength&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
- var len=arc.getTotalLength(),tick=false;
- var place=function(){
-  tick=false;
-  var r=box.getBoundingClientRect(),h=window.innerHeight;
-  var p=1-(r.top+r.height*.2)/(h*.92);
-  p=Math.max(0,Math.min(1,p));
-  var pt=arc.getPointAtLength(len*p);
-  sun.setAttribute("cx",pt.x);sun.setAttribute("cy",pt.y);halo.setAttribute("cx",pt.x);halo.setAttribute("cy",pt.y);
-  halo.setAttribute("r",14+12*Math.sin(Math.PI*p));
- };
- window.addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(place)}},{passive:true});
- window.addEventListener("resize",place);place();
 }
 /* Punkte unter dem Kurs-Slider */
 var cs=$("courses"),dots=document.querySelectorAll(".dots i");
