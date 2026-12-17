@@ -32,12 +32,29 @@ FARBE = "#15402f"
 STAND = "Dezember 2026"
 # Echte Google-Bewertung von Adams Betrieb (gleiches Profil wie auf auto-schrottplatz.de). Freigabe Sarah 14.12.2026.
 # Werte bei jeder Monatsübersicht mit dem Profil abgleichen, nie schätzen.
+STIMMEN = ('''<section class="teil" id="stimmen" style="padding-top:0">
+  <div class="rand">
+    <h2>Das sagen Kunden bei Google</h2>
+    <div class="stimmen">
+      <blockquote class="stimme"><p>„… Mein Auto hatte einen Motorschaden und ich bin liegengeblieben. Die Jungs haben sofort einen Transport organisiert und mein Auto abgeholt und mir einen mehr als fairen Ankaufspreis gemacht und noch obendrauf die Abmeldung übernommen …“</p><footer><span class="s" aria-label="5 von 5 Sternen">★★★★★</span> maikglm, Google-Rezension 2026</footer></blockquote>
+      <blockquote class="stimme"><p>„… Viele tolle Teile für mein Auto bekommen und die Preise waren absolut super und fair. Sehr nettes Team und da kommt man gerne wieder.“</p><footer><span class="s" aria-label="5 von 5 Sternen">★★★★★</span> Markus W., Google-Rezension 2026</footer></blockquote>
+    </div>
+    <p class="stimmen-link"><a href="https://www.google.com/maps/place/?q=place_id:ChIJBVyOATIfuUcR5EKjoBRwzWU" target="_blank" rel="noopener">Alle 220 Rezensionen bei Google ansehen</a></p>
+  </div>
+</section>''')
 STERNE = ('<p class="sterne"><span aria-hidden="true">★</span> 4,6 von 5 Sternen bei '
           '<a href="https://www.google.com/maps/place/?q=place_id:ChIJBVyOATIfuUcR5EKjoBRwzWU" target="_blank" '
-          'rel="noopener">213 Google-Bewertungen</a> <small>Stand: Dezember 2026</small></p>')
+          'rel="noopener">220 Google-Bewertungen</a> <small>Stand: Dezember 2026</small></p>')
 WA_LINK = f"https://wa.me/{b.WA_NR}?text=Hallo%2C%20ich%20m%C3%B6chte%20ein%20Fahrzeug%20verkaufen."
 
 CSS_ZUSATZ = '''
+.stimmen{display:grid;grid-template-columns:1fr 1fr;gap:18px clamp(20px,3vw,40px);margin-top:18px}
+.stimme{margin:0;background:var(--weiss);border:1.5px solid var(--linie);border-radius:18px;padding:clamp(18px,2.4vw,26px)}
+.stimme p{margin:0 0 12px;color:var(--tinte);font-size:17px;line-height:1.55}
+.stimme footer{font-size:14.5px;color:var(--text)}
+.stimme .s{color:#b07d00;letter-spacing:1px;margin-right:6px}
+.stimmen-link{margin-top:16px;font-weight:600}
+@media (max-width:700px){.stimmen{grid-template-columns:1fr}}
 .nur-vorleser{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .sterne{margin-top:16px;font-weight:600;color:var(--tinte)}
 .sterne span{color:#b07d00;margin-right:3px}
@@ -221,6 +238,8 @@ def startseite():
     </div>''', 1)
     # Website-Check 14.12.2026: Titel war 88 Zeichen lang, der Markenzusatz fällt auf der Startseite weg
     titel = re.search(r"<title>(.*?)</title>", roh, re.S).group(1).replace(" | Autoverwertung.de.com", "")
+    # Echte Google-Rezensionen vor den Fragen (Freigabe Sarah 17.12.2026). Nur auf der Startseite, Text wörtlich aus Google Maps
+    haupt = haupt.replace('<section class="teil weiss" id="fragen">', STIMMEN + '\n\n<section class="teil weiss" id="fragen">', 1)
     fragen = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": f, "acceptedAnswer": {"@type": "Answer", "text": a}} for f, a in b.FRAGEN]}
     firma = {"@context": "https://schema.org", "@type": "AutomotiveBusiness", "name": "Autoverwertung.de.com",

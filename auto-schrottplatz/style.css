@@ -268,3 +268,14 @@ td:first-child{font-weight:800;color:var(--ink);white-space:nowrap}
 .hof-fotos{display:grid;grid-template-columns:1.8fr 1fr;gap:clamp(16px,2.4vw,28px);align-items:start;margin-top:clamp(30px,4.5vw,52px)}
 aside .foto{margin-bottom:16px}
 @media (max-width:700px){.hof-fotos{grid-template-columns:1fr}.hof-fotos .foto:last-child img{aspect-ratio:4/3;object-fit:cover;object-position:50% 62%}}
+
+/* Echte Google-Rezensionen auf der Startseite (17.12.2026) */
+.stimmen{display:grid;grid-template-columns:1fr 1fr;gap:18px clamp(20px,3vw,40px);margin-top:clamp(34px,5vw,56px)}
+.stimmen h3{grid-column:1/-1;font-size:22px}
+.stimme{margin:0;border-left:4px solid var(--teal);padding:2px 0 2px 18px}
+.stimme p{margin:0 0 10px;font-size:17px;line-height:1.55;color:var(--ink)}
+.stimme p.wer{margin:0}
+.stimme .wer{margin:0;font-size:14.5px;color:var(--dim)}
+.stimme .s{color:#b07d00;letter-spacing:1px;margin-right:6px}
+.stimmen-link{grid-column:1/-1;margin:0;font-weight:600}
+@media (max-width:700px){.stimmen{grid-template-columns:1fr}}

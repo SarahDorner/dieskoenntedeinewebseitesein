@@ -1736,7 +1736,7 @@ def seite(s):
         <li>{v['fakt3']}</li>
       </ul>
       <p class="anruf"><span class="knoepfe"><a class="btn" href="{TEL_LINK}">Jetzt anrufen: {TEL}</a><a class="btn line" href="{WA}">WhatsApp schreiben</a></span><small>Am schnellsten geht es per Anruf oder WhatsApp. Wir sind jeden Tag erreichbar, auch am Wochenende.</small></p>
-      <p class="sterne"><span aria-hidden="true">★</span> 4,6 von 5 Sternen bei <a href="https://www.google.com/maps/place/?q=place_id:ChIJBVyOATIfuUcR5EKjoBRwzWU" target="_blank" rel="noopener">213 Google-Bewertungen</a> <small>Stand: Dezember 2026</small></p>
+      <p class="sterne"><span aria-hidden="true">★</span> 4,6 von 5 Sternen bei <a href="https://www.google.com/maps/place/?q=place_id:ChIJBVyOATIfuUcR5EKjoBRwzWU" target="_blank" rel="noopener">220 Google-Bewertungen</a> <small>Stand: Dezember 2026</small></p>
     </div>
 
     <form class="card" id="anfrage" name="anfrage" method="POST" action="danke/" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="website" autocomplete="on">
