@@ -204,9 +204,20 @@ html[data-farbe] .flow .w3{stroke:var(--field)}
 html[data-farbe] .ph{background:var(--band)}
 html[data-farbe] .ph::before{background:var(--band)}
 html[data-farbe] .ph::after{background:linear-gradient(180deg,rgba(255,255,255,.28),var(--ring))}
-html[data-farbe="lagune"]{--paper:#f1f9f8;--ink:#1b2e31;--soft:#4f6568;--green:#1d8a8c;--deep:#0e5e63;--sun:#f0a27a;--line:#cde3e1;--band:#dcf0ee;--gift:#fde8db;--giftline:#f2c6ab;--field:#a9c9c7;--ring:rgba(29,138,140,.20);--shadow:rgba(120,70,40,.14)}
-html[data-farbe="morgen"]{--paper:#f8f6fb;--ink:#272838;--soft:#5f6077;--green:#3f9a92;--deep:#2a6c67;--sun:#c39fd4;--line:#dfdcea;--band:#e1f2ee;--gift:#f1e7f6;--giftline:#d9c2e3;--field:#bdbdd0;--ring:rgba(63,154,146,.20);--shadow:rgba(90,60,110,.14)}
-html[data-farbe="sand"]{--paper:#fbf7f1;--ink:#2b2925;--soft:#69645b;--green:#259599;--deep:#17696e;--sun:#e7b49a;--line:#e7ddd0;--band:#e0f0ef;--gift:#f8e7da;--giftline:#eccbb5;--field:#cdbfae;--ring:rgba(37,149,153,.20);--shadow:rgba(110,80,50,.14)}
+@font-face{font-family:"Josefin Sans";src:url(fonts/josefin-sans-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url(fonts/cormorant-garamond-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Marcellus";src:url(fonts/marcellus-400.woff2) format("woff2");font-weight:400;font-display:swap}
+/* Jede Variante mit eigener Überschriften-Schrift und eigenen Schriftfarben */
+html[data-farbe] h1,html[data-farbe] h2,html[data-farbe] h3,html[data-farbe] .mark,html[data-farbe] .voucher b,html[data-farbe] .flow p,html[data-farbe] .contact .tel,html[data-farbe] .words{font-family:var(--hf);font-weight:var(--hw);color:var(--head);letter-spacing:var(--hl)}
+html[data-farbe] .flow p span{font-family:"Nunito Sans",system-ui,sans-serif;letter-spacing:0}
+html[data-farbe] .mark{letter-spacing:.2em}
+html[data-farbe] h1{font-size:calc(clamp(2.3rem,7vw,3.6rem)*var(--hs))}
+html[data-farbe] h2{font-size:calc(clamp(1.7rem,4.6vw,2.3rem)*var(--hs))}
+html[data-farbe] h3,html[data-farbe] .course h3{font-size:calc(1.3rem*var(--hs))}
+html[data-farbe] .qa summary,html[data-farbe] .course .price,html[data-farbe] .kids dt,html[data-farbe] .about .name{color:var(--head)}
+html[data-farbe="lagune"]{--hf:"Josefin Sans","Nunito Sans",sans-serif;--hw:600;--hl:0;--hs:1.04;--head:#0d4f55;--paper:#f1f9f8;--ink:#17383c;--soft:#4c6a6d;--green:#1d8a8c;--deep:#0e5e63;--sun:#f0a27a;--line:#cde3e1;--band:#dcf0ee;--gift:#fde8db;--giftline:#f2c6ab;--field:#a9c9c7;--ring:rgba(29,138,140,.20);--shadow:rgba(120,70,40,.14)}
+html[data-farbe="morgen"]{--hf:"Cormorant Garamond",Georgia,serif;--hw:600;--hl:0;--hs:1.24;--head:#4b3a66;--paper:#f8f6fb;--ink:#37324a;--soft:#6a6582;--green:#3f9a92;--deep:#2a6c67;--sun:#c39fd4;--line:#dfdcea;--band:#e1f2ee;--gift:#f1e7f6;--giftline:#d9c2e3;--field:#bdbdd0;--ring:rgba(63,154,146,.20);--shadow:rgba(90,60,110,.14)}
+html[data-farbe="sand"]{--hf:"Marcellus",Georgia,serif;--hw:400;--hl:0;--hs:1.06;--head:#4a382b;--paper:#fbf7f1;--ink:#3a332c;--soft:#756a5e;--green:#259599;--deep:#17696e;--sun:#e7b49a;--line:#e7ddd0;--band:#e0f0ef;--gift:#f8e7da;--giftline:#eccbb5;--field:#cdbfae;--ring:rgba(37,149,153,.20);--shadow:rgba(110,80,50,.14)}
 </style>
 <script>(function(){var m=/[?&]farbe=(lagune|morgen|sand)/.exec(location.search);if(m)document.documentElement.setAttribute("data-farbe",m[1])})()</script>
 </head>
