@@ -2,6 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Yoga in Taucha: Kurse, Kinderyoga und Gutscheine | NANCYOGA</title>
@@ -177,14 +178,45 @@ form.card h3{font-size:1.25rem}
 @media (prefers-reduced-motion:reduce){.js .rv,.js .ph.rv img{opacity:1;transform:none;transition:none}}
 footer{border-top:1px solid var(--line);padding:26px 0;color:var(--soft);font-size:.92rem}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between}
+
+/* Farbvarianten zum Vergleichen (17.12.2026, Nancys Wunsch: Türkis und Pastell, frisch, nach Auszeit). Auswahl über die Vorschau-Leiste oder ?farbe=lagune|morgen|sand */
+:root{color-scheme:only light}
+.preview{background:#e9b63b}
+.preview .pick{display:flex;flex-wrap:wrap;gap:6px 8px;justify-content:center;margin-top:6px}
+.preview button{font:inherit;font-size:.85rem;font-weight:700;border:1.5px solid #2a2105;background:transparent;color:#2a2105;border-radius:99px;padding:3px 12px;cursor:pointer}
+.preview button[aria-pressed="true"]{background:#2a2105;color:#fff}
+.news{display:block;background:var(--deep);color:#fff;text-align:center;text-decoration:none;font-weight:700;font-size:.95rem;padding:10px 22px}
+.news span{font-weight:400;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+html[data-farbe]{--white:#fff}
+html[data-farbe] a{color:var(--deep)}
+html[data-farbe] .btn,html[data-farbe] .news{color:#fff}
+html[data-farbe] nav a{color:var(--ink)}
+html[data-farbe] #kinder{background:var(--band)}
+html[data-farbe] #gutschein{background:var(--gift)}
+html[data-farbe] .voucher{border-color:var(--giftline);box-shadow:0 18px 40px var(--shadow)}
+html[data-farbe] .gift input{border-color:var(--giftline)}
+html[data-farbe] .paper{background:var(--gift)}
+html[data-farbe] input,html[data-farbe] select{border-color:var(--field)}
+html[data-farbe] input:focus,html[data-farbe] select:focus{box-shadow:0 0 0 3px var(--ring)}
+html[data-farbe] .qa summary:hover{background:var(--paper)}
+html[data-farbe] .voices blockquote{border-color:var(--field)}
+html[data-farbe] .flow .w3{stroke:var(--field)}
+html[data-farbe] .ph{background:var(--band)}
+html[data-farbe] .ph::before{background:var(--band)}
+html[data-farbe] .ph::after{background:linear-gradient(180deg,rgba(255,255,255,.28),var(--ring))}
+html[data-farbe="lagune"]{--paper:#f1f9f8;--ink:#1b2e31;--soft:#4f6568;--green:#1d8a8c;--deep:#0e5e63;--sun:#f0a27a;--line:#cde3e1;--band:#dcf0ee;--gift:#fde8db;--giftline:#f2c6ab;--field:#a9c9c7;--ring:rgba(29,138,140,.20);--shadow:rgba(120,70,40,.14)}
+html[data-farbe="morgen"]{--paper:#f8f6fb;--ink:#272838;--soft:#5f6077;--green:#3f9a92;--deep:#2a6c67;--sun:#c39fd4;--line:#dfdcea;--band:#e1f2ee;--gift:#f1e7f6;--giftline:#d9c2e3;--field:#bdbdd0;--ring:rgba(63,154,146,.20);--shadow:rgba(90,60,110,.14)}
+html[data-farbe="sand"]{--paper:#fbf7f1;--ink:#2b2925;--soft:#69645b;--green:#259599;--deep:#17696e;--sun:#e7b49a;--line:#e7ddd0;--band:#e0f0ef;--gift:#f8e7da;--giftline:#eccbb5;--field:#cdbfae;--ring:rgba(37,149,153,.20);--shadow:rgba(110,80,50,.14)}
 </style>
+<script>(function(){var m=/[?&]farbe=(lagune|morgen|sand)/.exec(location.search);if(m)document.documentElement.setAttribute("data-farbe",m[1])})()</script>
 </head>
 <body>
-<div class="preview">Vorschau von Snackable Ads für NANCYOGA. Diese Seite ist noch nicht online.</div>
+<div class="preview">Vorschau von Snackable Ads für NANCYOGA. Diese Seite ist noch nicht online.<div class="pick" role="group" aria-label="Farbvariante wählen"><button type="button" data-f="">Bisher</button><button type="button" data-f="lagune">Lagune</button><button type="button" data-f="morgen">Morgenhimmel</button><button type="button" data-f="sand">Sand und Türkis</button></div></div>
 <header><div class="wrap">
   <a class="mark" href="#top">NANCYOGA</a>
   <nav aria-label="Seitenbereiche"><a href="#kurse">Kurse</a><a href="#kinder">Kinder</a><a class="wide" href="#gutschein">Gutscheine</a><a href="#anmelden">Anmelden</a><a href="#ueber">Über mich</a><a href="#kontakt">Kontakt</a></nav>
 </div></header>
+<a class="news" href="#kinder">Neu ab Januar 2027: Kinderyoga in Taucha. <span>Jetzt voranmelden</span></a>
 
 <main id="top">
 <div class="hero"><div class="wrap">
@@ -414,5 +446,6 @@ fetch("zaehler.php",{cache:"no-store"}).then(function(r){return r.ok?r.json():nu
 }).catch(function(){});
 })();
 </script>
+<script>(function(){var h=document.documentElement,b=document.querySelectorAll(".preview button");function set(f,push){if(f)h.setAttribute("data-farbe",f);else h.removeAttribute("data-farbe");b.forEach(function(x){x.setAttribute("aria-pressed",String(x.getAttribute("data-f")===(f||"")))});if(push&&history.replaceState){history.replaceState(null,"",location.pathname+(f?"?farbe="+f:"")+location.hash)}}b.forEach(function(x){x.addEventListener("click",function(){set(x.getAttribute("data-f"),true)})});set(h.getAttribute("data-farbe")||"",false)})()</script>
 </body>
 </html>
