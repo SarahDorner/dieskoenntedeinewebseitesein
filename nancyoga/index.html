@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-farbe="sand">
 <head>
 <meta charset="utf-8">
 <meta name="color-scheme" content="only light">
@@ -179,7 +179,7 @@ form.card h3{font-size:1.25rem}
 footer{border-top:1px solid var(--line);padding:26px 0;color:var(--soft);font-size:.92rem}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between}
 
-/* Farbvarianten zum Vergleichen (17.12.2026, Nancys Wunsch: Türkis und Pastell, frisch, nach Auszeit). Auswahl über die Vorschau-Leiste oder ?farbe=lagune|morgen|sand */
+/* Nancy hat am 17.12.2026 die Variante "Sand und Türkis" gewählt (fest über data-farbe="sand" am html-Element). Die Regeln für lagune und morgen bleiben vorerst stehen, falls sie noch einmal vergleichen möchte. */
 :root{color-scheme:only light}
 .preview{background:#e9b63b}
 .preview .pick{display:flex;flex-wrap:wrap;gap:6px 8px;justify-content:center;margin-top:6px}
@@ -255,10 +255,9 @@ html[data-farbe="lagune"]{--hf:"Josefin Sans","Nunito Sans",sans-serif;--hw:600;
 html[data-farbe="morgen"]{--hf:"Cormorant Garamond",Georgia,serif;--hw:600;--hl:0;--hs:1.24;--head:#4b3a66;--paper:#f8f6fb;--ink:#37324a;--soft:#6a6582;--green:#7a5fa8;--deep:#4b3a66;--sun:#e79ab8;--line:#dfdcea;--band:#fbe3ec;--gift:#e6d8f3;--giftline:#d9c2e3;--field:#bdbdd0;--ring:rgba(63,154,146,.20);--shadow:rgba(90,60,110,.14)}
 html[data-farbe="sand"]{--hf:"Marcellus",Georgia,serif;--hw:400;--hl:0;--hs:1.06;--head:#4a382b;--paper:#fbf7f1;--ink:#3a332c;--soft:#756a5e;--green:#259599;--deep:#17696e;--sun:#b4552f;--line:#e7ddd0;--band:#cfe9e7;--gift:#efd9c4;--giftline:#eccbb5;--field:#cdbfae;--ring:rgba(37,149,153,.20);--shadow:rgba(110,80,50,.14)}
 </style>
-<script>(function(){var m=/[?&]farbe=(lagune|morgen|sand)/.exec(location.search);if(m)document.documentElement.setAttribute("data-farbe",m[1])})()</script>
 </head>
 <body>
-<div class="preview">Vorschau von Snackable Ads für NANCYOGA. Diese Seite ist noch nicht online.<div class="pick" role="group" aria-label="Farbvariante wählen"><button type="button" data-f="">Bisher</button><button type="button" data-f="lagune">Lagune</button><button type="button" data-f="morgen">Morgenhimmel</button><button type="button" data-f="sand">Sand und Türkis</button></div></div>
+<div class="preview">Vorschau von Snackable Ads für NANCYOGA. Diese Seite ist noch nicht online.</div>
 <header><div class="wrap">
   <a class="mark" href="#top">NANCYOGA</a>
   <nav aria-label="Seitenbereiche"><a href="#kurse">Kurse</a><a href="#kinder">Kinder</a><a class="wide" href="#gutschein">Gutscheine</a><a href="#anmelden">Anmelden</a><a href="#ueber">Über mich</a><a href="#kontakt">Kontakt</a></nav>
@@ -279,8 +278,6 @@ html[data-farbe="sand"]{--hf:"Marcellus",Georgia,serif;--hw:400;--hl:0;--hs:1.06
         <ellipse class="petal" style="--a:33deg" cx="100" cy="74" rx="14" ry="44"/>
         <ellipse class="petal mid" cx="100" cy="70" rx="15" ry="48"/>
       </svg>
-      <svg class="an-ripple" viewBox="0 0 120 120" aria-hidden="true"><circle class="rp r3" cx="60" cy="60" r="54"/><circle class="rp r2" cx="60" cy="60" r="40"/><circle class="rp r1" cx="60" cy="60" r="26"/><circle class="rp-dot" cx="60" cy="60" r="7"/></svg>
-      <svg class="an-orb" viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="orbg" cx="42%" cy="38%" r="70%"><stop offset="0" stop-color="#fbeef5"/><stop offset=".55" stop-color="#d9c2ec"/><stop offset="1" stop-color="#a98fd0"/></radialGradient></defs><circle class="orb-ring" cx="60" cy="60" r="56"/><circle class="orb" cx="60" cy="60" r="46" fill="url(#orbg)"/></svg>
       <div><div class="words"><span>Einatmen</span><span>Ausatmen</span></div><small>Eine kleine Atempause, bevor du weiterliest.</small></div>
     </div>
 </div></div>
@@ -495,6 +492,6 @@ fetch("zaehler.php",{cache:"no-store"}).then(function(r){return r.ok?r.json():nu
 }).catch(function(){});
 })();
 </script>
-<script>(function(){var h=document.documentElement,b=document.querySelectorAll(".preview button");function set(f,push){if(f)h.setAttribute("data-farbe",f);else h.removeAttribute("data-farbe");b.forEach(function(x){x.setAttribute("aria-pressed",String(x.getAttribute("data-f")===(f||"")))});if(push&&history.replaceState){history.replaceState(null,"",location.pathname+(f?"?farbe="+f:"")+location.hash)}}b.forEach(function(x){x.addEventListener("click",function(){set(x.getAttribute("data-f"),true)})});set(h.getAttribute("data-farbe")||"",false)})()</script>
+
 </body>
 </html>
