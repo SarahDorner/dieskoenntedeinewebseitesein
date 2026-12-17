@@ -215,9 +215,45 @@ html[data-farbe] h1{font-size:calc(clamp(2.3rem,7vw,3.6rem)*var(--hs))}
 html[data-farbe] h2{font-size:calc(clamp(1.7rem,4.6vw,2.3rem)*var(--hs))}
 html[data-farbe] h3,html[data-farbe] .course h3{font-size:calc(1.3rem*var(--hs))}
 html[data-farbe] .qa summary,html[data-farbe] .course .price,html[data-farbe] .kids dt,html[data-farbe] .about .name{color:var(--head)}
-html[data-farbe="lagune"]{--hf:"Josefin Sans","Nunito Sans",sans-serif;--hw:600;--hl:0;--hs:1.04;--head:#0d4f55;--paper:#f1f9f8;--ink:#17383c;--soft:#4c6a6d;--green:#1d8a8c;--deep:#0e5e63;--sun:#f0a27a;--line:#cde3e1;--band:#dcf0ee;--gift:#fde8db;--giftline:#f2c6ab;--field:#a9c9c7;--ring:rgba(29,138,140,.20);--shadow:rgba(120,70,40,.14)}
-html[data-farbe="morgen"]{--hf:"Cormorant Garamond",Georgia,serif;--hw:600;--hl:0;--hs:1.24;--head:#4b3a66;--paper:#f8f6fb;--ink:#37324a;--soft:#6a6582;--green:#3f9a92;--deep:#2a6c67;--sun:#c39fd4;--line:#dfdcea;--band:#e1f2ee;--gift:#f1e7f6;--giftline:#d9c2e3;--field:#bdbdd0;--ring:rgba(63,154,146,.20);--shadow:rgba(90,60,110,.14)}
-html[data-farbe="sand"]{--hf:"Marcellus",Georgia,serif;--hw:400;--hl:0;--hs:1.06;--head:#4a382b;--paper:#fbf7f1;--ink:#3a332c;--soft:#756a5e;--green:#259599;--deep:#17696e;--sun:#e7b49a;--line:#e7ddd0;--band:#e0f0ef;--gift:#f8e7da;--giftline:#eccbb5;--field:#cdbfae;--ring:rgba(37,149,153,.20);--shadow:rgba(110,80,50,.14)}
+/* Stärkere Unterschiede (17.12.2026): eigene Knöpfe, eigene Atem-Animation, kräftigere Flächen je Variante */
+.breath .an-ripple,.breath .an-orb{display:none}
+.rp{fill:none;stroke:var(--green);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:ripple 10s ease-in-out infinite}
+.rp.r2{animation-delay:.25s;stroke:var(--btn)}.rp.r3{animation-delay:.5s;opacity:.55}
+.rp-dot{fill:var(--btn);transform-box:fill-box;transform-origin:center;animation:dot 10s ease-in-out infinite}
+@keyframes ripple{0%,100%{transform:scale(.34);opacity:.25}40%,52%{transform:scale(1);opacity:1}}
+@keyframes dot{0%,100%{transform:scale(.7)}40%,52%{transform:scale(1.25)}}
+.orb{transform-box:fill-box;transform-origin:center;animation:orb 10s ease-in-out infinite}
+.orb-ring{fill:none;stroke:var(--btn);stroke-width:1.5;opacity:.5;stroke-dasharray:3 7;transform-box:fill-box;transform-origin:center;animation:spin 60s linear infinite}
+@keyframes orb{0%,100%{transform:scale(.56)}40%,52%{transform:scale(1)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.rp,.rp-dot,.orb,.orb-ring{animation:none}}
+html[data-farbe="lagune"] .breath .an-lotus,html[data-farbe="morgen"] .breath .an-lotus{display:none}
+html[data-farbe="lagune"] .breath .an-ripple,html[data-farbe="morgen"] .breath .an-orb{display:block}
+html[data-farbe] .btn{background:var(--btn);color:var(--btnink);border-radius:var(--br)}
+html[data-farbe] .btn:hover{background:var(--btnh)}
+html[data-farbe] .news{background:var(--newsbg);color:var(--newsink)}
+html[data-farbe] header{background:var(--top)}
+html[data-farbe] .hero{background:var(--herobg)}
+html[data-farbe] .course,html[data-farbe] form.card,html[data-farbe] .qa details,html[data-farbe] .places>div,html[data-farbe] .voucher{border-radius:var(--cr)}
+html[data-farbe] .flow{background:var(--flowbg)}
+html[data-farbe] .dots i.on{background:var(--btn)}
+/* Lagune: frisch und kräftig. Runde Knöpfe in Koralle, Wasserringe als Atempause */
+html[data-farbe="lagune"]{--btn:#e8603c;--btnh:#cf4d2b;--btnink:#fff;--br:99px;--cr:22px;--newsbg:#0b5a60;--newsink:#fff;--top:#c9ecea;--herobg:linear-gradient(180deg,#c9ecea 0,#e3f5f3 62%,#f1f9f8 100%);--flowbg:#dff3f1}
+html[data-farbe="lagune"] .btn{padding:14px 30px}
+html[data-farbe="lagune"] .course{border-top:5px solid #1d8a8c}
+/* Morgenhimmel: zart und elegant. Pflaumenfarbene Knöpfe, atmende Kugel */
+html[data-farbe="morgen"]{--btn:#5a4381;--btnh:#463366;--btnink:#fff;--br:14px;--cr:18px;--newsbg:#eadcf3;--newsink:#3d2d5c;--top:#f3ecf9;--herobg:linear-gradient(180deg,#f3ecf9 0,#fbe9f0 55%,#f8f6fb 100%);--flowbg:#f1eaf8}
+html[data-farbe="morgen"] .news span{color:#3d2d5c}
+html[data-farbe="morgen"] .course{box-shadow:0 14px 34px rgba(90,60,110,.10);border-color:transparent}
+html[data-farbe="morgen"] a{color:#5a4381}
+/* Sand und Türkis: warm und geerdet. Kantige Knöpfe in Terrakotta, Lotus bleibt */
+html[data-farbe="sand"]{--btn:#b4552f;--btnh:#96441f;--btnink:#fff;--br:3px;--cr:4px;--newsbg:#3d3028;--newsink:#f8ecdc;--top:#f1e4d3;--herobg:linear-gradient(180deg,#f1e4d3 0,#f7efe3 60%,#fbf7f1 100%);--flowbg:#f3e9dc}
+html[data-farbe="sand"] .btn{text-transform:uppercase;letter-spacing:.09em;font-size:.92rem;padding:15px 24px}
+html[data-farbe="sand"] .course{border-left:4px solid #259599}
+html[data-farbe="sand"] .petal{stroke:#259599}html[data-farbe="sand"] .petal.mid{stroke:#b4552f}
+html[data-farbe="lagune"]{--hf:"Josefin Sans","Nunito Sans",sans-serif;--hw:600;--hl:0;--hs:1.04;--head:#0d4f55;--paper:#eef8f7;--ink:#17383c;--soft:#4c6a6d;--green:#1d8a8c;--deep:#0e5e63;--sun:#e8603c;--line:#cde3e1;--band:#bfe6e3;--gift:#fcd9c8;--giftline:#f2c6ab;--field:#a9c9c7;--ring:rgba(29,138,140,.20);--shadow:rgba(120,70,40,.14)}
+html[data-farbe="morgen"]{--hf:"Cormorant Garamond",Georgia,serif;--hw:600;--hl:0;--hs:1.24;--head:#4b3a66;--paper:#f8f6fb;--ink:#37324a;--soft:#6a6582;--green:#7a5fa8;--deep:#4b3a66;--sun:#e79ab8;--line:#dfdcea;--band:#fbe3ec;--gift:#e6d8f3;--giftline:#d9c2e3;--field:#bdbdd0;--ring:rgba(63,154,146,.20);--shadow:rgba(90,60,110,.14)}
+html[data-farbe="sand"]{--hf:"Marcellus",Georgia,serif;--hw:400;--hl:0;--hs:1.06;--head:#4a382b;--paper:#fbf7f1;--ink:#3a332c;--soft:#756a5e;--green:#259599;--deep:#17696e;--sun:#b4552f;--line:#e7ddd0;--band:#cfe9e7;--gift:#efd9c4;--giftline:#eccbb5;--field:#cdbfae;--ring:rgba(37,149,153,.20);--shadow:rgba(110,80,50,.14)}
 </style>
 <script>(function(){var m=/[?&]farbe=(lagune|morgen|sand)/.exec(location.search);if(m)document.documentElement.setAttribute("data-farbe",m[1])})()</script>
 </head>
@@ -236,13 +272,15 @@ html[data-farbe="sand"]{--hf:"Marcellus",Georgia,serif;--hw:400;--hl:0;--hs:1.06
     <div class="go"><a class="btn" href="#anmelden">Platz zusagen oder absagen</a></div>
     <div class="go links"><a class="more" href="#probe">Probestunde für 15 €</a><a class="more" href="#kurse">Kurse und Preise</a><a class="more" href="#gutschein">Gutschein verschenken</a></div>
     <div class="breath" aria-label="Kleine Atempause: Die Lotusblüte öffnet sich beim Einatmen und schließt sich beim Ausatmen.">
-      <svg viewBox="20 20 160 110" aria-hidden="true">
+      <svg class="an-lotus" viewBox="20 20 160 110" aria-hidden="true">
         <ellipse class="petal" style="--a:-64deg" cx="100" cy="78" rx="13" ry="40"/>
         <ellipse class="petal" style="--a:64deg" cx="100" cy="78" rx="13" ry="40"/>
         <ellipse class="petal" style="--a:-33deg" cx="100" cy="74" rx="14" ry="44"/>
         <ellipse class="petal" style="--a:33deg" cx="100" cy="74" rx="14" ry="44"/>
         <ellipse class="petal mid" cx="100" cy="70" rx="15" ry="48"/>
       </svg>
+      <svg class="an-ripple" viewBox="0 0 120 120" aria-hidden="true"><circle class="rp r3" cx="60" cy="60" r="54"/><circle class="rp r2" cx="60" cy="60" r="40"/><circle class="rp r1" cx="60" cy="60" r="26"/><circle class="rp-dot" cx="60" cy="60" r="7"/></svg>
+      <svg class="an-orb" viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="orbg" cx="42%" cy="38%" r="70%"><stop offset="0" stop-color="#fbeef5"/><stop offset=".55" stop-color="#d9c2ec"/><stop offset="1" stop-color="#a98fd0"/></radialGradient></defs><circle class="orb-ring" cx="60" cy="60" r="56"/><circle class="orb" cx="60" cy="60" r="46" fill="url(#orbg)"/></svg>
       <div><div class="words"><span>Einatmen</span><span>Ausatmen</span></div><small>Eine kleine Atempause, bevor du weiterliest.</small></div>
     </div>
 </div></div>
