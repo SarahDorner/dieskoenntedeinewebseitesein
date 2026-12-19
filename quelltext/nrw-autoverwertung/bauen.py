@@ -228,7 +228,7 @@ def fuss(tiefe=0):
 
 def ruf_gross():
     return f'''<p class="ruf-gross"><span>Anruf oder WhatsApp</span><a href="{TEL_LINK}">{TEL}</a></p>
-      <p class="ruf-zusatz">Jeden Tag erreichbar, auch am Wochenende. Am schnellsten geht es mit einem <a href="{WA_FOTO}">Foto per WhatsApp</a>.</p>'''
+      <p class="ruf-zusatz">Erreichbar Mo bis Fr 9 bis 18 Uhr, Sa 9 bis 16 Uhr. Am schnellsten geht es mit einem <a href="{WA_FOTO}">Foto per WhatsApp</a>.</p>'''
 
 
 def formular(ort="", tiefe=0):

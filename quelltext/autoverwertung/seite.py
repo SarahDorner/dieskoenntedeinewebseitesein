@@ -205,7 +205,7 @@ def startseite():
     # Anrufen hervorheben: großer Knopf unter der Einleitung und eine Karte neben dem Formular
     lead = re.search(r'<p class="lead">.*?</p>', haupt, re.S).group(0)
     haupt = haupt.replace(lead, lead + f'''
-    <p class="anruf"><a href="{b.TEL_LINK}">Jetzt anrufen: {b.TEL}</a><a class="wa" href="{WA_LINK}">WhatsApp schreiben</a><small>Am schnellsten geht es per Anruf oder WhatsApp. Wir sind jeden Tag erreichbar, auch am Wochenende.</small></p>
+    <p class="anruf"><a href="{b.TEL_LINK}">Jetzt anrufen: {b.TEL}</a><a class="wa" href="{WA_LINK}">WhatsApp schreiben</a><small>Am schnellsten geht es per Anruf oder WhatsApp. Wir sind Montag bis Freitag von 9 bis 18 Uhr und samstags von 9 bis 16 Uhr für dich da.</small></p>
     {STERNE}''', 1)
     # Weiche für Autoteile: eigene Karte unter den Auswahlkacheln, klappt die Teile-Nummer auf
     wahl = re.search(r'<ul class="wahl">.*?</ul>', haupt, re.S).group(0)
@@ -233,7 +233,7 @@ def startseite():
     <div class="telkarte">
       <h3>Ruf an oder schreib per WhatsApp</h3>
       <p>Sag uns, was du hast und wo es steht. Du bekommst deinen Preis direkt und wir machen gleich einen Termin aus. Fotos kannst du per WhatsApp einfach mitschicken.</p>
-      <p class="anruf"><a href="{b.TEL_LINK}">{b.TEL}</a><a class="wa" href="{WA_LINK}">WhatsApp</a><small>Jeden Tag erreichbar, auch am Wochenende.</small></p>
+      <p class="anruf"><a href="{b.TEL_LINK}">{b.TEL}</a><a class="wa" href="{WA_LINK}">WhatsApp</a><small>Erreichbar Mo bis Fr 9 bis 18 Uhr, Sa 9 bis 16 Uhr.</small></p>
     </div>
     </div>''', 1)
     # Website-Check 14.12.2026: Titel war 88 Zeichen lang, der Markenzusatz fällt auf der Startseite weg
