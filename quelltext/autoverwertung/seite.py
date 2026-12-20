@@ -217,7 +217,7 @@ def startseite():
     <div class="teile" id="teile" hidden>
       <h2>Autoteile: bitte Jusef anrufen</h2>
       <p>Jusef macht bei uns den Teile-Verkauf. Er sagt dir direkt, ob dein Teil da ist und was es kostet.</p>
-      <p class="anruf"><a href="{b.TEILE_TEL_LINK}" data-klick="teile">Teile anfragen: {b.TEILE_TEL}</a><a class="wa" href="{b.TEILE_WA}" data-klick="teile">WhatsApp schreiben</a><small>Erreichbar von 9 bis 18 Uhr.</small></p>
+      <p class="anruf"><a href="{b.TEILE_TEL_LINK}" data-klick="teile">Teile anfragen: {b.TEILE_TEL}</a><a class="wa" href="{b.TEILE_WA}" data-klick="teile">WhatsApp schreiben</a><small>Erreichbar Mo bis Fr 9 bis 18 Uhr, Sa 9 bis 16 Uhr.</small></p>
       <ul>
         <li>Gebrauchte Teile für alle Automarken, von A bis Z, je nach Bestand</li>
         <li>Abholen oder Versand, beides ist möglich</li>

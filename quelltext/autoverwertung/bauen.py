@@ -16,7 +16,7 @@ TEL = "0152 313 444 44"          # von Adam bestätigt (Sarah, 06.12.2026)
 TEL_LINK = "tel:+4915231344444"
 WA_NR = "4915231344444"
 # Autoteile laufen über Adams Bruder, eigene Nummer (von ihm bestätigt am 07.12.2026: alle Marken, je nach Bestand,
-# Abholen oder Versand, 9 bis 18 Uhr, läuft über dieselbe Firma)
+# Abholen oder Versand, Mo bis Fr 9 bis 18 Uhr, Sa 9 bis 16 Uhr (seit 19.12.2026), läuft über dieselbe Firma)
 TEILE_TEL = "0173 7000334"
 TEILE_TEL_LINK = "tel:+491737000334"
 TEILE_WA = "https://wa.me/491737000334?text=Hallo%2C%20ich%20suche%20ein%20Autoteil."
@@ -71,7 +71,7 @@ FRAGEN = [
     ("Kauft ihr auch Fahrzeuge, die nicht mehr fahren?", "Ja. Motorschaden, Unfall, kein TÜV oder seit Jahren abgestellt: Wir kommen mit dem passenden Fahrzeug und laden auf."),
     ("Ich habe mehrere Fahrzeuge. Geht das auch?", "Ja. Schreib uns, wie viele es sind und wo sie stehen, dann machen wir dir ein Angebot für alle zusammen."),
     ("Welche Unterlagen brauche ich?", "Fahrzeugschein und Fahrzeugbrief, dazu deinen Ausweis. Fehlt etwas, ruf kurz an, dann klären wir das vorher."),
-    ("Verkauft ihr Ersatzteile?", f"Ja. Wir verkaufen gebrauchte Teile für alle Automarken, je nach Bestand. Abholen oder Versand ist möglich. Dein Ansprechpartner ist Jusef. Du erreichst ihn unter {TEILE_TEL}, von 9 bis 18 Uhr."),
+    ("Verkauft ihr Ersatzteile?", f"Ja. Wir verkaufen gebrauchte Teile für alle Automarken, je nach Bestand. Abholen oder Versand ist möglich. Dein Ansprechpartner ist Jusef. Du erreichst ihn unter {TEILE_TEL}, Montag bis Freitag von 9 bis 18 Uhr und samstags von 9 bis 16 Uhr."),
 ]
 
 H1 = "Wir kaufen dein Fahrzeug. Auch wenn es nicht mehr fährt."

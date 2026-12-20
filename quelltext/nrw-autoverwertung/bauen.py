@@ -37,7 +37,7 @@ WA_LINK = f"https://wa.me/{WA_NR}?text=Hallo%2C%20ich%20m%C3%B6chte%20ein%20Auto
 WA_FOTO = f"https://wa.me/{WA_NR}?text=Hallo%2C%20ich%20schicke%20euch%20ein%20Foto%20von%20meinem%20Auto."
 MAIL = "info@auto-schrottplatz.de"   # von Sarah bestätigt am 10.12.2026: bleibt so
 # Autoteile macht Adams Bruder Jusef über eine eigene Nummer, wie auf den beiden anderen Seiten
-# (dort bestätigt am 07.12.2026: alle Marken, je nach Bestand, Abholen oder Versand, 9 bis 18 Uhr).
+# (dort bestätigt am 07.12.2026: alle Marken, je nach Bestand, Abholen oder Versand, 9 bis 18 Uhr; seit 19.12.2026 Mo bis Fr 9 bis 18 Uhr, Sa 9 bis 16 Uhr).
 # Sarah am 10.12.2026: auf jeder Seite übernehmen. Texte hier bewusst neu formuliert, Fakten gleich.
 TEILE_TEL = "0173 7000334"
 TEILE_TEL_LINK = "tel:+491737000334"
@@ -146,7 +146,7 @@ FRAGEN = [
     ("Wozu brauche ich den Verwertungsnachweis?", "Er belegt, dass das Auto fachgerecht verwertet wurde, und wird bei der Abmeldung in der Zulassungsstelle vorgelegt. Das übernehmen wir kostenlos für dich. Mehr dazu steht im <a href=\"{W}ratgeber/verwertungsnachweis/\">Ratgeber zum Verwertungsnachweis</a>."),
     ("Mein Auto springt nicht mehr an. Könnt ihr es trotzdem holen?", "Ja, dafür ist der Abschleppwagen da. Ob der Motor kaputt ist, der TÜV lange abgelaufen oder das Auto seit Jahren im Hof steht, spielt keine Rolle."),
     ("Was muss ich bereitlegen?", "Den Fahrzeugschein, den Fahrzeugbrief und deinen Ausweis. Ist ein Papier nicht mehr auffindbar, sag es uns am Telefon, dann besprechen wir, wie es trotzdem geht."),
-    ("Kann ich bei euch auch gebrauchte Teile kaufen?", f"Ja. Um die Autoteile kümmert sich Jusef. Du erreichst ihn von 9 bis 18 Uhr unter {TEILE_TEL}, per Anruf oder WhatsApp."),
+    ("Kann ich bei euch auch gebrauchte Teile kaufen?", f"Ja. Um die Autoteile kümmert sich Jusef. Du erreichst ihn Montag bis Freitag von 9 bis 18 Uhr und samstags von 9 bis 16 Uhr unter {TEILE_TEL}, per Anruf oder WhatsApp."),
     ("Wie schnell bekomme ich einen Termin?", "Oft schon in den nächsten Tagen. Nenn uns deinen Wunschtag, wir richten uns nach dir."),
 ]
 
@@ -211,7 +211,7 @@ def fuss(tiefe=0):
     </div>
     <div>
       <p>Autos: <a href="{TEL_LINK}">{TEL}</a>, Anruf oder <a href="{WA_LINK}">WhatsApp</a></p>
-      <p>Autoteile bei Jusef: <a href="{TEILE_TEL_LINK}" data-klick="teile">{TEILE_TEL}</a>, 9 bis 18 Uhr</p>
+      <p>Autoteile bei Jusef: <a href="{TEILE_TEL_LINK}" data-klick="teile">{TEILE_TEL}</a>, Mo bis Fr 9 bis 18 Uhr, Sa 9 bis 16 Uhr</p>
     </div>
     <div>
       <p><a href="{wurzel}ratgeber/verwertungsnachweis/">Ratgeber Verwertungsnachweis</a><br><a href="{wurzel}impressum/">Impressum</a><br><a href="{wurzel}datenschutz/">Datenschutz</a></p>
@@ -269,7 +269,7 @@ def teile_html(wurzel=""):
     {foto("reifen", wurzel, "teile-foto", "14rem")}
     <div>
       <h2>Gebrauchte Autoteile</h2>
-      <p>Für Ersatzteile ist Jusef zuständig, er hat eine eigene Nummer. Er sagt dir gleich, ob dein Teil da ist und was es kostet. Du erreichst ihn von 9 bis 18 Uhr.</p>
+      <p>Für Ersatzteile ist Jusef zuständig, er hat eine eigene Nummer. Er sagt dir gleich, ob dein Teil da ist und was es kostet. Du erreichst ihn Montag bis Freitag von 9 bis 18 Uhr und samstags von 9 bis 16 Uhr.</p>
       <p class="klein">Teile für alle Marken, je nachdem, was da ist. Abholen oder Versand, Rücknahme nach Absprache. Am schnellsten geht es per WhatsApp mit Marke, Modell, Baujahr und einem Foto oder der Teilenummer.</p>
     </div>
     <div class="teile-knoepfe">
