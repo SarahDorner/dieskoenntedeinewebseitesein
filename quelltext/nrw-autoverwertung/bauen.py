@@ -290,6 +290,13 @@ FOTOS = {
                "Auf dem Hof bewegt der Umschlagbagger die Fahrzeuge."),
     "oel": ("trockenlegen", (500, 625), (800, 1000), "Altes Öl läuft aus einem Auto auf der Hebebühne in einen Auffangtrichter",
             "Trockenlegen: Das Öl läuft in den Auffangtrichter, nicht in den Boden."),
+    # Neue Fotos vom 21.12.2026 (per WhatsApp von Adam). Firmenaufschrift auf einem fremden Auto verwischt.
+    "greifer": ("greifer-stapel", (700, 467), (1200, 800), "Ein blauer Greifer packt eine leere Karosse aus einem Stapel bunter, flach gedrückter Autos",
+                "Die leeren Karossen werden gestapelt und gehen als Stahlschrott zum Einschmelzen."),
+    "hof2": ("hof-bagger-lada", (700, 467), (1200, 800), "Ein alter grüner Geländewagen ohne Räder vor gestapelten Altautos, dahinter ein gelber Bagger und ein blauer Greifer",
+             "Zwischen den Schrottbergen: Hier wird jedes Auto zerlegt und sortiert."),
+    "lada": ("lada-verwertung", (700, 467), (1200, 800), "Ein alter grüner Geländewagen ohne Räder steht auf dem Hof, daneben liegen ausgebaute Teile",
+             "Ein Altauto auf dem Hof, bereit zum Zerlegen. Nach der Verwertung gibt es den Verwertungsnachweis."),
     "reifen": ("teilelager-reifen", (500, 375), (800, 600), "Gestapelte gebrauchte Reifen und Felgen in einer Halle",
                "Aus dem Teilelager: Reifen und Felgen."),
 }
@@ -301,6 +308,13 @@ def foto(schluessel, wurzel="", klasse="", sizes="(max-width: 900px) 100vw, 440p
             f'srcset="{wurzel}bilder/{datei}-{kb}.jpg {kb}w, {wurzel}bilder/{datei}-{gb}.jpg {gb}w" sizes="{sizes}" '
             f'width="{kb}" height="{kh}" alt="{alt}" loading="lazy" decoding="async">'
             f'<figcaption>{unterschrift}</figcaption></figure>')
+
+
+def stadt_foto(slug):
+    # Fest nach der Reihenfolge der Städte verteilt, damit nicht alle Stadtseiten dasselbe Bild zeigen.
+    # Das Hof-Foto der Startseite kommt dabei am seltensten vor.
+    wahl = ("greifer", "hof2", "hof")
+    return wahl[[o["slug"] for o in STAEDTE].index(slug) % len(wahl)]
 
 
 def schritte_html():
@@ -437,7 +451,7 @@ def stadtseite(o):
     <p>Wir holen in {name} ab und genauso in {nachbar_text}. Der Abschleppwagen kommt zu dir nach Hause, auf den Firmenhof oder zur Werkstatt, in der das Auto gerade steht.</p>
     <p>Wie es nach deinem Anruf weitergeht, steht auf der <a href="../#ablauf">Übersichtsseite für NRW</a>. Alles zum Nachweis findest du im <a href="../ratgeber/verwertungsnachweis/">Ratgeber zum Verwertungsnachweis</a>.</p>
     </div>
-    {foto("hof", "../")}
+    {foto(stadt_foto(o["slug"]), "../")}
   </div>
 </section>
 
@@ -464,6 +478,7 @@ def ratgeber_verwertungsnachweis():
 <section class="abschnitt">
   <div class="innen spalte text">
     <p>Kurz gesagt: Der Verwertungsnachweis bestätigt, dass dein Auto in einem anerkannten Demontagebetrieb gelandet ist. Er wird bei der Abmeldung in der Zulassungsstelle vorgelegt. Ohne ihn musst du dort schriftlich erklären, wo das Auto geblieben ist.</p>
+    {foto("lada", "../../", "im-text", "(max-width: 900px) 100vw, 704px")}
 
     <h2>Wer darf den Nachweis ausstellen?</h2>
     <p>Nur ein anerkannter Demontagebetrieb. So steht es in der Altfahrzeug-Verordnung. Ein Händler, eine Werkstatt oder ein Schrottsammler ohne diese Anerkennung darf das nicht. Frag deshalb immer nach, bevor du dein Auto abgibst, ob du am Ende wirklich einen Verwertungsnachweis bekommst.</p>
@@ -733,6 +748,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--tinte);outline-offs
 .mit-foto .foto{margin-top:.6rem}
 .foto.hoch{max-width:22.5rem}
 .foto.breit{margin-top:2.8rem}
+.foto.im-text{margin:2rem 0 .4rem}
 .teile-raster .teile-foto{width:14rem}
 .teile-foto figcaption{display:none}
 .ortliste{list-style:none;padding:0;margin:1.2rem 0 0;columns:2;column-gap:2rem}

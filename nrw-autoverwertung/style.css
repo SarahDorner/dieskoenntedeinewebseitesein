@@ -88,6 +88,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--tinte);outline-offs
 .mit-foto .foto{margin-top:.6rem}
 .foto.hoch{max-width:22.5rem}
 .foto.breit{margin-top:2.8rem}
+.foto.im-text{margin:2rem 0 .4rem}
 .teile-raster .teile-foto{width:14rem}
 .teile-foto figcaption{display:none}
 .ortliste{list-style:none;padding:0;margin:1.2rem 0 0;columns:2;column-gap:2rem}

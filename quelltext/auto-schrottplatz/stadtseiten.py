@@ -1415,6 +1415,28 @@ def wahl(slug, salz, liste):
     return liste[int(hashlib.md5(f"{slug}:{salz}".encode()).hexdigest(), 16) % len(liste)]
 
 
+# Fotos aus Adams Betrieb für die Seitenspalte der Stadtseiten. Jede Stadt bekommt fest eines davon
+# (Auswahl über den Slug), damit nicht alle 60 Seiten dasselbe Bild zeigen. Neue Fotos vom 21.12.2026:
+# zugeschnitten, Metadaten entfernt, Firmenaufschrift auf einem fremden Auto verwischt.
+STADT_FOTOS = [
+    ("hof-bagger", "Ein gelber Umschlagbagger hebt ein dunkelblaues Auto über einen Berg aus Autoschrott",
+     "Auf unserem Hof: Der Umschlagbagger bewegt die Altfahrzeuge."),
+    ("hof-panorama", "Berge aus gestapelten Altautos, dazwischen ein gelber Bagger, ein blauer Greifer und Schrottcontainer",
+     "Bagger und Greifer im Einsatz zwischen den gestapelten Karossen."),
+    ("hof-greifer", "Ein blauer Greifer packt eine leere Karosse aus einem Stapel bunter, flach gedrückter Autos",
+     "Der Greifer stapelt die leeren Karossen. Danach geht der Stahl zum Einschmelzen."),
+    ("hof-lada", "Ein alter grüner Geländewagen ohne Räder steht vor Schrottbergen und einem gelben Bagger",
+     "Ein alter Lada wartet zwischen den Schrottbergen auf die Verwertung."),
+]
+
+
+def stadt_foto(slug):
+    datei, alt, unterschrift = wahl(slug, "foto", STADT_FOTOS)
+    return (f'<figure class="foto"><img src="bilder/{datei}-700.jpg" srcset="bilder/{datei}-700.jpg 700w, '
+            f'bilder/{datei}-1000.jpg 1000w" sizes="(max-width: 900px) 100vw, 420px" width="700" height="467" '
+            f'alt="{alt}" loading="lazy" decoding="async"><figcaption>{unterschrift}</figcaption></figure>')
+
+
 def umland_satz(s):
     orte = [o for _, o in s["umland"]]
     start = int(hashlib.md5(f"{s['slug']}:umland".encode()).hexdigest(), 16) % len(orte)
@@ -1798,7 +1820,7 @@ def seite(s):
     </div>
 
     <aside>
-      <figure class="foto"><img src="bilder/hof-bagger-700.jpg" srcset="bilder/hof-bagger-700.jpg 700w, bilder/hof-bagger-1000.jpg 1000w" sizes="(max-width: 900px) 100vw, 420px" width="700" height="467" alt="Ein gelber Umschlagbagger hebt ein dunkelblaues Auto über einen Berg aus Autoschrott" loading="lazy" decoding="async"><figcaption>Auf unserem Hof: Der Umschlagbagger bewegt die Altfahrzeuge.</figcaption></figure>
+      {stadt_foto(slug)}
       <div class="box">
         <h3>{v['box1_h']}</h3>
         <ul>
