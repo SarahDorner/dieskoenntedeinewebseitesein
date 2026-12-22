@@ -23,6 +23,7 @@ import urllib.parse
 HIER = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HIER))
 import bauen as b  # noqa: E402
+import ratgeber as rg  # noqa: E402
 
 REPO = HIER.parents[1]
 ZIEL = REPO / "autoverwertung-de-com"
@@ -105,6 +106,30 @@ CSS_ZUSATZ = '''
 .schein .direkt{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border-radius:14px;background:var(--gruen);color:#fff;font:700 18px/1 "Bricolage",sans-serif;text-decoration:none}
 .schein .direkt:hover{background:#0f3023}
 :root{--blase:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3a9 9 0 0 0-7.8 13.5L3 21l4.7-1.2A9 9 0 1 0 12 3z'/%3E%3C/svg%3E");--hoerer:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z'/%3E%3C/svg%3E")}
+/* Ratgeber (seit 22.12.2026) */
+.artikel>*{max-width:720px}
+.artikel h1{font-size:clamp(30px,4.2vw,46px);line-height:1.1;margin-bottom:10px}
+.artikel h2{font-size:clamp(22px,2.4vw,28px);margin:38px 0 10px}
+.artikel p,.artikel li{font-size:18px;line-height:1.65}
+.artikel p{margin:0 0 14px}
+.artikel ul{margin:4px 0 18px;padding-left:22px;display:grid;gap:6px;list-style:disc}
+.artikel .einstieg{font-size:20px;color:var(--tinte)}
+.artikel .stand{font-size:14.5px;color:var(--text);margin-bottom:22px}
+.artikel a{color:var(--gruen);font-weight:600}
+.krumen{font-size:14.5px;margin-bottom:16px}
+.krumen a{color:var(--text)!important;font-weight:500!important}
+.foto{margin:28px 0}
+.foto img{display:block;width:100%;height:auto;border-radius:6px}
+.foto figcaption{font-size:14.5px;color:var(--text);margin-top:8px}
+.quellen{margin-top:34px;border-top:1px solid var(--linie);padding-top:16px}
+.quellen h2{font-size:17px!important;margin:0 0 8px!important}
+.quellen li{font-size:15px!important}
+.artikel .telkarte{max-width:720px}
+.ratgeber-liste{list-style:none!important;padding:0!important;gap:14px!important}
+.ratgeber-liste li{background:var(--nebel);border-radius:16px;padding:18px 22px}
+.ratgeber-liste a{font:700 20px/1.3 "Bricolage",sans-serif;text-decoration:none}
+.ratgeber-liste p{margin:6px 0 0;font-size:16.5px}
+.ratgeber-hinweis{margin-top:22px;font-size:17px}
 @media (max-width:560px){.anruf a{width:100%;justify-content:center}.teile .anruf a{white-space:normal;text-align:center;font-size:19px;padding:14px 16px;line-height:1.2}.oben .ruf{padding:8px 12px}}
 '''
 
@@ -151,7 +176,7 @@ def fuss(tiefe):
     return f'''<footer class="fuss">
   <div class="rand">
     <span>Autoverwertung.de.com, Ankauf und Verwertung von Fahrzeugen</span>
-    <span><a href="{hoch}impressum/">Impressum</a> &nbsp; <a href="{hoch}datenschutz/">Datenschutz</a></span>
+    <span><a href="{hoch}ratgeber/">Ratgeber</a> &nbsp; <a href="{hoch}impressum/">Impressum</a> &nbsp; <a href="{hoch}datenschutz/">Datenschutz</a></span>
   </div>
 </footer>
 <div class="leiste"><a href="{b.TEL_LINK}">Anrufen</a><a href="https://wa.me/{b.WA_NR}">WhatsApp</a></div>
@@ -240,6 +265,10 @@ def startseite():
     titel = re.search(r"<title>(.*?)</title>", roh, re.S).group(1).replace(" | Autoverwertung.de.com", "")
     # Echte Google-Rezensionen vor den Fragen (Freigabe Sarah 17.12.2026). Nur auf der Startseite, Text wörtlich aus Google Maps
     haupt = haupt.replace('<section class="teil weiss" id="fragen">', STIMMEN + '\n\n<section class="teil weiss" id="fragen">', 1)
+    # Ratgeber-Hinweis unter den Fragen (seit 22.12.2026)
+    rat = re.search(r'(<section class="teil weiss" id="fragen">.*?<div class="fragen">.*?</div>)', haupt, re.S).group(1)
+    erster = rg.BEITRAEGE[0]
+    haupt = haupt.replace(rat, rat + f'\n    <p class="ratgeber-hinweis">Mehr Antworten im <a href="ratgeber/">Ratgeber</a>, zum Beispiel: <a href="ratgeber/{erster['slug']}/">{erster['h1'].split(':')[0]}</a>.</p>', 1)
     fragen = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": f, "acceptedAnswer": {"@type": "Answer", "text": a}} for f, a in b.FRAGEN]}
     firma = {"@context": "https://schema.org", "@type": "AutomotiveBusiness", "name": "Autoverwertung.de.com",
@@ -336,6 +365,62 @@ def nicht_gefunden():
 </body>
 </html>
 '''
+
+
+def ratgeber_beitrag(r):
+    pfad = f"ratgeber/{r['slug']}/"
+    artikel = {"@context": "https://schema.org", "@type": "Article", "headline": r["h1"], "description": r["beschreibung"],
+               "inLanguage": "de", "mainEntityOfPage": DOMAIN + "/" + pfad,
+               "author": {"@type": "Organization", "name": "Autoverwertung.de.com", "url": DOMAIN + "/"},
+               "publisher": {"@type": "Organization", "name": "Autoverwertung.de.com", "url": DOMAIN + "/"}}
+    if r["fotos"]:
+        artikel["image"] = f"{DOMAIN}/bilder/{r['fotos'][0]}-1000.jpg"
+    extra = f'<script type="application/ld+json">{json.dumps(artikel, ensure_ascii=False)}</script>\n'
+    quellen = "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{t}</a></li>' for t, u in r["quellen"])
+    return (kopf(r["seitentitel"], r["beschreibung"], pfad, 2, extra=extra) + kopfzeile(2) + f'''
+
+<main>
+<section class="teil">
+  <div class="rand artikel">
+    <p class="krumen"><a href="../../">Startseite</a> › <a href="../">Ratgeber</a></p>
+    <h1>{r["h1"]}</h1>
+    <p class="stand">Stand: {r["stand"]}</p>
+{r["text"].strip()}
+    <div class="telkarte">
+      <h3>{r["karte"]}</h3>
+      <p>Ruf an oder schreib per WhatsApp, was los ist und wo das Auto steht. Du bekommst deinen Preis direkt.</p>
+      <p class="anruf"><a href="{b.TEL_LINK}">{b.TEL}</a><a class="wa" href="{WA_LINK}">WhatsApp</a><small>Erreichbar Mo bis Fr 9 bis 18 Uhr, Sa 9 bis 16 Uhr.</small></p>
+      <p>Lieber schriftlich? <a href="../../#anfrage" style="color:#fff">Zum Anfrageformular</a></p>
+    </div>
+    <div class="quellen">
+      <h2>Quellen</h2>
+      <ul>{quellen}</ul>
+    </div>
+  </div>
+</section>
+</main>
+
+''' + fuss(2))
+
+
+def ratgeber_uebersicht():
+    eintraege = "".join(f'<li><a href="{r["slug"]}/">{r["h1"]}</a><p>{r["teaser"]}</p></li>' for r in rg.BEITRAEGE)
+    return (kopf("Ratgeber: Fahrzeug verkaufen | Autoverwertung.de.com",
+                 "Ratgeber zum Verkauf von Autos, Transportern und LKW, auch defekt: Was lohnt sich, was musst du beachten? Klare Antworten ohne Fachchinesisch.",
+                 "ratgeber/", 1) + kopfzeile(1) + f'''
+
+<main>
+<section class="teil">
+  <div class="rand artikel">
+    <p class="krumen"><a href="../">Startseite</a></p>
+    <h1>Ratgeber: Fahrzeug verkaufen</h1>
+    <p class="einstieg">Antworten auf die Fragen, die wir am Telefon am häufigsten hören.</p>
+    <ul class="ratgeber-liste">{eintraege}</ul>
+  </div>
+</section>
+</main>
+
+''' + fuss(1))
 
 
 # Alte Ortsseiten der früheren autoverwertung.de.com, deren Stadt auf auto-schrottplatz.de eine eigene
@@ -451,6 +536,16 @@ def main():
     for schrift in ("bricolage.woff2", "instrument.woff2"):
         shutil.copyfile(REPO / "autoverwertung" / "fonts" / schrift, ZIEL / "fonts" / schrift)
     shutil.copyfile(HIER / "app.js", ZIEL / "app.js")
+    (ZIEL / "ratgeber").mkdir(exist_ok=True)
+    (ZIEL / "ratgeber" / "index.html").write_text(ratgeber_uebersicht(), encoding="utf-8")
+    for r in rg.BEITRAEGE:
+        assert len(r["seitentitel"]) <= 65, r["slug"]
+        assert len(r["beschreibung"]) <= 160, r["slug"]
+        (ZIEL / "ratgeber" / r["slug"]).mkdir(exist_ok=True)
+        (ZIEL / "ratgeber" / r["slug"] / "index.html").write_text(ratgeber_beitrag(r), encoding="utf-8")
+    (ZIEL / "bilder").mkdir(exist_ok=True)
+    for bild in sorted((HIER / "bilder").glob("*.jpg")):
+        shutil.copyfile(bild, ZIEL / "bilder" / bild.name)
     for funktion in ("submission-created.js", "klick.js"):
         shutil.copyfile(HIER / "funktionen" / funktion, ZIEL / "netlify" / "functions" / funktion)
     if LIVE:
@@ -458,7 +553,10 @@ def main():
         (ZIEL / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n", encoding="utf-8")
         (ZIEL / "sitemap.xml").write_text(
             '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-            f"  <url><loc>{DOMAIN}/</loc><lastmod>{heute}</lastmod></url>\n</urlset>\n", encoding="utf-8")
+            f"  <url><loc>{DOMAIN}/</loc><lastmod>{heute}</lastmod></url>\n"
+            f"  <url><loc>{DOMAIN}/ratgeber/</loc><lastmod>{heute}</lastmod></url>\n"
+            + "".join(f"  <url><loc>{DOMAIN}/ratgeber/{r['slug']}/</loc><lastmod>{heute}</lastmod></url>\n" for r in rg.BEITRAEGE)
+            + "</urlset>\n", encoding="utf-8")
     else:
         (ZIEL / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
         (ZIEL / "sitemap.xml").unlink(missing_ok=True)
