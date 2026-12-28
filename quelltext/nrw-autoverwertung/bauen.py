@@ -165,6 +165,7 @@ def kopf(titel, meta, tiefe=0, teile_anker=None, pfad="", index=True):
     teile_anker = teile_anker or f"{wurzel}#teile"
     sperre = "" if (LIVE and index) else '<meta name="robots" content="noindex, nofollow">\n'
     kanon = f'<link rel="canonical" href="{DOMAIN}/{pfad}">\n' if (LIVE and index) else ""
+    bing = '<meta name="msvalidate.01" content="112D91FB7B50BC539776B4D797F401CD">\n' if (LIVE and index and pfad == "") else ""
     hinweis = "" if LIVE else '<p class="vorschau">Entwurf von Snackable Ads für nrw-autoverwertung.de. Diese Seite ist noch nicht online.</p>\n'
     og = (f'<meta property="og:type" content="website">\n<meta property="og:title" content="{titel}">\n'
           f'<meta property="og:description" content="{meta}">\n<meta property="og:locale" content="de_DE">\n')
@@ -175,7 +176,7 @@ def kopf(titel, meta, tiefe=0, teile_anker=None, pfad="", index=True):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{titel}</title>
 <meta name="description" content="{meta}">
-{sperre}{kanon}{og}<meta name="theme-color" content="#1f4a3a">
+{bing}{sperre}{kanon}{og}<meta name="theme-color" content="#1f4a3a">
 <link rel="icon" href="{wurzel}favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{wurzel}apple-touch-icon.png">
 <link rel="preload" href="{wurzel}fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>

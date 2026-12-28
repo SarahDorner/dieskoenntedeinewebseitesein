@@ -139,6 +139,7 @@ def kopf(titel, beschreibung, pfad, tiefe, index=True, extra=""):
     hoch = "../" * tiefe
     sperre = "" if (LIVE and index) else '<meta name="robots" content="noindex, nofollow">\n'
     kanon = f'<link rel="canonical" href="{DOMAIN}/{pfad}">\n' if (LIVE and index) else ""
+    bing = '<meta name="msvalidate.01" content="112D91FB7B50BC539776B4D797F401CD">\n' if (LIVE and index and pfad == "") else ""
     hinweis = "" if LIVE else '<p class="entwurf">Vorschau von Snackable Ads für autoverwertung.de.com. Diese Seite ist noch nicht online.</p>\n'
     return f'''<!doctype html>
 <html lang="de">
@@ -147,7 +148,7 @@ def kopf(titel, beschreibung, pfad, tiefe, index=True, extra=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{titel}</title>
 <meta name="description" content="{beschreibung}">
-{sperre}{kanon}<meta name="theme-color" content="{FARBE}">
+{bing}{sperre}{kanon}<meta name="theme-color" content="{FARBE}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{titel}">
 <meta property="og:description" content="{beschreibung}">
