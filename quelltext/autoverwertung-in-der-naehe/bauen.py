@@ -277,7 +277,7 @@ def startseite():
 <section class="teil teil-grau" id="stimmen" aria-labelledby="stimmen-titel">
   <div class="innen">
     <h2 id="stimmen-titel">Was Kunden bei Google schreiben</h2>
-    <p class="wertung"><span class="sterne" aria-hidden="true">★</span> 4,6 von 5 Sternen bei über 220 <a href="{GOOGLE}" target="_blank" rel="noopener">Google-Bewertungen</a> <small>Stand: Dezember 2026</small></p>
+    <p class="wertung"><span class="sterne" aria-hidden="true">★</span> 4,6 von 5 Sternen bei <a href="{GOOGLE}" target="_blank" rel="noopener">236 Google-Bewertungen</a> <small>Stand: Dezember 2026</small></p>
     <div class="stimmen">{stimmen}</div>
     <p class="stimmen-hinweis">Wörtlich aus unserem Google-Profil übernommen, teils gekürzt (…). Ob die Verfasser bei uns Kunde waren, prüfen weder wir noch Google.</p>
   </div>
