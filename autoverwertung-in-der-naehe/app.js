@@ -143,6 +143,84 @@
     plane();
   }
 
+  // Bewegung weiter unten (Sarah, 28.12.2026). Ohne JavaScript oder bei reduzierter Bewegung steht alles fertig da.
+  var ruhigSeite = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var beobachter = "IntersectionObserver" in window;
+
+  // 1. Abschleppwagen fährt beim Scrollen über die Straße und schaltet die Schritte frei
+  var strecke = doc.querySelector(".strecke");
+  var liste = doc.querySelector(".schritte");
+  if (strecke && liste && !ruhigSeite) {
+    var lkw = strecke.querySelector(".abschlepper");
+    var punkte = [].slice.call(liste.children);
+    var geplant = false;
+    liste.classList.add("bereit");
+    var rechnen = function () {
+      geplant = false;
+      var vh = window.innerHeight || doc.documentElement.clientHeight;
+      var r = strecke.getBoundingClientRect();
+      var p = Math.max(0, Math.min(1, (vh * 0.88 - r.top) / (vh * 0.5)));
+      strecke.style.setProperty("--p", p.toFixed(4));
+      strecke.style.setProperty("--dreh", (p * 900).toFixed(1) + "deg");
+      lkw.classList.toggle("faehrt", p > 0 && p < 1);
+      var spalte = punkte.length > 1 && punkte[1].offsetTop > punkte[0].offsetTop + 5;
+      if (!spalte) {
+        var vorn = (strecke.clientWidth - lkw.offsetWidth) * p + lkw.offsetWidth * 0.9;
+        punkte.forEach(function (li) {
+          li.classList.toggle("an", vorn >= li.getBoundingClientRect().left - r.left + 20);
+        });
+      } else {
+        punkte.forEach(function (li) {
+          var t = li.getBoundingClientRect().top;
+          if (t < vh * 0.72) li.classList.add("an");
+          else if (t > vh) li.classList.remove("an");
+        });
+      }
+    };
+    var anstossen = function () { if (!geplant) { geplant = true; window.requestAnimationFrame(rechnen); } };
+    window.addEventListener("scroll", anstossen, { passive: true });
+    window.addEventListener("resize", anstossen);
+    rechnen();
+  }
+
+  // 2. Der Preis zählt von 250 auf 5.000 € hoch, die gelbe Markierung zeichnet sich mit
+  var zaehler = doc.querySelector(".zaehler");
+  if (zaehler && !ruhigSeite && beobachter) {
+    var von = +zaehler.getAttribute("data-von"), bis = +zaehler.getAttribute("data-bis");
+    var wert = zaehler.closest ? zaehler.closest(".preis-wert") : zaehler.parentNode.parentNode.parentNode;
+    var zahl = function (n) { return n.toLocaleString("de-DE"); };
+    zaehler.style.minWidth = zaehler.getBoundingClientRect().width + "px";   // Platz für 5.000, damit nichts springt
+    zaehler.textContent = zahl(von);
+    wert.classList.add("bereit");
+    var preisBlick = new IntersectionObserver(function (eintraege) {
+      if (!eintraege[0].isIntersecting) return;
+      preisBlick.disconnect();
+      wert.classList.add("an");
+      var start = null, dauer = 1700;
+      var schritt = function (t) {
+        if (start === null) start = t;
+        var x = Math.min(1, (t - start) / dauer);
+        var w = von + (bis - von) * (1 - Math.pow(1 - x, 3));
+        zaehler.textContent = zahl(x < 1 ? Math.round(w / 50) * 50 : bis);
+        if (x < 1) window.requestAnimationFrame(schritt);
+      };
+      window.requestAnimationFrame(schritt);
+    }, { threshold: 0.7 });
+    preisBlick.observe(wert);
+  }
+
+  // 3. Die Sterne der Bewertungen füllen sich nacheinander
+  var stimmen = doc.querySelector(".stimmen");
+  if (stimmen && !ruhigSeite && beobachter) {
+    stimmen.classList.add("bereit");
+    var sternBlick = new IntersectionObserver(function (eintraege) {
+      eintraege.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("an"); sternBlick.unobserve(e.target); }
+      });
+    }, { threshold: 0.6 });
+    [].forEach.call(stimmen.querySelectorAll(".stimme"), function (s) { sternBlick.observe(s); });
+  }
+
   // Kontaktleiste auf dem Handy, sobald die Knöpfe oben aus dem Bild sind
   var leiste = doc.querySelector(".leiste");
   var oben = doc.querySelector(".held-knoepfe");

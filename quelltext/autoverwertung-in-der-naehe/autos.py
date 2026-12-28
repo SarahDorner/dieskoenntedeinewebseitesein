@@ -155,7 +155,7 @@ UNFALL = auto(
 # 6 Motorschaden: Motorhaube offen, es dampft
 MOTOR_BODY = (LIMO_HINTEN + "L344 90 Q362 94 364 108 L364 133 Q364 141 356 141 L336 141 A36 36 0 0 0 264 141 "
               "L146 141 A36 36 0 0 0 74 141 Z")
-DAMPF = "".join(f'<circle class="dampf d{i}" cx="{cx}" cy="70" r="{r}" fill="#ffffff"/>'
+DAMPF = "".join(f'<circle class="dampf d{i}" cx="{cx}" cy="70" r="{r}" fill="#b9b4ac"/>'
                 for i, (cx, r) in enumerate([(312, 10), (326, 13), (300, 9), (318, 11)]))
 MOTOR = auto(
     6, MOTOR_BODY, "#e4d8bf", "#c4b694",

@@ -19,10 +19,14 @@ Vorgaben (Projekt-Doc claude/adam-domain-umzug-autoverwertung-in-der-naehe.md):
   Google-Bewertungen dürfen gezeigt werden.
 Aussagen zu Preis, Abholung, Papieren und Abmeldung wie auf autoverwertung.de.com (dort von Adam bestätigt).
 
-Gestaltung (Sarah: soll nicht nach KI aussehen): Bildsprache der Straße. Die Bühne oben ist blau wie ein
-Autobahnschild, davor fahren sechs selbst gezeichnete Autos ein, hinter ihnen steht groß die Fahrzeugart.
+Gestaltung (Sarah: soll nicht nach KI aussehen): Bildsprache der Straße. Die Bühne oben ist hell wie Beton,
+davor fahren sechs selbst gezeichnete Autos ein, hinter ihnen steht groß die Fahrzeugart.
 Rechts steht ein gelbes Ortsschild mit wechselnden Orten und dem Zusatzzeichen "Wir holen hier ab".
-Das ist das eine auffällige Element. Der Rest der Seite bleibt ruhig: Weiß, Asphaltgrau, Gelb nur für Anrufen.
+Sarah, 28.12.2026: farblich neutraler (vorher Autobahnschild-Blau). Jetzt Beton, Asphaltgrau und Weiß,
+Gelb nur noch für Ortsschild, Preis-Markierung und Sterne. WhatsApp behält sein Grün.
+Sarah, 28.12.2026: weiter unten mehr Bewegung, aber mit Sinn: Abschleppwagen fährt beim Scrollen durch den
+Ablauf und schaltet die Schritte frei, der Preis zählt von 250 auf 5.000 € hoch, die Sterne füllen sich.
+Alles in app.js, nur mit JavaScript und ohne reduzierte Bewegung; sonst steht alles fertig da.
 Schrift Overpass (Open Font License), liegt auf dem eigenen Speicher.
 
 Ort aus der Adresse: ?ort=Krefeld setzt den Ort fest aufs Ortsschild und in den Satz unter der Überschrift.
@@ -46,6 +50,26 @@ LIVE = (HIER / "LIVE").exists()
 TEL = "0152 313 444 44"
 TEL_LINK = "tel:+4915231344444"
 WA_LINK = "https://wa.me/4915231344444?text=Hallo%2C%20ich%20m%C3%B6chte%20mein%20Auto%20verkaufen."
+ABSCHLEPPER = (
+    '<svg class="lkw" viewBox="0 0 200 82" focusable="false">'
+    '<ellipse cx="100" cy="80" rx="94" ry="3" fill="#000" opacity=".14"/>'
+    '<rect x="10" y="54" width="180" height="9" rx="2" fill="#2f3439"/>'
+    '<path d="M4 45 H134 V54 H9 Z" fill="#6b737b"/>'
+    '<path d="M18 45 C19 38 25 35 35 34 L48 26 C52 23 56 22 62 22 L90 22 C96 22 100 24 104 28 L112 34 '
+    'C121 35 127 39 127 45 Z" fill="#d0473a"/>'
+    '<path d="M52 28 L58 25 H74 V33 H45 Z M79 25 H92 C95 25 98 27 100 30 L103 33 H79 Z" fill="#41566a"/>'
+    '<circle cx="40" cy="45" r="6.5" fill="#1a1e22"/><circle cx="108" cy="45" r="6.5" fill="#1a1e22"/>'
+    '<path d="M137 63 V31 C137 26 140 23 145 23 H166 C170 23 173 25 175 29 L187 45 C189 47 191 50 191 54 V63 Z" '
+    'fill="#f6f7f8" stroke="#9aa5b0" stroke-width="1.5"/>'
+    '<path d="M147 29 H165 C167 29 169 30 170 32 L178 44 H147 Z" fill="#41566a"/>'
+    '<rect class="rundum" x="151" y="18" width="11" height="5" rx="2" fill="#ff9d1c"/>'
+    '<rect x="186" y="49" width="5" height="4" rx="1" fill="#f6f2d8"/>'
+    + "".join(
+        f'<g class="lkw-rad"><circle cx="{x}" cy="70" r="11" fill="#1a1e22"/><circle cx="{x}" cy="70" r="6" fill="#c9ced4"/>'
+        f'<rect x="{x - 1.2}" y="65" width="2.4" height="10" rx="1" fill="#7d8690"/>'
+        f'<rect x="{x - 5}" y="68.8" width="10" height="2.4" rx="1" fill="#7d8690"/>'
+        f'<circle cx="{x}" cy="70" r="2" fill="#5a626b"/></g>' for x in (36, 62, 164))
+    + '</svg>')
 MAIL = "info@auto-schrottplatz.de"   # wie auf nrw-autoverwertung.de, von Sarah bestätigt
 ZEITEN = "Mo bis Fr 9 bis 18 Uhr, Sa 9 bis 16 Uhr"   # seit 19.12.2026 auf allen Seiten von Adam
 GOOGLE = "https://www.google.com/maps/place/?q=place_id:ChIJBVyOATIfuUcR5EKjoBRwzWU"
@@ -120,7 +144,7 @@ def kopf(titel, meta, tiefe=0, index=True, pfad="", body_klasse=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(titel)}</title>
 <meta name="description" content="{e(meta)}">
-{sperre}{kanon}{og}<meta name="theme-color" content="#1d4e9e">
+{sperre}{kanon}{og}<meta name="theme-color" content="#e7e4df">
 <link rel="icon" href="{wurzel}favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{wurzel}apple-touch-icon.png">
 <link rel="preload" href="{wurzel}fonts/overpass-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -194,9 +218,11 @@ def schild():
 
 
 def startseite():
+    sterne = "".join(f'<span class="stern" style="--i:{k}">★</span>' for k in range(5))
     stimmen = "".join(
-        f'<blockquote class="stimme"><p>„{e(t)}“</p><footer><span class="sterne" aria-label="5 von 5 Sternen">★★★★★</span> '
-        f'{e(n)}, Google-Rezension 2026</footer></blockquote>' for t, n in STIMMEN)
+        f'<blockquote class="stimme" style="--v:{v}"><p>„{e(t)}“</p><footer><span class="sterne" role="img" '
+        f'aria-label="5 von 5 Sternen"><span aria-hidden="true">{sterne}</span></span> '
+        f'{e(n)}, Google-Rezension 2026</footer></blockquote>' for v, (t, n) in enumerate(STIMMEN))
     fragen = "".join(f'<div class="frage"><dt>{e(f)}</dt><dd>{e(a)}</dd></div>' for f, a in FRAGEN)
     daten = {
         "@context": "https://schema.org",
@@ -236,6 +262,7 @@ def startseite():
 <section class="teil" id="ablauf" aria-labelledby="ablauf-titel">
   <div class="innen">
     <h2 id="ablauf-titel">So verkaufst du dein Auto</h2>
+    <div class="strecke" aria-hidden="true"><div class="abschlepper">{ABSCHLEPPER}</div></div>
     <ol class="schritte">
       <li><h3>Du rufst an oder schreibst</h3><p>Sag uns Marke, Modell, Baujahr, Zustand und wo das Auto steht. Per WhatsApp gehen auch gleich ein paar Fotos mit.</p></li>
       <li><h3>Du hörst deinen Preis</h3><p>Wir sagen dir direkt, was wir zahlen. Passt dir der Preis, suchst du dir einen Abholtermin aus.</p></li>
@@ -252,7 +279,7 @@ def startseite():
       <p>Reparieren oder sauber machen musst du vorher nichts. Je genauer du den Zustand beschreibst, desto genauer ist auch dein Preis.</p>
     </div>
     <div class="preis">
-      <p class="preis-satz">Für jedes Auto zahlen wir zwischen <strong>250 und 5.000&nbsp;€</strong>.</p>
+      <p class="preis-satz">Für jedes Auto zahlen wir zwischen <strong class="preis-wert"><span class="nur-sr">250 und 5.000 €</span><span aria-hidden="true">250 und <span class="ohne-umbruch"><span class="zaehler" data-von="250" data-bis="5000">5.000</span>&nbsp;€</span></span></strong>.</p>
       <p>Wie viel es genau wird, hängt von Marke, Modell, Baujahr, Kilometerstand und Zustand ab.</p>
       <h3>Zur Abholung legst du bereit</h3>
       <p>Fahrzeugschein und Fahrzeugbrief (Zulassungsbescheinigung Teil I und II), die Schlüssel und deinen Personalausweis.</p>
