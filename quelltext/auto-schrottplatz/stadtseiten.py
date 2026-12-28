@@ -1452,15 +1452,19 @@ def umland_satz(s):
 def bausteine(s):
     n, i, slug = s["name"], s["in"], s["slug"]
     w = lambda salz, liste: wahl(slug, salz, liste)
+    # Wunsch Adam (28.12.2026): Die Stadtseiten sollen sich anfühlen, als wären wir vor Ort.
+    # Deshalb hier keine Sätze, die eine Anreise von woanders betonen ("kommt zu dir nach ...",
+    # "in ganz Deutschland"). Nichts behaupten, was nicht stimmt: kein Standort in der Stadt,
+    # nur dass wir dort abholen.
     intro = w("intro", [
-        ("Du musst nicht zum Schrottplatz fahren. Wir kommen zu dir.",
-         f"Wir holen in ganz Deutschland ab, auch {i}. Du musst dein Auto nirgendwo hinbringen: Unsere Fahrer kommen mit dem Transporter zu dir, laden das Fahrzeug auf und nehmen es mit. Die Abholung kostet dich nichts."),
-        (f"Der Schrottplatz kommt zu dir nach {n}.",
+        (f"Autoverwertung {i}: Wir holen dein Auto ab.",
+         f"Du musst dein Auto nirgendwo hinbringen. Unsere Fahrer kommen mit dem Transporter direkt zu dir, laden das Fahrzeug auf und nehmen es mit. Die Abholung {i} kostet dich nichts."),
+        (f"Schrottauto {i}: Abholung direkt vor deiner Tür.",
          f"Statt selbst einen Verwerter anzufahren, bestellst du uns einfach vor die Tür. Unser Fahrer kommt mit dem Transporter vorbei, lädt dein Auto auf und fährt es weg. Für die Abholung {i} zahlst du keinen Cent."),
         (f"Auto loswerden {i}, ohne selbst zu fahren.",
-         f"Ein Auto, das nicht mehr fährt, bekommst du schlecht zum Verwerter. Musst du auch nicht. Wir schicken einen Transporter, {i} genauso wie im Rest von Deutschland, und nehmen das Fahrzeug kostenlos mit."),
+         "Ein Auto, das nicht mehr fährt, bekommst du schlecht zum Verwerter. Musst du auch nicht. Wir schicken dir den Transporter vor die Tür und nehmen das Fahrzeug kostenlos mit, egal in welchem Stadtteil."),
         (f"Wir holen dein altes Auto {i} ab.",
-         "Du nennst uns den Standort, wir erledigen den Rest. Der Transporter kommt zu dir, das Auto wird verladen, und du bist es los. Anfahrt und Aufladen sind für dich kostenlos, egal in welchem Stadtteil."),
+         "Du nennst uns den Standort, wir erledigen den Rest. Der Transporter kommt zu dir, das Auto wird verladen, und du bist es los. Abholung und Aufladen sind für dich kostenlos, egal in welchem Stadtteil."),
     ])
     ablauf = w("ablauf", [
         (f"Autoverwertung {i}: So läuft die Abholung ab",
