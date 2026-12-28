@@ -1580,13 +1580,15 @@ def ergaenze(s):
 def faq(s):
     n, i, slug = s["name"], s["in"], s["slug"]
     w = lambda salz, liste: wahl(slug, salz, liste)
+    # Geändert am 28.12.2026 (Freigabe Sarah): Partner-Annahmestellen sind nicht bestätigt, deshalb keine
+    # "nächste Annahmestelle" und kein "in ganz Deutschland" mehr. Nur, was stimmt: Wir holen dort ab, wo das Auto steht.
     platz = w("f1", [
-        (f"Habt ihr einen Schrottplatz in {n}?",
-         f"Wir arbeiten in ganz Deutschland mit Partnerbetrieben zusammen. Wenn du dein Auto selbst bringen möchtest, ruf unsere Hotline an: {TEL}. Wir nennen dir die nächste Annahmestelle in deiner Nähe. Bequemer ist die Abholung: Unsere eigenen Fahrer kommen kostenlos direkt zu dir."),
+        (f"Muss ich mein Auto in {n} selbst zum Schrottplatz bringen?",
+         f"Nein. Wir holen dein Auto dort ab, wo es steht, und das kostet dich nichts. Ruf an ({TEL}), dann machen wir einen Termin aus, der dir passt."),
         (f"Kann ich mein Auto {i} auch selbst abgeben?",
-         f"Ja, über einen unserer Partnerbetriebe. Wir arbeiten deutschlandweit mit Annahmestellen zusammen. Ruf die Hotline an ({TEL}), dann nennen wir dir die nächste in deiner Nähe. Einfacher ist die kostenlose Abholung durch unsere eigenen Fahrer."),
-        (f"Wo ist euer Schrottplatz in {n}?",
-         f"Wir haben in ganz Deutschland Partnerbetriebe. Welche Annahmestelle für dich am nächsten liegt, sagen wir dir an der Hotline: {TEL}. Die meisten lassen ihr Auto aber einfach kostenlos von unseren Fahrern abholen."),
+         f"Das besprechen wir am besten kurz am Telefon: {TEL}. Bequemer ist meistens die Abholung. Unser Fahrer kommt kostenlos zu dir, lädt das Auto auf und nimmt es mit."),
+        (f"Wohin bringe ich mein altes Auto in {n}?",
+         f"Nirgendwohin. Ruf an ({TEL}) oder schreib per WhatsApp, sag uns, wo das Auto steht, und wir holen es kostenlos dort ab."),
     ])
     kosten = w("f2", [
         (f"Was kostet die Abholung in {n}?", "Nichts. Die Abholung ist kostenlos, in allen Stadtteilen und im Umland."),
@@ -1902,7 +1904,7 @@ def seite(s):
 
 <footer>
   <div class="wrap">
-    <div class="drop"><b>Du möchtest dein Auto selbst bringen?</b>Ruf unsere Hotline an: <a href="{TEL_LINK}">{TEL}</a>. Wir nennen dir die nächste Annahmestelle in deiner Nähe.</div>
+    <div class="drop"><b>Du möchtest dein Auto selbst bringen?</b>Ruf kurz an: <a href="{TEL_LINK}">{TEL}</a>. Dann besprechen wir, wie es für dich am einfachsten ist.</div>
     <div><b>Auto-Schrottplatz.de</b>Autoverwertung mit kostenloser Abholung<br>in ganz Deutschland</div>
     <div><b>Kontakt</b><a href="{TEL_LINK}">{TEL}</a><a href="{WA}">WhatsApp</a><a href="mailto:{MAIL}">{MAIL}</a></div>
     <div><b>Seiten</b><a href="./">Startseite</a><a href="./#orte">Abholgebiete</a><a href="ratgeber/">Ratgeber</a><a href="en/" lang="en">English</a></div>
