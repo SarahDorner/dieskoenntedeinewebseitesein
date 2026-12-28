@@ -40,12 +40,12 @@ STIMMEN = ('''<section class="teil" id="stimmen" style="padding-top:0">
       <blockquote class="stimme"><p>„… Mein Auto hatte einen Motorschaden und ich bin liegengeblieben. Die Jungs haben sofort einen Transport organisiert und mein Auto abgeholt und mir einen mehr als fairen Ankaufspreis gemacht und noch obendrauf die Abmeldung übernommen …“</p><footer><span class="s" aria-label="5 von 5 Sternen">★★★★★</span> maikglm, Google-Rezension 2026</footer></blockquote>
       <blockquote class="stimme"><p>„… Viele tolle Teile für mein Auto bekommen und die Preise waren absolut super und fair. Sehr nettes Team und da kommt man gerne wieder.“</p><footer><span class="s" aria-label="5 von 5 Sternen">★★★★★</span> Markus W., Google-Rezension 2026</footer></blockquote>
     </div>
-    <p class="stimmen-link"><a href="https://www.google.com/maps/place/?q=place_id:ChIJBVyOATIfuUcR5EKjoBRwzWU" target="_blank" rel="noopener">Alle 220 Rezensionen bei Google ansehen</a></p>
+    <p class="stimmen-link"><a href="https://www.google.com/maps/place/?q=place_id:ChIJBVyOATIfuUcR5EKjoBRwzWU" target="_blank" rel="noopener">Alle 236 Rezensionen bei Google ansehen</a></p>
   </div>
 </section>''')
 STERNE = ('<p class="sterne"><span aria-hidden="true">★</span> 4,6 von 5 Sternen bei '
           '<a href="https://www.google.com/maps/place/?q=place_id:ChIJBVyOATIfuUcR5EKjoBRwzWU" target="_blank" '
-          'rel="noopener">220 Google-Bewertungen</a> <small>Stand: Dezember 2026</small></p>')
+          'rel="noopener">236 Google-Bewertungen</a> <small>Stand: Dezember 2026</small></p>')
 WA_LINK = f"https://wa.me/{b.WA_NR}?text=Hallo%2C%20ich%20m%C3%B6chte%20ein%20Fahrzeug%20verkaufen."
 
 CSS_ZUSATZ = '''
@@ -452,6 +452,10 @@ STADTSEITEN_SCHROTTPLATZ = {
     "regensburg": ["Regensburg"], "rostock": ["Rostock"], "saarbruecken": ["Saarbrücken"],
     "solingen": ["Solingen"], "stuttgart": ["Stuttgart"], "ulm": ["Ulm"], "wiesbaden": ["Wiesbaden"],
     "wuppertal": ["Wuppertal"],
+    # Neue Stadtseiten vom 28.12.2026 (Freigabe Sarah): stärkste alte Ortsadressen dieser Seite
+    "reutlingen": ["Reutlingen"], "hameln": ["Hameln"], "gifhorn": ["Gifhorn"], "schweinfurt": ["Schweinfurt"],
+    "hildesheim": ["Hildesheim"], "greifswald": ["Greifswald"], "erding": ["Erding"],
+    "bad-hersfeld": ["Bad_Hersfeld"],
 }
 
 

@@ -27,7 +27,6 @@
 /gera/;/#orte;Weiterleitung auf Startseite (keine Großstadt-Seite im Umkreis von 50 km);Gera;55
 /giessen/;/#orte;Weiterleitung auf Startseite (keine Großstadt-Seite im Umkreis von 50 km);Gießen;52
 /goerlitz/;/#orte;Weiterleitung auf Startseite (keine Großstadt-Seite im Umkreis von 50 km);Görlitz;88
-/greifswald/;/#orte;Weiterleitung auf Startseite (keine Großstadt-Seite im Umkreis von 50 km);Universitäts- und Hansestadt Greifswald;82
 /gronau-westf/;/#orte;Weiterleitung auf Startseite (keine Großstadt-Seite im Umkreis von 50 km);Gronau;55
 /gronau-westf./;/#orte;Weiterleitung auf Startseite (alte Schreibweise mit Punkt, bei Google noch als 404 geführt);Gronau;55
 /hof/;/#orte;Weiterleitung auf Startseite (keine Großstadt-Seite im Umkreis von 50 km);Hof;92
@@ -51,11 +50,10 @@
 /ravensburg/;/#orte;Weiterleitung auf Startseite (keine Großstadt-Seite im Umkreis von 50 km);Ravensburg;74
 /rosenheim/;/#orte;Weiterleitung auf Startseite (keine Großstadt-Seite im Umkreis von 50 km);Rosenheim;51
 /schwaebisch-hall/;/#orte;Weiterleitung auf Startseite (keine Großstadt-Seite im Umkreis von 50 km);Schwäbisch Hall;55
-/schweinfurt/;/#orte;Weiterleitung auf Startseite (keine Großstadt-Seite im Umkreis von 50 km);Schweinfurt;90
 /schwerin/;/#orte;Weiterleitung auf Startseite (keine Großstadt-Seite im Umkreis von 50 km);Schwerin;55
 /siegen/;/#orte;Weiterleitung auf Startseite (keine Großstadt-Seite im Umkreis von 50 km);Siegen;64
 /singen-hohentwiel/;/#orte;Weiterleitung auf Startseite (keine Großstadt-Seite im Umkreis von 50 km);Singen;99
-/stralsund/;/#orte;Weiterleitung auf Startseite (keine Großstadt-Seite im Umkreis von 50 km);Stralsund;66
+/stralsund/;/greifswald/;Weiterleitung auf nächste Stadtseite (seit 28.12.2026);Stralsund;32
 /trier/;/#orte;Weiterleitung auf Startseite (keine Großstadt-Seite im Umkreis von 50 km);Trier;64
 /weiden-in-der-oberpfalz/;/#orte;Weiterleitung auf Startseite (keine Großstadt-Seite im Umkreis von 50 km);Weiden;74
 /wetzlar/;/#orte;Weiterleitung auf Startseite (keine Großstadt-Seite im Umkreis von 50 km);Wetzlar;51
@@ -94,7 +92,6 @@
 /sankt-augustin/;/bonn/;Weiterleitung auf nächste Großstadt;Sankt Augustin;8
 /siegburg/;/bonn/;Weiterleitung auf nächste Großstadt;Siegburg;11
 /troisdorf/;/bonn/;Weiterleitung auf nächste Großstadt;Troisdorf;9
-/gifhorn/;/braunschweig/;Weiterleitung auf nächste Großstadt;Gifhorn;24
 /goslar/;/braunschweig/;Weiterleitung auf nächste Großstadt;Goslar;41
 /peine/;/braunschweig/;Weiterleitung auf nächste Großstadt;Peine;21
 /salzgitter/;/braunschweig/;Weiterleitung auf nächste Großstadt;Salzgitter;14
@@ -146,8 +143,6 @@
 /maintal/;/hanau/;Weiterleitung auf nächste Großstadt;Maintal;6
 /celle/;/hannover/;Weiterleitung auf nächste Großstadt;Celle;37
 /garbsen/;/hannover/;Weiterleitung auf nächste Großstadt;Garbsen;11
-/hameln/;/hannover/;Weiterleitung auf nächste Großstadt;Hameln;39
-/hildesheim/;/hannover/;Weiterleitung auf nächste Großstadt;Hildesheim;29
 /laatzen/;/hannover/;Weiterleitung auf nächste Großstadt;Laatzen;8
 /langenhagen/;/hannover/;Weiterleitung auf nächste Großstadt;Langenhagen;9
 /lehrte/;/hannover/;Weiterleitung auf nächste Großstadt;Lehrte;17
@@ -187,7 +182,7 @@
 /nettetal/;/moenchengladbach/;Weiterleitung auf nächste Großstadt;Nettetal;18
 /viersen/;/moenchengladbach/;Weiterleitung auf nächste Großstadt;Viersen;8
 /dachau/;/muenchen/;Weiterleitung auf nächste Großstadt;Dachau;17
-/freising/;/muenchen/;Weiterleitung auf nächste Großstadt;Freising;32
+/freising/;/erding/;Weiterleitung auf nächste Stadtseite (seit 28.12.2026);Freising;15
 /germering/;/muenchen/;Weiterleitung auf nächste Großstadt;Germering;15
 /ahaus/;/muenster/;Weiterleitung auf nächste Großstadt;Ahaus;44
 /rheine/;/muenster/;Weiterleitung auf nächste Großstadt;Rheine;38
@@ -235,14 +230,13 @@
 /leinfelden-echterdingen/;/stuttgart/;Weiterleitung auf nächste Großstadt;Leinfelden-Echterdingen;10
 /leonberg/;/stuttgart/;Weiterleitung auf nächste Großstadt;Leonberg;12
 /ludwigsburg/;/stuttgart/;Weiterleitung auf nächste Großstadt;Ludwigsburg;13
-/nuertingen/;/stuttgart/;Weiterleitung auf nächste Großstadt;Nürtingen;21
+/nuertingen/;/reutlingen/;Weiterleitung auf nächste Stadtseite (seit 28.12.2026);Nürtingen;15
 /ostfildern/;/stuttgart/;Weiterleitung auf nächste Großstadt;Ostfildern;8
-/reutlingen/;/stuttgart/;Weiterleitung auf nächste Großstadt;Reutlingen;32
-/rottenburg-am-neckar/;/stuttgart/;Weiterleitung auf nächste Großstadt;Rottenburg;38
+/rottenburg-am-neckar/;/reutlingen/;Weiterleitung auf nächste Stadtseite (seit 28.12.2026);Rottenburg;22
 /schorndorf/;/stuttgart/;Weiterleitung auf nächste Großstadt;Schorndorf;26
 /schwaebisch-gmuend/;/stuttgart/;Weiterleitung auf nächste Großstadt;Schwäbisch Gmünd;46
 /sindelfingen/;/stuttgart/;Weiterleitung auf nächste Großstadt;Sindelfingen;15
-/tuebingen/;/stuttgart/;Weiterleitung auf nächste Großstadt;Tübingen;30
+/tuebingen/;/reutlingen/;Weiterleitung auf nächste Stadtseite (seit 28.12.2026);Tübingen;12
 /waiblingen/;/stuttgart/;Weiterleitung auf nächste Großstadt;Waiblingen;12
 /aalen/;/ulm/;Weiterleitung auf nächste Großstadt;Aalen;49
 /heidenheim-an-der-brenz/;/ulm/;Weiterleitung auf nächste Großstadt;Heidenheim an der Brenz;33

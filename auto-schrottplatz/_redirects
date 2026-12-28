@@ -25,7 +25,6 @@
 /gera/                                        /#orte                       301
 /giessen/                                     /#orte                       301
 /goerlitz/                                    /#orte                       301
-/greifswald/                                  /#orte                       301
 /gronau-westf/                                /#orte                       301
 /gronau-westf./                               /#orte                       301
 /hof/                                         /#orte                       301
@@ -49,11 +48,10 @@
 /ravensburg/                                  /#orte                       301
 /rosenheim/                                   /#orte                       301
 /schwaebisch-hall/                            /#orte                       301
-/schweinfurt/                                 /#orte                       301
 /schwerin/                                    /#orte                       301
 /siegen/                                      /#orte                       301
 /singen-hohentwiel/                           /#orte                       301
-/stralsund/                                   /#orte                       301
+/stralsund/                                   /greifswald/                 301
 /trier/                                       /#orte                       301
 /weiden-in-der-oberpfalz/                     /#orte                       301
 /wetzlar/                                     /#orte                       301
@@ -92,7 +90,6 @@
 /sankt-augustin/                              /bonn/                       301
 /siegburg/                                    /bonn/                       301
 /troisdorf/                                   /bonn/                       301
-/gifhorn/                                     /braunschweig/               301
 /goslar/                                      /braunschweig/               301
 /peine/                                       /braunschweig/               301
 /salzgitter/                                  /braunschweig/               301
@@ -145,8 +142,6 @@
 /maintal/                                     /hanau/                      301
 /celle/                                       /hannover/                   301
 /garbsen/                                     /hannover/                   301
-/hameln/                                      /hannover/                   301
-/hildesheim/                                  /hannover/                   301
 /laatzen/                                     /hannover/                   301
 /langenhagen/                                 /hannover/                   301
 /lehrte/                                      /hannover/                   301
@@ -186,7 +181,7 @@
 /nettetal/                                    /moenchengladbach/           301
 /viersen/                                     /moenchengladbach/           301
 /dachau/                                      /muenchen/                   301
-/freising/                                    /muenchen/                   301
+/freising/                                    /erding/                     301
 /germering/                                   /muenchen/                   301
 /ahaus/                                       /muenster/                   301
 /rheine/                                      /muenster/                   301
@@ -234,14 +229,13 @@
 /leinfelden-echterdingen/                     /stuttgart/                  301
 /leonberg/                                    /stuttgart/                  301
 /ludwigsburg/                                 /stuttgart/                  301
-/nuertingen/                                  /stuttgart/                  301
+/nuertingen/                                  /reutlingen/                 301
 /ostfildern/                                  /stuttgart/                  301
-/reutlingen/                                  /stuttgart/                  301
-/rottenburg-am-neckar/                        /stuttgart/                  301
+/rottenburg-am-neckar/                        /reutlingen/                 301
 /schorndorf/                                  /stuttgart/                  301
 /schwaebisch-gmuend/                          /stuttgart/                  301
 /sindelfingen/                                /stuttgart/                  301
-/tuebingen/                                   /stuttgart/                  301
+/tuebingen/                                   /reutlingen/                 301
 /waiblingen/                                  /stuttgart/                  301
 /aalen/                                       /ulm/                        301
 /heidenheim-an-der-brenz/                     /ulm/                        301
