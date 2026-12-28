@@ -1,0 +1,6 @@
+# Weiterleitungen für autoverwertung-in-der-naehe.de (Netlify). Erzeugt von quelltext/autoverwertung-in-der-naehe/bauen.py.
+/Impressum.html     /impressum/     301
+/impressum.html     /impressum/     301
+/Datenschutz.html   /datenschutz/   301
+/datenschutz.html   /datenschutz/   301
+/index.html         /               301
