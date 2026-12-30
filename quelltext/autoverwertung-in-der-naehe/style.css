@@ -118,10 +118,8 @@ h1{font-size:clamp(38px,7.2vw,92px);line-height:.96;letter-spacing:-.03em;margin
 .schritte li::before{content:counter(schritt);position:absolute;left:0;top:0;font-size:44px;font-weight:900;line-height:1;color:var(--asphalt);transition:color .4s ease}
 .schritte li::after{content:"";position:absolute;left:0;top:50px;width:38px;height:4px;border-radius:2px;background:var(--gelb);transform-origin:left;transition:transform .45s ease}
 .schritte p{color:var(--text-2)}
-.schritte h3,.schritte p{transition:opacity .4s ease}
 .schritte.bereit li:not(.an)::before{color:var(--aus)}
 .schritte.bereit li:not(.an)::after{transform:scaleX(0)}
-.schritte.bereit li:not(.an) h3,.schritte.bereit li:not(.an) p{opacity:.42}
 /* Straße mit Abschleppwagen über dem Ablauf */
 .strecke{--lw:clamp(132px,15vw,190px);position:relative;height:14px;margin:calc(var(--lw) * .41 + 8px) 0 34px;border-radius:3px;
   background:var(--asphalt) linear-gradient(90deg,#e9ecef 0 50%,transparent 50%) 0 50%/40px 2px repeat-x}

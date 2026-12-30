@@ -17,6 +17,8 @@ Vorgaben (Projekt-Doc claude/adam-domain-umzug-autoverwertung-in-der-naehe.md):
   deshalb keine "nächste Station" und keine Adresse vor Ort.
 - Adam, 28.12.2026: Bezahlung bar. Vorhandene Hoffotos verwenden. Nur Anruf und WhatsApp, kein Formular.
   Google-Bewertungen dürfen gezeigt werden.
+- Sarah, 30.12.2026: auch in den strukturierten Daten (JSON-LD) keine Bochum-Adresse und kein "Bochumer Autohandel",
+  nur Gebiet Deutschland. Schritte im Ablauf bleiben immer voll lesbar (Kontrast), nur Ziffer und Strich animieren.
 Aussagen zu Preis, Abholung, Papieren und Abmeldung wie auf autoverwertung.de.com (dort von Adam bestätigt).
 
 Gestaltung (Sarah: soll nicht nach KI aussehen): Bildsprache der Straße. Die Bühne oben ist hell wie Beton,
@@ -230,13 +232,10 @@ def startseite():
         "@context": "https://schema.org",
         "@type": "AutomotiveBusiness",
         "name": "Autoverwertung in der Nähe",
-        "legalName": "Bochumer Autohandel",
         "url": DOMAIN + "/",
         "telephone": "+49 152 31344444",
         "priceRange": "250 bis 5.000 €",
         "areaServed": {"@type": "Country", "name": "Deutschland"},
-        "address": {"@type": "PostalAddress", "streetAddress": "Dieselstraße 33", "postalCode": "44805",
-                    "addressLocality": "Bochum", "addressCountry": "DE"},
         "openingHoursSpecification": [
             {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
              "opens": "09:00", "closes": "18:00"},
